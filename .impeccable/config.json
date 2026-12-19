@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "scripts/og/og.html"
+        ],
+        "createdAt": "2026-12-19T17:55:27.893Z",
+        "reason": "Brief pins the palette: 'Editorial look: warm off-white, deep charcoal, teal/emerald accents' (user's original brief); the share-preview template uses the site's own paper colour"
+      }
+    ]
+  }
+}
