@@ -1,0 +1,419 @@
+{
+  "_comment": "Curated search titles added by Career2032 editors where O*NET's own job titles miss a widely used title (often British, Canadian or Australian English) or bury the obvious occupation among many alternates. Each entry links a title to one or more O*NET-SOC occupations; when a title already exists in O*NET, the curated link ranks these occupations first in the 'closest occupation' picker but never removes O*NET's own links. Editorial judgements, not official classifications: see METHODOLOGY.md. Abbreviations (RN, SWE, PM, HR ...) are handled by the client's abbreviation list in src/engine/search.ts, and seniority words (senior, junior, lead ...) are stripped there.",
+  "synonyms": [
+    {
+      "title": "Registered Nurse",
+      "codes": [
+        "29-1141.00"
+      ]
+    },
+    {
+      "title": "Staff Nurse",
+      "codes": [
+        "29-1141.00"
+      ]
+    },
+    {
+      "title": "Nurse",
+      "codes": [
+        "29-1141.00",
+        "29-2061.00",
+        "29-1171.00"
+      ]
+    },
+    {
+      "title": "Physiotherapist",
+      "codes": [
+        "29-1123.00"
+      ]
+    },
+    {
+      "title": "Physio",
+      "codes": [
+        "29-1123.00"
+      ]
+    },
+    {
+      "title": "Solicitor",
+      "codes": [
+        "23-1011.00"
+      ]
+    },
+    {
+      "title": "Barrister",
+      "codes": [
+        "23-1011.00"
+      ]
+    },
+    {
+      "title": "General Practitioner",
+      "codes": [
+        "29-1215.00"
+      ]
+    },
+    {
+      "title": "Family Doctor",
+      "codes": [
+        "29-1215.00"
+      ]
+    },
+    {
+      "title": "Chartered Accountant",
+      "codes": [
+        "13-2011.00"
+      ]
+    },
+    {
+      "title": "Chartered Professional Accountant",
+      "codes": [
+        "13-2011.00"
+      ]
+    },
+    {
+      "title": "Accountant",
+      "codes": [
+        "13-2011.00"
+      ]
+    },
+    {
+      "title": "Joiner",
+      "codes": [
+        "47-2031.00"
+      ]
+    },
+    {
+      "title": "Lorry Driver",
+      "codes": [
+        "53-3032.00"
+      ]
+    },
+    {
+      "title": "HGV Driver",
+      "codes": [
+        "53-3032.00"
+      ]
+    },
+    {
+      "title": "Estate Agent",
+      "codes": [
+        "41-9022.00"
+      ]
+    },
+    {
+      "title": "Primary School Teacher",
+      "codes": [
+        "25-2021.00"
+      ]
+    },
+    {
+      "title": "Secondary School Teacher",
+      "codes": [
+        "25-2031.00"
+      ]
+    },
+    {
+      "title": "Nursery Teacher",
+      "codes": [
+        "25-2011.00"
+      ]
+    },
+    {
+      "title": "Kindergarten Teacher",
+      "codes": [
+        "25-2012.00"
+      ]
+    },
+    {
+      "title": "Teaching Assistant",
+      "codes": [
+        "25-9042.00",
+        "25-9043.00",
+        "25-9044.00"
+      ]
+    },
+    {
+      "title": "Classroom Assistant",
+      "codes": [
+        "25-9042.00"
+      ]
+    },
+    {
+      "title": "Healthcare Assistant",
+      "codes": [
+        "31-1131.00"
+      ]
+    },
+    {
+      "title": "Care Assistant",
+      "codes": [
+        "31-1122.00",
+        "31-1121.00"
+      ]
+    },
+    {
+      "title": "Support Worker",
+      "codes": [
+        "31-1122.00",
+        "31-1121.00"
+      ]
+    },
+    {
+      "title": "Quantity Surveyor",
+      "codes": [
+        "13-1051.00"
+      ]
+    },
+    {
+      "title": "Backend Developer",
+      "codes": [
+        "15-1252.00"
+      ]
+    },
+    {
+      "title": "Back End Developer",
+      "codes": [
+        "15-1252.00"
+      ]
+    },
+    {
+      "title": "Backend Engineer",
+      "codes": [
+        "15-1252.00"
+      ]
+    },
+    {
+      "title": "Frontend Developer",
+      "codes": [
+        "15-1254.00",
+        "15-1252.00"
+      ]
+    },
+    {
+      "title": "Frontend Engineer",
+      "codes": [
+        "15-1254.00",
+        "15-1252.00"
+      ]
+    },
+    {
+      "title": "Full Stack Developer",
+      "codes": [
+        "15-1252.00",
+        "15-1254.00"
+      ]
+    },
+    {
+      "title": "Full Stack Engineer",
+      "codes": [
+        "15-1252.00",
+        "15-1254.00"
+      ]
+    },
+    {
+      "title": "Site Reliability Engineer",
+      "codes": [
+        "15-1252.00",
+        "15-1244.00"
+      ]
+    },
+    {
+      "title": "IT Support Specialist",
+      "codes": [
+        "15-1232.00"
+      ]
+    },
+    {
+      "title": "IT Support Technician",
+      "codes": [
+        "15-1232.00"
+      ]
+    },
+    {
+      "title": "Help Desk Technician",
+      "codes": [
+        "15-1232.00"
+      ]
+    },
+    {
+      "title": "Service Desk Analyst",
+      "codes": [
+        "15-1232.00"
+      ]
+    },
+    {
+      "title": "Systems Administrator",
+      "codes": [
+        "15-1244.00"
+      ]
+    },
+    {
+      "title": "System Administrator",
+      "codes": [
+        "15-1244.00"
+      ]
+    },
+    {
+      "title": "Sysadmin",
+      "codes": [
+        "15-1244.00"
+      ]
+    },
+    {
+      "title": "QA Engineer",
+      "codes": [
+        "15-1253.00"
+      ]
+    },
+    {
+      "title": "QA Analyst",
+      "codes": [
+        "15-1253.00"
+      ]
+    },
+    {
+      "title": "Software Test Engineer",
+      "codes": [
+        "15-1253.00"
+      ]
+    },
+    {
+      "title": "UX Designer",
+      "codes": [
+        "15-1255.00"
+      ]
+    },
+    {
+      "title": "UI Designer",
+      "codes": [
+        "15-1255.00"
+      ]
+    },
+    {
+      "title": "UX/UI Designer",
+      "codes": [
+        "15-1255.00"
+      ]
+    },
+    {
+      "title": "Product Designer",
+      "codes": [
+        "15-1255.00",
+        "27-1021.00"
+      ]
+    },
+    {
+      "title": "Project Manager",
+      "codes": [
+        "13-1082.00",
+        "15-1299.09"
+      ]
+    },
+    {
+      "title": "Marketing Project Manager",
+      "codes": [
+        "13-1082.00",
+        "11-2021.00"
+      ]
+    },
+    {
+      "title": "Digital Project Manager",
+      "codes": [
+        "13-1082.00",
+        "15-1299.09"
+      ]
+    },
+    {
+      "title": "Creative Director",
+      "codes": [
+        "27-1011.00",
+        "11-2011.00"
+      ]
+    },
+    {
+      "title": "Structural Engineer",
+      "codes": [
+        "17-2051.00"
+      ]
+    },
+    {
+      "title": "Marketing Manager",
+      "codes": [
+        "11-2021.00"
+      ]
+    },
+    {
+      "title": "Graphic Designer",
+      "codes": [
+        "27-1024.00"
+      ]
+    },
+    {
+      "title": "Electrician",
+      "codes": [
+        "47-2111.00"
+      ]
+    },
+    {
+      "title": "Data Scientist",
+      "codes": [
+        "15-2051.00"
+      ]
+    },
+    {
+      "title": "Car Mechanic",
+      "codes": [
+        "49-3023.00"
+      ]
+    },
+    {
+      "title": "Motor Mechanic",
+      "codes": [
+        "49-3023.00"
+      ]
+    },
+    {
+      "title": "Optician",
+      "codes": [
+        "29-2081.00"
+      ]
+    },
+    {
+      "title": "Shop Assistant",
+      "codes": [
+        "41-2031.00"
+      ]
+    },
+    {
+      "title": "Retail Assistant",
+      "codes": [
+        "41-2031.00"
+      ]
+    },
+    {
+      "title": "Sales Assistant",
+      "codes": [
+        "41-2031.00"
+      ]
+    },
+    {
+      "title": "Cleaner",
+      "codes": [
+        "37-2011.00",
+        "37-2012.00"
+      ]
+    },
+    {
+      "title": "HR Business Partner",
+      "codes": [
+        "13-1071.00",
+        "11-3121.00"
+      ]
+    },
+    {
+      "title": "Secretary",
+      "codes": [
+        "43-6014.00"
+      ]
+    }
+  ]
+}

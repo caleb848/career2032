@@ -1,0 +1,110 @@
+{
+ "_comment": "Written by scripts/data/fetch_sources.py. One entry per file under data/raw/: downloaded files, and files collected by the script named in collectedBy.",
+ "files": [
+  {
+   "source": "onet",
+   "path": "onet/db_31_1_csv.zip",
+   "url": "https://www.onetcenter.org/dl_files/database/db_31_1_csv.zip",
+   "bytes": 16239249,
+   "sha256": "34cc83255d3b112094f404470b2b122dee955261c56fed4a5fc7271ec3edb9cf",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "onet_esco",
+   "path": "crosswalks/ESCO_to_ONET-SOC.xlsx",
+   "url": "https://www.onetcenter.org/crosswalks/esco/ESCO_to_ONET-SOC.xlsx",
+   "bytes": 213061,
+   "sha256": "bf6c854f7ffc935eba67a296d6d7fa4d40b70fb26bcdb5ecb5621374bca6f35b",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "onet_soc2018",
+   "path": "crosswalks/2019_to_SOC_Crosswalk.xlsx",
+   "url": "https://www.onetcenter.org/taxonomy/2019/soc/2019_to_SOC_Crosswalk.xlsx?fmt=xlsx",
+   "bytes": 44847,
+   "sha256": "bfc6722a92c2d607e5a99dee88b7826cf5aa91f7c0453182e0c8268e32a20a19",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "ilo_wp140",
+   "path": "ilo/WP140_web.pdf",
+   "url": "https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
+   "bytes": 4211233,
+   "sha256": "9077761c72aabaa3c7ee70999ec5aa46a6afcf943b5fb01baa971f601d363ee9",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "cops",
+   "path": "cops/summary_sommaire_2026_2035.csv",
+   "url": "https://open.canada.ca/data/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890/resource/7c4767a5-f807-441d-9776-a0074b5870a0/download/summary_sommaire_2026_2035.csv",
+   "bytes": 114230,
+   "sha256": "7cd1920c6774814bfedfc227caff74618011444c8bd121cf8b01f35a562726c7",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "cops",
+   "path": "cops/flmc_cfmt_2026_2035.csv",
+   "url": "https://open.canada.ca/data/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890/resource/446fe474-96e7-47cd-a3f9-3bb391b2df60/download/flmc_cfmt_2026_2035.csv",
+   "bytes": 76058,
+   "sha256": "d0c0aa33c8b96d3abd2f3ec0295e1635b8fccbfcebf3361c741bfd36e61409d2",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "cops",
+   "path": "cops/employment_emploi_2026_2035.csv",
+   "url": "https://open.canada.ca/data/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890/resource/da1135c5-a1df-4a07-a81e-de308ae6cce6/download/employment_emploi_2026_2035.csv",
+   "bytes": 95981,
+   "sha256": "c49b886ad22c088eea07fa7fbf8988fd8055c1bb4b600587c51a2868a9c80756",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "statcan_noc_soc",
+   "path": "statcan/noc2016v1_3-soc2018us-eng.csv",
+   "url": "https://www.statcan.gc.ca/en/statistical-programs/document/noc2016v1_3-soc2018us-eng.csv",
+   "bytes": 200746,
+   "sha256": "a00cd35da714dca5ae2cfc9964d31581f487ae573e31087e4ea2ae5a9d4fa4ec",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "statcan_noc_2016_2021",
+   "path": "statcan/noc2016v1_3-noc2021v1_0-eng.csv",
+   "url": "https://www.statcan.gc.ca/en/statistical-programs/document/noc2016v1_3-noc2021v1_0-eng.csv",
+   "bytes": 94472,
+   "sha256": "38675f00f9cafdd88e5dd8004016e57c49fbd6504eb0cfb482f759e4c9399064",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "statcan_noc_2021_elements",
+   "path": "statcan/noc-2021-v1.0-elements.csv",
+   "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv",
+   "bytes": 5129133,
+   "sha256": "50c3e31a90b0150cc5b8efd29ec020c2fd9ea5fc5b0a171ed65d3cd9a0abf32f",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "uk_si2035",
+   "path": "uk/si2035_occupation.csv",
+   "url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/7c4f23df-1d18-4979-b8d2-1d48b53326f6/csv",
+   "bytes": 707125,
+   "sha256": "9ab0717fe4a6613c5e201df2bb06823668751fc92f79ff8c2eae9c3538096454",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "ons_soc2020_index",
+   "path": "ons/soc2020_coding_index.xlsx",
+   "url": "https://www.ons.gov.uk/file?uri=/methodology/classificationsandstandards/standardoccupationalclassificationsoc/soc2020/soc2020volume2codingrulesandconventions/soc2020volume2thecodingindexexcel20260827v4.xlsx",
+   "bytes": 3719465,
+   "sha256": "866d56eea29e14d9a4fc23f8734577c363009f1818bd91697f29b72add97a67a",
+   "retrieved": "2026-12-19"
+  },
+  {
+   "source": "bls_ep",
+   "path": "onetonline/projections.json",
+   "url": "https://www.onetonline.org/link/summary/{O*NET-SOC code}",
+   "collectedBy": "scripts/data/crawl_onetonline.py",
+   "bytes": 430332,
+   "sha256": "927c0ceee87569891ad4bf85a718f440d207bec209dacc4bf528776c642f7096",
+   "retrieved": "2026-12-19"
+  }
+ ]
+}

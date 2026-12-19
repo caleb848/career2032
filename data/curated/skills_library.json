@@ -1,0 +1,1079 @@
+{
+ "_comment": "Career2032 skills library. The 34 skills are the World Economic Forum's Future of Jobs Report 2027 skills taxonomy (Figure 3.6, p.43); their trend band comes from data/curated/wef_fjr_2027.json. Each skill is linked to O*NET 31.1 elements (skills 2.A/2.B, knowledge 2.C, generalized work activities 4.A) so its relevance to an occupation can be read from that occupation's O*NET importance ratings. mode 'onet' = relevance from the linked elements; mode 'exposure' = AI literacy, whose relevance also reflects the occupation's ILO generative-AI exposure gradient (see METHODOLOGY.md); mode 'foundation' = a skill with no reliable O*NET proxy, shown as a cross-cutting foundation and never ranked. approx: true marks a proxy link that is looser than the others. techPattern selects matching O*NET hot or in-demand technologies for the occupation. Text in 'why' and 'develop' is Career2032's own. Every resource URL is checked by scripts/check-links.mjs; 'jurisdiction' limits a resource to the countries it applies to.",
+ "version": "2026.12.1",
+ "skills": [
+  {
+   "id": "ai-literacy",
+   "name": "AI literacy",
+   "mode": "exposure",
+   "elements": [
+    "4.A.3.b.1",
+    "2.C.3.a",
+    "2.A.2.b"
+   ],
+   "techPattern": "artificial intelligence|machine learning|chatgpt|copilot|generative|large language|natural language",
+   "why": "Knowing what AI tools do well, where they fail and how to check their output lets you hand them routine drafting and searching safely and keep your judgement where it counts.",
+   "develop": [
+    "Use an approved AI assistant on three real but low-risk tasks from your work and keep notes on where its answers needed correcting.",
+    "Learn your organisation's rules for AI use: what data may be entered, who reviews output and how its use is disclosed.",
+    "Practise writing clear instructions with context, constraints and the format you need, then compare results across two tools."
+   ],
+   "resources": [
+    {
+     "title": "Elements of AI",
+     "provider": "University of Helsinki and MinnaLearn",
+     "url": "https://www.elementsofai.com/",
+     "cost": "free"
+    },
+    {
+     "title": "Introduction to Generative AI",
+     "provider": "Google Skills",
+     "url": "https://www.skills.google/course_templates/536",
+     "cost": "free"
+    },
+    {
+     "title": "Fundamentals of generative AI",
+     "provider": "Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "ai-data-application",
+   "name": "AI, automation and data application",
+   "mode": "onet",
+   "elements": [
+    "4.A.2.a.4",
+    "4.A.3.b.1",
+    "2.C.3.a",
+    "2.B.4.g"
+   ],
+   "techPattern": "analytic|business intelligence|data mining|data base|database|statistic|machine learning|artificial intelligence|data analysis|spreadsheet",
+   "why": "Turning data and automation tools into better decisions, faster processes and fewer errors is where employers expect the most new value from technology.",
+   "develop": [
+    "Pick one recurring report or process in your work and automate or simplify part of it with the tools you already have.",
+    "Learn to clean, summarise and chart a small dataset from your field in a spreadsheet or notebook.",
+    "Write down how you checked the result, so others can trust and repeat it."
+   ],
+   "resources": [
+    {
+     "title": "Kaggle Learn micro-courses",
+     "provider": "Kaggle",
+     "url": "https://www.kaggle.com/learn",
+     "cost": "free"
+    },
+    {
+     "title": "Data Analysis with Python",
+     "provider": "freeCodeCamp",
+     "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "cybersecurity-networks",
+   "name": "Cybersecurity and networks",
+   "mode": "onet",
+   "elements": [
+    "2.C.3.a",
+    "2.C.9.a"
+   ],
+   "techPattern": "security|virus|network monitoring|access software|firewall|virtual private network|identity",
+   "why": "Every role that handles digital information is part of an organisation's defences, and more AI-driven systems mean more ways for data to leak or be misused.",
+   "develop": [
+    "Complete a short security-awareness course and apply it: strong authentication, phishing checks and safe data handling.",
+    "Find out how sensitive information in your role is classified and stored, and fix one weak habit.",
+    "If your work is technical, learn the basics of networks, access control and incident reporting."
+   ],
+   "resources": [
+    {
+     "title": "Introduction to Cybersecurity",
+     "provider": "Cisco Networking Academy",
+     "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+     "cost": "free"
+    },
+    {
+     "title": "Top tips for staying secure online",
+     "provider": "UK National Cyber Security Centre",
+     "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online",
+     "cost": "free",
+     "jurisdiction": [
+      "GB"
+     ]
+    },
+    {
+     "title": "Cybersecurity training and exercises",
+     "provider": "U.S. Cybersecurity and Infrastructure Security Agency",
+     "url": "https://www.cisa.gov/cybersecurity-training-exercises",
+     "cost": "free",
+     "jurisdiction": [
+      "US"
+     ]
+    },
+    {
+     "title": "Get Cyber Safe",
+     "provider": "Government of Canada",
+     "url": "https://www.getcybersafe.gc.ca/en",
+     "cost": "free",
+     "jurisdiction": [
+      "CA"
+     ]
+    },
+    {
+     "title": "Australian Cyber Security Centre",
+     "provider": "Australian Signals Directorate",
+     "url": "https://www.cyber.gov.au/",
+     "cost": "free",
+     "jurisdiction": [
+      "AU"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technological-literacy",
+   "name": "Technological literacy (excluding AI)",
+   "mode": "onet",
+   "elements": [
+    "4.A.3.b.1",
+    "2.C.3.a",
+    "2.C.3.b"
+   ],
+   "techPattern": "office suite|operating system|cloud|word processing|presentation|enterprise resource|electronic mail|video conferencing|document management|spreadsheet",
+   "why": "Confidence with the core software, devices and digital workflows of your field makes it easier to adopt new tools as they arrive.",
+   "develop": [
+    "List the software your role relies on and rate your confidence in each; close the biggest gap first.",
+    "Learn the advanced features of one tool you use daily, such as templates, automation or shared workspaces.",
+    "Volunteer to test a new system your team is adopting and write a short how-to for colleagues."
+   ],
+   "resources": [
+    {
+     "title": "Computers 101",
+     "provider": "GCF LearnFree",
+     "url": "https://www.learnfree.org/explore/computers-101",
+     "cost": "free"
+    },
+    {
+     "title": "Microsoft Learn training",
+     "provider": "Microsoft",
+     "url": "https://learn.microsoft.com/en-us/training/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "agility-resilience",
+   "name": "Agility, flexibility and resilience",
+   "mode": "foundation",
+   "elements": [],
+   "why": "Changing tools and tasks reward people who can adapt their way of working and recover from setbacks.",
+   "develop": [
+    "Take on one unfamiliar task or project this quarter and reflect on what helped you adapt.",
+    "Build a routine for recovery and focus during busy periods."
+   ],
+   "resources": [
+    {
+     "title": "The Science of Well-Being",
+     "provider": "Yale University via Coursera",
+     "url": "https://www.coursera.org/learn/the-science-of-well-being",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "creative-thinking",
+   "name": "Creative thinking",
+   "mode": "onet",
+   "elements": [
+    "4.A.2.b.2",
+    "2.C.3.c"
+   ],
+   "techPattern": "graphics|photo|video creation|desktop publishing|music|sound|animation|web page creation",
+   "why": "As AI produces more first drafts, the ability to frame problems differently, generate options and judge which ideas are worth pursuing becomes more valuable.",
+   "develop": [
+    "Use a structured ideation method (for example 'how might we' questions) on a real problem at work.",
+    "Generate options with and without an AI tool and compare which ideas are genuinely new.",
+    "Keep a portfolio of problems you reframed and what changed as a result."
+   ],
+   "resources": [
+    {
+     "title": "Design Tools for Creative Thinking",
+     "provider": "Stanford d.school",
+     "url": "https://dschool.stanford.edu/innovate/tools",
+     "cost": "free"
+    },
+    {
+     "title": "Creative Thinking: Techniques and Tools for Success",
+     "provider": "Imperial College London via Coursera",
+     "url": "https://www.coursera.org/learn/creative-thinking-techniques-and-tools-for-success",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "analytical-systems-thinking",
+   "name": "Analytical and systems thinking",
+   "mode": "onet",
+   "elements": [
+    "2.A.2.a",
+    "2.B.4.g",
+    "2.B.4.h",
+    "4.A.2.a.4",
+    "2.B.2.i"
+   ],
+   "techPattern": "analytic|business intelligence|statistic|financial analysis|requirements analysis|spreadsheet",
+   "why": "Breaking problems down, weighing evidence and seeing how parts of a system affect each other is what turns AI-generated output into sound decisions.",
+   "develop": [
+    "Map one process you work in end to end and mark where delays, errors or handovers occur.",
+    "Before each significant decision, write the evidence for and against and what would change your mind.",
+    "Review an AI-generated analysis in your field and list the assumptions it made."
+   ],
+   "resources": [
+    {
+     "title": "Think Again I: How to Understand Arguments",
+     "provider": "Duke University via Coursera",
+     "url": "https://www.coursera.org/learn/understanding-arguments",
+     "cost": "free to audit"
+    },
+    {
+     "title": "Systems Thinking In Public Health",
+     "provider": "Johns Hopkins University via Coursera",
+     "url": "https://www.coursera.org/learn/systems-thinking",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "curiosity-lifelong-learning",
+   "name": "Curiosity and lifelong learning",
+   "mode": "onet",
+   "elements": [
+    "2.A.2.b",
+    "2.A.2.c",
+    "4.A.2.b.3"
+   ],
+   "techPattern": "",
+   "why": "When a large share of core skills is expected to change within five years, the habit of learning continuously is the skill that keeps the others current.",
+   "develop": [
+    "Set a weekly learning block and track what you learned and applied.",
+    "Follow two reliable sources in your field, such as a professional body or a research centre.",
+    "Teach one thing you learned to a colleague; explaining it shows what you have not yet understood."
+   ],
+   "resources": [
+    {
+     "title": "Learning How to Learn",
+     "provider": "Deep Teaching Solutions via Coursera",
+     "url": "https://www.coursera.org/learn/learning-how-to-learn",
+     "cost": "free to audit"
+    },
+    {
+     "title": "Mindshift: Break Through Obstacles to Learning",
+     "provider": "McMaster University via Coursera",
+     "url": "https://www.coursera.org/learn/mindshift",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "leadership-influence",
+   "name": "Leadership and social influence",
+   "mode": "onet",
+   "elements": [
+    "4.A.4.b.4",
+    "2.B.1.c",
+    "4.A.4.a.6",
+    "2.B.5.d"
+   ],
+   "techPattern": "",
+   "why": "Guiding people through change, building agreement and setting direction are responsibilities that stay with people as tools change.",
+   "develop": [
+    "Lead a small change in your team from proposal to review, and ask for feedback on how you handled it.",
+    "Practise presenting a recommendation with the evidence, the trade-offs and a clear ask.",
+    "Find a mentor one or two steps ahead of you and meet monthly."
+   ],
+   "resources": [
+    {
+     "title": "Inspiring and Motivating Individuals",
+     "provider": "University of Michigan via Coursera",
+     "url": "https://www.coursera.org/learn/motivate-people-teams",
+     "cost": "free to audit"
+    },
+    {
+     "title": "Organizational Leadership and Change",
+     "provider": "MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/15-317-organizational-leadership-and-change-summer-2009/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "collaboration",
+   "name": "Collaboration",
+   "mode": "onet",
+   "elements": [
+    "2.B.1.b",
+    "4.A.4.a.2",
+    "4.A.4.b.1"
+   ],
+   "techPattern": "project management|instant messaging|video conferencing|calendar|cloud-based data access|document management|content workflow",
+   "why": "Most work is done across teams, disciplines and now with AI tools in the loop; coordinating clearly is what makes the combined effort work.",
+   "develop": [
+    "Agree working norms with one cross-functional partner: who decides, how work is handed over and how you review it.",
+    "Run a short retrospective after your next joint project and act on one improvement.",
+    "Practise writing handover notes that someone else can act on without a meeting."
+   ],
+   "resources": [
+    {
+     "title": "Teamwork Skills: Communicating Effectively in Groups",
+     "provider": "University of Colorado Boulder via Coursera",
+     "url": "https://www.coursera.org/learn/teamwork-skills-effective-communication",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "talent-management",
+   "name": "Talent management",
+   "mode": "onet",
+   "elements": [
+    "2.B.5.d",
+    "2.C.1.f",
+    "4.A.4.c.2",
+    "4.A.4.b.5"
+   ],
+   "techPattern": "human resources|time accounting|talent",
+   "why": "Employers expect to reskill and redeploy many workers; people who can recruit, develop and retain others are central to that.",
+   "develop": [
+    "Write a simple skills map for your team: current strengths, gaps and who could grow into what.",
+    "Hold a development conversation with someone you manage or mentor, with one agreed next step.",
+    "Learn the basics of fair, skills-based hiring and how to assess skills rather than credentials."
+   ],
+   "resources": [
+    {
+     "title": "Recruiting, Hiring, and Onboarding Employees",
+     "provider": "University of Minnesota via Coursera",
+     "url": "https://www.coursera.org/learn/recruiting-hiring-onboarding-employees",
+     "cost": "free to audit"
+    },
+    {
+     "title": "Coaching Skills for Managers",
+     "provider": "University of California, Davis via Coursera",
+     "url": "https://www.coursera.org/specializations/coaching-skills-manager",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "quality-risk",
+   "name": "Quality and risk management",
+   "mode": "onet",
+   "elements": [
+    "2.B.3.m",
+    "4.A.2.a.3",
+    "4.A.1.b.2"
+   ],
+   "techPattern": "quality|compliance|risk|statistical process|inspection",
+   "why": "As more work is produced or checked by automated systems, someone has to own quality, spot what can go wrong and decide when output is good enough.",
+   "develop": [
+    "Write a checklist for the most error-prone task in your role and use it for a month.",
+    "Log errors or near-misses for four weeks and look for the root cause of the most common one.",
+    "Learn a basic risk assessment method: likelihood, impact and controls."
+   ],
+   "resources": [
+    {
+     "title": "Baldrige Performance Excellence Program",
+     "provider": "U.S. National Institute of Standards and Technology",
+     "url": "https://www.nist.gov/baldrige",
+     "cost": "free"
+    },
+    {
+     "title": "Managing risks and risk assessment at work",
+     "provider": "UK Health and Safety Executive",
+     "url": "https://www.hse.gov.uk/simple-health-safety/risk/",
+     "cost": "free",
+     "jurisdiction": [
+      "GB"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "motivation-self-awareness",
+   "name": "Motivation and self-awareness",
+   "mode": "foundation",
+   "elements": [],
+   "why": "Knowing your strengths, values and how you work best helps you choose where to grow and stay motivated through change.",
+   "develop": [
+    "Ask three colleagues what they rely on you for, and compare it with what you enjoy.",
+    "Review your progress against this 90-day plan every two weeks."
+   ],
+   "resources": []
+  },
+  {
+   "id": "autonomous-systems",
+   "name": "Autonomous systems application and design",
+   "mode": "onet",
+   "elements": [
+    "2.C.3.b",
+    "4.A.3.a.3",
+    "2.B.3.b"
+   ],
+   "approx": true,
+   "techPattern": "industrial control|robot|computer aided manufacturing|programmable logic|machine control",
+   "why": "Robots, sensors and self-operating systems are spreading in production, logistics and infrastructure; people who can deploy, supervise and improve them are in demand.",
+   "develop": [
+    "Learn how the automated equipment in your workplace is set up, monitored and stopped safely.",
+    "Take an introductory robotics or control-systems course and complete its exercises.",
+    "Shadow the person who maintains or programs automated systems on your site."
+   ],
+   "resources": [
+    {
+     "title": "Modern Robotics specialisation",
+     "provider": "Northwestern University via Coursera",
+     "url": "https://www.coursera.org/specializations/modernrobotics",
+     "cost": "free to audit"
+    },
+    {
+     "title": "ROS documentation and tutorials",
+     "provider": "Open Robotics",
+     "url": "https://docs.ros.org/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "ethics-governance",
+   "name": "Business ethics and governance",
+   "mode": "onet",
+   "elements": [
+    "2.C.8.b",
+    "4.A.2.a.3",
+    "2.B.4.e"
+   ],
+   "techPattern": "compliance|governance|risk",
+   "why": "Responsible use of AI and data, regulation and accountability are growing parts of many roles, not only legal and compliance ones.",
+   "develop": [
+    "Read your organisation's code of conduct and data policy and note how they apply to AI tools.",
+    "Learn the main principles for trustworthy AI and how they map to your work.",
+    "Discuss one real ethical dilemma from your field with peers and agree how you would handle it."
+   ],
+   "resources": [
+    {
+     "title": "OECD AI Principles",
+     "provider": "OECD.AI",
+     "url": "https://oecd.ai/en/ai-principles",
+     "cost": "free"
+    },
+    {
+     "title": "The Ten Principles",
+     "provider": "UN Global Compact",
+     "url": "https://unglobalcompact.org/what-is-gc/mission/principles",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "listening-empathy",
+   "name": "Active listening and empathy",
+   "mode": "onet",
+   "elements": [
+    "2.A.1.b",
+    "2.B.1.a",
+    "4.A.4.a.5"
+   ],
+   "techPattern": "",
+   "why": "Understanding what people need, often beyond what they say, is central to care, service, teaching and leadership, and is hard for machines to replicate.",
+   "develop": [
+    "In your next five important conversations, summarise what you heard before responding.",
+    "Ask for feedback on how well you listen from someone you trust.",
+    "Practise asking open questions in meetings and with clients."
+   ],
+   "resources": [
+    {
+     "title": "Active Listening: Enhancing Communication Skills",
+     "provider": "Coursera",
+     "url": "https://www.coursera.org/learn/active-listening-enhancing-communication-skills",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "sustainable-resources",
+   "name": "Sustainable resource management",
+   "mode": "onet",
+   "elements": [
+    "2.B.5.c",
+    "4.A.4.c.3"
+   ],
+   "approx": true,
+   "techPattern": "facilities management|energy|environmental|inventory",
+   "why": "Using materials, energy and money efficiently is both a cost and a climate priority for many employers.",
+   "develop": [
+    "Measure one resource your work uses (materials, energy, travel or spend) and find a way to reduce it.",
+    "Learn the sustainability targets your organisation or sector has committed to.",
+    "Take a short course on sustainability in your industry."
+   ],
+   "resources": [
+    {
+     "title": "SDG Academy courses",
+     "provider": "UN Sustainable Development Solutions Network",
+     "url": "https://sdgacademy.org/",
+     "cost": "free"
+    },
+    {
+     "title": "UN CC:Learn",
+     "provider": "United Nations",
+     "url": "https://unccelearn.org/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "customer-service",
+   "name": "Customer service and service orientation",
+   "mode": "onet",
+   "elements": [
+    "2.B.1.f",
+    "2.C.1.e",
+    "4.A.4.a.8"
+   ],
+   "techPattern": "customer relationship|point of sale|call center|help desk",
+   "why": "As routine queries move to self-service and chat tools, the complex, sensitive and high-value interactions left for people need stronger service skills.",
+   "develop": [
+    "Review recent customer or client feedback and pick one recurring problem to solve.",
+    "Practise handling a difficult conversation with a colleague using a real scenario.",
+    "Learn how any chatbot or self-service tool in your area hands over to people, and improve the handover."
+   ],
+   "resources": [
+    {
+     "title": "Active Listening: Enhancing Communication Skills",
+     "provider": "Coursera",
+     "url": "https://www.coursera.org/learn/active-listening-enhancing-communication-skills",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "design-ux",
+   "name": "Design and user experience",
+   "mode": "onet",
+   "elements": [
+    "2.C.3.c",
+    "2.B.3.b",
+    "4.A.3.b.2"
+   ],
+   "techPattern": "computer aided design|graphics|web page creation|user interface|prototyp|3d",
+   "why": "Products, services and AI tools succeed when they are easy and safe to use; designing around people's real needs is a durable skill.",
+   "develop": [
+    "Watch three people use something you designed or rely on, and note where they struggle.",
+    "Learn the basics of accessibility so your work can be used by everyone.",
+    "Redesign one form, document or screen you own and test it again."
+   ],
+   "resources": [
+    {
+     "title": "UX articles and videos",
+     "provider": "Nielsen Norman Group",
+     "url": "https://www.nngroup.com/articles/",
+     "cost": "free"
+    },
+    {
+     "title": "Accessibility fundamentals",
+     "provider": "W3C Web Accessibility Initiative",
+     "url": "https://www.w3.org/WAI/fundamentals/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "detail-dependability",
+   "name": "Attention to detail and dependability",
+   "mode": "foundation",
+   "elements": [],
+   "why": "Checking AI-assisted and automated work carefully, and being someone others can rely on, matters more as output gets faster.",
+   "develop": [
+    "Add a final review step to your most important recurring deliverable.",
+    "Track your commitments and their delivery dates for a month."
+   ],
+   "resources": []
+  },
+  {
+   "id": "mentoring-teaching",
+   "name": "Mentoring and teaching",
+   "mode": "onet",
+   "elements": [
+    "2.B.1.e",
+    "4.A.4.b.3",
+    "4.A.4.b.5",
+    "2.C.6"
+   ],
+   "techPattern": "learning management|computer based training|educational|instructional",
+   "why": "Organisations that reskill their workforce rely on people who can pass on know-how, including how to work well with new tools.",
+   "develop": [
+    "Offer to onboard the next new starter in your team and ask them for feedback.",
+    "Turn one thing you do well into a short guide or session for colleagues.",
+    "Learn a simple coaching model, such as GROW, and use it in one conversation a week."
+   ],
+   "resources": [
+    {
+     "title": "Foundations of Teaching for Learning: Learners and Learning",
+     "provider": "Commonwealth Education Trust via Coursera",
+     "url": "https://www.coursera.org/learn/teaching-learning",
+     "cost": "free to audit"
+    },
+    {
+     "title": "Coaching Skills for Managers",
+     "provider": "University of California, Davis via Coursera",
+     "url": "https://www.coursera.org/specializations/coaching-skills-manager",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "math-statistics",
+   "name": "Mathematical and statistical thinking",
+   "mode": "onet",
+   "elements": [
+    "2.A.1.e",
+    "2.C.4.a"
+   ],
+   "techPattern": "statistic|analytical or scientific|mathematical|spreadsheet",
+   "why": "Reading numbers critically, judging uncertainty and spotting misleading statistics protects you from confident but wrong answers, including from AI.",
+   "develop": [
+    "Refresh the statistics you use most: averages, distributions, percentages and margins of error.",
+    "Recalculate one figure you rely on at work from its source data.",
+    "Practise explaining a chart's uncertainty in plain language."
+   ],
+   "resources": [
+    {
+     "title": "Statistics and probability",
+     "provider": "Khan Academy",
+     "url": "https://www.khanacademy.org/math/statistics-probability",
+     "cost": "free"
+    },
+    {
+     "title": "OpenIntro Statistics (textbook)",
+     "provider": "OpenIntro",
+     "url": "https://www.openintro.org/book/os/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "energy-environment-literacy",
+   "name": "Energy and environmental systems literacy",
+   "mode": "onet",
+   "elements": [
+    "2.C.4.b",
+    "2.C.3.d",
+    "2.C.3.b"
+   ],
+   "approx": true,
+   "techPattern": "energy|building information|electrical|power",
+   "why": "The energy transition is changing buildings, transport, utilities and manufacturing; understanding how energy systems work opens new kinds of work in many trades and professions.",
+   "develop": [
+    "Learn how energy is used in your workplace or the projects you work on.",
+    "Take a short course on renewable energy, efficiency or climate basics.",
+    "Find out which low-carbon technologies your sector is adopting and what skills they require."
+   ],
+   "resources": [
+    {
+     "title": "UN CC:Learn",
+     "provider": "United Nations",
+     "url": "https://unccelearn.org/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "economic-financial-literacy",
+   "name": "Economic and financial literacy",
+   "mode": "onet",
+   "elements": [
+    "2.C.1.c",
+    "2.B.5.b"
+   ],
+   "techPattern": "accounting|financial|tax|spreadsheet",
+   "why": "Understanding costs, budgets and how your work creates value helps you make the case for your ideas and your role.",
+   "develop": [
+    "Learn how your team's budget is set and what drives its largest costs.",
+    "Estimate the cost and benefit of one improvement you would like to make.",
+    "Take an introductory course in economics or finance."
+   ],
+   "resources": [
+    {
+     "title": "Economics and finance",
+     "provider": "Khan Academy",
+     "url": "https://www.khanacademy.org/economics-finance-domain",
+     "cost": "free"
+    },
+    {
+     "title": "The Economy (free e-book)",
+     "provider": "CORE Econ",
+     "url": "https://www.core-econ.org/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "financial-operations-management",
+   "name": "Financial and operations management",
+   "mode": "onet",
+   "elements": [
+    "2.B.5.b",
+    "2.B.5.c",
+    "2.B.3.a",
+    "2.C.1.a"
+   ],
+   "techPattern": "accounting|enterprise resource|inventory|project management|financial",
+   "why": "Running budgets, resources and processes well is a core management skill that AI tools support but do not replace.",
+   "develop": [
+    "Take ownership of tracking one budget or resource and report on it monthly.",
+    "Map a process you manage and remove one unnecessary step.",
+    "Learn the basics of bookkeeping or operations management."
+   ],
+   "resources": [
+    {
+     "title": "Introduction to Operations Management",
+     "provider": "The Wharton School via Coursera",
+     "url": "https://www.coursera.org/learn/wharton-operations",
+     "cost": "free to audit"
+    },
+    {
+     "title": "Introduction to Financial Accounting",
+     "provider": "The Wharton School via Coursera",
+     "url": "https://www.coursera.org/learn/wharton-accounting",
+     "cost": "free to audit"
+    }
+   ]
+  },
+  {
+   "id": "communication",
+   "name": "Verbal and written communication",
+   "mode": "onet",
+   "elements": [
+    "2.A.1.c",
+    "2.A.1.d",
+    "2.A.1.a"
+   ],
+   "techPattern": "word processing|presentation|desktop publishing|electronic mail|video conferencing",
+   "why": "Clear writing and speaking is how judgement becomes action, and how you direct and check AI-assisted work.",
+   "develop": [
+    "Rewrite one document you send often so that its main point is in the first two lines.",
+    "Practise a short spoken update and ask for feedback on clarity.",
+    "Use a plain-language checklist on your next important message."
+   ],
+   "resources": [
+    {
+     "title": "Purdue Online Writing Lab",
+     "provider": "Purdue University",
+     "url": "https://owl.purdue.edu/",
+     "cost": "free"
+    },
+    {
+     "title": "Style guides (plain English)",
+     "provider": "GOV.UK",
+     "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "marketing-media",
+   "name": "Marketing and media",
+   "mode": "onet",
+   "elements": [
+    "2.C.1.d",
+    "2.C.9.b"
+   ],
+   "techPattern": "customer relationship|web page|social media|search engine|marketing|video creation|graphics",
+   "why": "Reaching audiences, telling a clear story and measuring what works are skills that travel across roles and sectors.",
+   "develop": [
+    "Define the audience, message and success measure for one piece of communication you produce.",
+    "Learn the analytics of one channel you use and review its results monthly.",
+    "Test two versions of a message and compare the results honestly."
+   ],
+   "resources": [
+    {
+     "title": "Skillshop",
+     "provider": "Google",
+     "url": "https://skillshop.withgoogle.com/",
+     "cost": "free"
+    },
+    {
+     "title": "Meta Blueprint",
+     "provider": "Meta",
+     "url": "https://www.facebook.com/business/learn",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "programming",
+   "name": "Programming",
+   "mode": "onet",
+   "elements": [
+    "2.B.3.e"
+   ],
+   "techPattern": "development environment|object or component|programming|web platform|compiler|program testing|scripting|configuration management",
+   "why": "Programming remains central to many technical roles, but employers surveyed by the WEF are divided on whether its use will grow. Reviewing, testing and designing software, including AI-written code, matters as much as writing it.",
+   "develop": [
+    "Automate one small, repetitive task with a script.",
+    "Use an AI coding assistant on a practice project and review every line it writes.",
+    "Learn testing and code review, which matter more when code is partly machine-written."
+   ],
+   "resources": [
+    {
+     "title": "CS50x: Introduction to Computer Science",
+     "provider": "Harvard University",
+     "url": "https://cs50.harvard.edu/x/",
+     "cost": "free"
+    },
+    {
+     "title": "freeCodeCamp curriculum",
+     "provider": "freeCodeCamp",
+     "url": "https://www.freecodecamp.org/learn/",
+     "cost": "free"
+    },
+    {
+     "title": "The Odin Project",
+     "provider": "The Odin Project",
+     "url": "https://www.theodinproject.com/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "multilingualism",
+   "name": "Multilingualism",
+   "mode": "onet",
+   "elements": [
+    "2.C.7.b"
+   ],
+   "techPattern": "translation|language",
+   "why": "Languages widen the clients, colleagues and markets you can work with, even as translation tools improve.",
+   "develop": [
+    "Practise a language used by your clients or colleagues for 15 minutes a day.",
+    "Learn the key terms of your field in a second language."
+   ],
+   "resources": [
+    {
+     "title": "Duolingo",
+     "provider": "Duolingo",
+     "url": "https://www.duolingo.com/",
+     "cost": "free basic"
+    }
+   ]
+  },
+  {
+   "id": "assisting-caring",
+   "name": "Assisting and caring",
+   "mode": "onet",
+   "elements": [
+    "4.A.4.a.5",
+    "2.C.5.b"
+   ],
+   "techPattern": "medical|electronic health|patient|electronic medical",
+   "why": "Care for people depends on presence, trust and physical help; demand for it grows as populations age.",
+   "develop": [
+    "Complete a recognised first-aid or care-skills refresher.",
+    "Learn how digital tools in your setting, such as records or monitoring, can free time for direct care."
+   ],
+   "resources": [
+    {
+     "title": "OpenWHO courses",
+     "provider": "World Health Organization",
+     "url": "https://openwho.org/",
+     "cost": "free"
+    }
+   ]
+  },
+  {
+   "id": "operating-equipment",
+   "name": "Operating equipment and machinery",
+   "mode": "onet",
+   "elements": [
+    "2.B.3.h",
+    "4.A.3.a.4",
+    "4.A.3.a.3"
+   ],
+   "techPattern": "industrial control|computer aided manufacturing|fleet|route navigation|machine control|telematics",
+   "why": "Equipment is becoming more automated and connected; operators who understand the controls, data and safety systems stay in demand.",
+   "develop": [
+    "Learn the diagnostic and data screens of the equipment you use, not only the controls.",
+    "Refresh the safety certification for your equipment.",
+    "Ask to be trained on a newer or more automated model."
+   ],
+   "resources": [
+    {
+     "title": "Work equipment and machinery",
+     "provider": "UK Health and Safety Executive",
+     "url": "https://www.hse.gov.uk/work-equipment-machinery/",
+     "cost": "free",
+     "jurisdiction": [
+      "GB"
+     ]
+    },
+    {
+     "title": "Training resources",
+     "provider": "U.S. Occupational Safety and Health Administration",
+     "url": "https://www.osha.gov/training",
+     "cost": "free",
+     "jurisdiction": [
+      "US"
+     ]
+    },
+    {
+     "title": "Canadian Centre for Occupational Health and Safety",
+     "provider": "CCOHS",
+     "url": "https://www.ccohs.ca/",
+     "cost": "free",
+     "jurisdiction": [
+      "CA"
+     ]
+    },
+    {
+     "title": "Safe Work Australia",
+     "provider": "Safe Work Australia",
+     "url": "https://www.safeworkaustralia.gov.au/",
+     "cost": "free",
+     "jurisdiction": [
+      "AU"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "constructing-installing",
+   "name": "Constructing and installing",
+   "mode": "onet",
+   "elements": [
+    "2.B.3.d",
+    "2.C.3.d"
+   ],
+   "techPattern": "computer aided design|building information|estimat|construction",
+   "why": "Building, installing and retrofitting work is expected to grow in many economies, including for the energy transition.",
+   "develop": [
+    "Add a certification for a growing installation area, such as heat pumps, solar or EV charging, where it fits your trade.",
+    "Learn to read digital plans or building information models used on your sites.",
+    "Keep a photo log of completed work as a portfolio."
+   ],
+   "resources": [
+    {
+     "title": "Construction",
+     "provider": "UK Health and Safety Executive",
+     "url": "https://www.hse.gov.uk/construction/",
+     "cost": "free",
+     "jurisdiction": [
+      "GB"
+     ]
+    },
+    {
+     "title": "Construction industry",
+     "provider": "U.S. Occupational Safety and Health Administration",
+     "url": "https://www.osha.gov/construction",
+     "cost": "free",
+     "jurisdiction": [
+      "US"
+     ]
+    },
+    {
+     "title": "Canadian Centre for Occupational Health and Safety",
+     "provider": "CCOHS",
+     "url": "https://www.ccohs.ca/",
+     "cost": "free",
+     "jurisdiction": [
+      "CA"
+     ]
+    },
+    {
+     "title": "Safe Work Australia",
+     "provider": "Safe Work Australia",
+     "url": "https://www.safeworkaustralia.gov.au/",
+     "cost": "free",
+     "jurisdiction": [
+      "AU"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handling-materials",
+   "name": "Handling and processing material resources",
+   "mode": "onet",
+   "elements": [
+    "4.A.3.a.2",
+    "2.C.2.a"
+   ],
+   "techPattern": "inventory|warehouse|materials requirements|barcode|point of sale",
+   "why": "Material handling is increasingly supported by scanners, inventory systems and robots; knowing how to work alongside them keeps the work safe and efficient.",
+   "develop": [
+    "Learn the inventory or warehouse system your workplace uses beyond basic scanning.",
+    "Refresh manual-handling and equipment safety training."
+   ],
+   "resources": [
+    {
+     "title": "Manual handling at work",
+     "provider": "UK Health and Safety Executive",
+     "url": "https://www.hse.gov.uk/msd/manual-handling/",
+     "cost": "free",
+     "jurisdiction": [
+      "GB"
+     ]
+    },
+    {
+     "title": "Training resources",
+     "provider": "U.S. Occupational Safety and Health Administration",
+     "url": "https://www.osha.gov/training",
+     "cost": "free",
+     "jurisdiction": [
+      "US"
+     ]
+    },
+    {
+     "title": "Canadian Centre for Occupational Health and Safety",
+     "provider": "CCOHS",
+     "url": "https://www.ccohs.ca/",
+     "cost": "free",
+     "jurisdiction": [
+      "CA"
+     ]
+    },
+    {
+     "title": "Safe Work Australia",
+     "provider": "Safe Work Australia",
+     "url": "https://www.safeworkaustralia.gov.au/",
+     "cost": "free",
+     "jurisdiction": [
+      "AU"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy-utilities-management",
+   "name": "Energy and utilities management",
+   "mode": "onet",
+   "elements": [
+    "2.B.3.g",
+    "2.B.3.h",
+    "2.C.4.b"
+   ],
+   "approx": true,
+   "techPattern": "energy|power|utility|supervisory control|scada",
+   "why": "Managing energy and utility systems efficiently is a growing priority as grids, buildings and industry decarbonise.",
+   "develop": [
+    "Learn how energy use is metered and reported where you work.",
+    "Take a short course on energy efficiency or renewable systems."
+   ],
+   "resources": [
+    {
+     "title": "UN CC:Learn",
+     "provider": "United Nations",
+     "url": "https://unccelearn.org/",
+     "cost": "free"
+    }
+   ]
+  }
+ ]
+}

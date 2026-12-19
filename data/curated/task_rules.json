@@ -1,0 +1,70 @@
+{
+  "_comment": "Career2032's transparent rules for grouping an occupation's O*NET task statements. Each O*NET task is linked to Detailed Work Activities, each of which belongs to one of 41 Generalized Work Activities (GWAs). Every GWA is assigned to one group below, following the task-content approach of Autor, Levy and Murnane (2003) and Acemoglu and Autor (2011): routine information handling and repetitive work in predictable settings is most open to automation; non-routine analytical, creative and technical work is where AI tools assist; interpersonal, caring, leadership and non-routine physical work rests most on people. A task takes the group most of its GWAs fall in; ties are broken by the first verb of the task statement (verbs below), then by the order human > augmentation > automation, so an uncertain task is never labelled automatable. These are qualitative editorial judgements, not measurements: they say nothing about how much working time a task takes or how likely it is to be automated.",
+  "version": "2026.12.1",
+  "groups": {
+    "automation": {
+      "label": "More susceptible to automation",
+      "short": "Routine",
+      "description": "Routine information handling or repetitive work in predictable settings: the kinds of task software, sensors and machines already take on most readily."
+    },
+    "augmentation": {
+      "label": "Likely to be enhanced by AI",
+      "short": "AI-assisted",
+      "description": "Analytical, creative or technical work where AI tools can search, draft, calculate or suggest, with a person directing and checking the result."
+    },
+    "human": {
+      "label": "More dependent on human expertise",
+      "short": "Human-led",
+      "description": "Work that rests on relationships, care, leadership, accountable judgement or skilled physical work in changing environments."
+    }
+  },
+  "gwa": {
+    "4.A.1.a.1": ["augmentation", "Searching for and gathering information is a core strength of AI search and summarisation tools."],
+    "4.A.1.a.2": ["automation", "Watching processes, materials or surroundings is increasingly done by sensors, dashboards and alerts."],
+    "4.A.1.b.1": ["augmentation", "Computer vision and pattern recognition can flag objects and events for a person to confirm."],
+    "4.A.1.b.2": ["human", "Inspecting equipment and structures on site relies on physical access, senses and accountable sign-off."],
+    "4.A.1.b.3": ["augmentation", "Estimating quantities, costs or sizes is supported by calculation and modelling tools."],
+    "4.A.2.a.1": ["human", "Judging the quality of services, work or people depends on context and accountable judgement."],
+    "4.A.2.a.2": ["automation", "Compiling, coding, categorising, calculating and verifying information is routine information processing."],
+    "4.A.2.a.3": ["augmentation", "Checking information against standards can be pre-screened by software, with a person accountable for the decision."],
+    "4.A.2.a.4": ["augmentation", "Analysing data is where AI and analytics tools add the most speed, with people framing questions and checking results."],
+    "4.A.2.b.1": ["human", "Making decisions and solving novel problems carries accountability that stays with people."],
+    "4.A.2.b.2": ["augmentation", "Generative AI can propose ideas and drafts; people select, refine and take responsibility for them."],
+    "4.A.2.b.3": ["augmentation", "Keeping knowledge current is accelerated by AI search and summarisation."],
+    "4.A.2.b.4": ["human", "Setting objectives and strategy depends on values, priorities and organisational judgement."],
+    "4.A.2.b.5": ["automation", "Scheduling is rules-based and widely handled by scheduling software."],
+    "4.A.2.b.6": ["augmentation", "Planning and prioritising work is supported by planning tools, with people weighing trade-offs."],
+    "4.A.3.a.1": ["human", "General physical work in varied settings remains hard to automate."],
+    "4.A.3.a.2": ["automation", "Repetitive handling and moving of objects in structured settings is where robotics is advancing most."],
+    "4.A.3.a.3": ["automation", "Controlling machines and processes is increasingly done by automated control systems."],
+    "4.A.3.a.4": ["augmentation", "Operating vehicles and equipment is increasingly assisted by driver-assistance, guidance and telematics."],
+    "4.A.3.b.1": ["augmentation", "Computer-based work is where AI assistants for writing, coding and analysis act directly."],
+    "4.A.3.b.2": ["augmentation", "Drafting and specifying technical designs is supported by CAD and generative design tools."],
+    "4.A.3.b.4": ["human", "Repairing and maintaining mechanical equipment needs hands-on diagnosis in varied conditions."],
+    "4.A.3.b.5": ["human", "Repairing and maintaining electronic equipment needs hands-on diagnosis in varied conditions."],
+    "4.A.3.b.6": ["automation", "Documenting and recording information is routine and increasingly captured automatically or transcribed by AI."],
+    "4.A.4.a.1": ["augmentation", "Explaining and translating information is supported by AI translation and summarisation, with people ensuring accuracy and context."],
+    "4.A.4.a.2": ["human", "Communicating with colleagues depends on relationships and shared context."],
+    "4.A.4.a.3": ["human", "Representing an organisation to clients, partners and the public relies on trust and relationships."],
+    "4.A.4.a.4": ["human", "Building and maintaining relationships is inherently interpersonal."],
+    "4.A.4.a.5": ["human", "Assisting and caring for people depends on empathy, presence and physical care."],
+    "4.A.4.a.6": ["human", "Selling and persuading depends on trust and reading people."],
+    "4.A.4.a.7": ["human", "Resolving conflicts and negotiating depends on judgement and interpersonal skill."],
+    "4.A.4.a.8": ["human", "Working directly with the public relies on presence and interpersonal skill."],
+    "4.A.4.b.1": ["human", "Coordinating people's work depends on leadership and relationships."],
+    "4.A.4.b.2": ["human", "Building teams is inherently interpersonal."],
+    "4.A.4.b.3": ["human", "Teaching and training others rests on human relationships, with AI as a supporting tool."],
+    "4.A.4.b.4": ["human", "Guiding and motivating people is a leadership responsibility."],
+    "4.A.4.b.5": ["human", "Coaching and developing others is inherently interpersonal."],
+    "4.A.4.b.6": ["augmentation", "Advice draws on knowledge that AI tools can research and organise; the advisor remains accountable."],
+    "4.A.4.c.1": ["automation", "Routine administration such as filing and processing paperwork is highly automatable."],
+    "4.A.4.c.2": ["human", "Recruiting and staffing decisions depend on judgement about people."],
+    "4.A.4.c.3": ["augmentation", "Tracking budgets, stock and resources is increasingly automated; decisions about resources stay with people."]
+  },
+  "verbs": {
+    "automation": ["record", "enter", "file", "type", "compile", "tabulate", "transcribe", "sort", "schedule", "process", "calculate", "collate", "log", "post", "copy", "scan", "count", "weigh", "label", "stock"],
+    "augmentation": ["analyze", "research", "draft", "write", "design", "develop", "prepare", "review", "evaluate", "create", "program", "test", "model", "estimate", "translate", "summarize", "plan", "compose", "edit", "code", "debug", "forecast", "interpret", "investigate", "compare", "assess", "identify", "search", "monitor"],
+    "human": ["counsel", "negotiate", "lead", "supervise", "mentor", "train", "teach", "care", "comfort", "persuade", "direct", "coordinate", "inspect", "install", "repair", "treat", "administer", "advocate", "interview", "consult", "collaborate", "confer", "meet", "present", "perform", "assist", "examine", "diagnose", "manage", "advise", "build", "construct", "operate", "maintain", "resolve", "motivate", "represent", "sell"]
+  },
+  "tieOrder": ["human", "augmentation", "automation"]
+}

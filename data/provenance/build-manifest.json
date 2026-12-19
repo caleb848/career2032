@@ -1,0 +1,530 @@
+{
+  "version": "2026.12.1",
+  "builtFrom": "Sources retrieved 2026-12-19 (see sources.json and sources.lock.json)",
+  "counts": {
+    "occupations": 923,
+    "excludedNoTasks": 93,
+    "searchTitles": 45495,
+    "searchTitlesCore": 7791,
+    "withUS": 923,
+    "withCA": 923,
+    "withGB": 923,
+    "withExposure": 920,
+    "withWEF": 153,
+    "tasks": 18838
+  },
+  "checks": [
+    {
+      "check": "O*NET occupations with task data",
+      "ok": true,
+      "detail": "923 included, 93 excluded (no task statements)"
+    },
+    {
+      "check": "GWA dictionary",
+      "ok": true,
+      "detail": "41 generalized work activities"
+    },
+    {
+      "check": "Every included occupation has a 2018 SOC code",
+      "ok": true,
+      "detail": "missing: []"
+    },
+    {
+      "check": "ESCO crosswalk rows",
+      "ok": true,
+      "detail": "8628 rows, 958 O*NET codes linked"
+    },
+    {
+      "check": "ILO Annex Table A1 parsed",
+      "ok": true,
+      "detail": "427 ISCO-08 unit groups; labels by category: {'Gradient 4': 13, 'Gradient 3': 38, 'Gradient 2': 44, 'Gradient 1': 17, 'Minimal Exposure': 84, 'Not Exposed': 231}"
+    },
+    {
+      "check": "ILO labels consistent with Table 5 rules (rounded inputs)",
+      "ok": true,
+      "detail": "4 boundary cases where rounded mean/SD disagree with the published label (published label is used): ['1323', '3154', '1311', '5245']"
+    },
+    {
+      "check": "BLS growth categories recognised",
+      "ok": true,
+      "detail": "unrecognised: {}"
+    },
+    {
+      "check": "BLS coverage",
+      "ok": true,
+      "detail": "923 of 923 occupations"
+    },
+    {
+      "check": "COPS all-occupations total",
+      "ok": true,
+      "detail": "{'label': 'All occupations', 'employment2025': 21028700, 'growth': 1743000, 'growthPct': 8.3}"
+    },
+    {
+      "check": "COPS occupations",
+      "ok": true,
+      "detail": "516 NOC 2021 unit groups; 459 with a labour market assessment"
+    },
+    {
+      "check": "StatCan concordances loaded",
+      "ok": true,
+      "detail": "867 SOC codes, 500 NOC 2016 codes"
+    },
+    {
+      "check": "NOC 2021 example titles",
+      "ok": true,
+      "detail": "27932 distinct example titles"
+    },
+    {
+      "check": "Canadian coverage",
+      "ok": true,
+      "detail": "923 of 923 occupations linked to COPS ({'title': 773, 'concordance': 150}; 66 with title evidence below weight 3 use the concordance)"
+    },
+    {
+      "check": "ONS coding index ISCO links",
+      "ok": true,
+      "detail": "425 ISCO-08 unit groups linked to SOC 2020; 26 sub-major groups"
+    },
+    {
+      "check": "UK sub-major group projections",
+      "ok": true,
+      "detail": "26 sub-major groups"
+    },
+    {
+      "check": "UK coverage",
+      "ok": true,
+      "detail": "923 of 923 occupations mapped to a SOC 2020 sub-major group ({'title': 863, 'isco': 60}; 35 with title evidence below weight 3 use the ISCO route)"
+    },
+    {
+      "check": "UK title links agree with the independent ISCO route",
+      "ok": true,
+      "detail": "610 of 862 title-linked occupations (70.8%) get the same sub-major group from the ISCO route"
+    },
+    {
+      "check": "ILO exposure coverage",
+      "ok": true,
+      "detail": "920 of 923 occupations (897 through a unit-group row, 23 through ESCO occupation rows)"
+    },
+    {
+      "check": "ISCO links: Elementary School Teachers -> 2341, Telemarketers -> 5244",
+      "ok": true,
+      "detail": "2341, 5244"
+    },
+    {
+      "check": "WEF role map codes exist in O*NET 31.1",
+      "ok": true,
+      "detail": "invalid: []"
+    },
+    {
+      "check": "WEF role map refers only to roles named in the report",
+      "ok": true,
+      "detail": "unknown: []"
+    },
+    {
+      "check": "Curated synonyms point at included occupations",
+      "ok": true,
+      "detail": "invalid: []"
+    },
+    {
+      "check": "Slugs unique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "Unrated occupations borrow ratings from rated related occupations",
+      "ok": true,
+      "detail": "13 borrowed; without donor: []"
+    }
+  ],
+  "unmappedWefRoles": [
+    "AI and machine learning specialists",
+    "Autonomous and electric vehicle specialists",
+    "Big data specialists",
+    "Internet of things specialists",
+    "Process automation specialists",
+    "Sales and purchasing agents and brokers"
+  ],
+  "excludedOccupations": [
+    [
+      "11-9039.00",
+      "Education Administrators, All Other"
+    ],
+    [
+      "11-9179.00",
+      "Personal Service Managers, All Other"
+    ],
+    [
+      "11-9199.00",
+      "Managers, All Other"
+    ],
+    [
+      "13-1199.00",
+      "Business Operations Specialists, All Other"
+    ],
+    [
+      "13-2099.00",
+      "Financial Specialists, All Other"
+    ],
+    [
+      "15-1299.00",
+      "Computer Occupations, All Other"
+    ],
+    [
+      "15-2099.00",
+      "Mathematical Science Occupations, All Other"
+    ],
+    [
+      "17-2199.00",
+      "Engineers, All Other"
+    ],
+    [
+      "17-3019.00",
+      "Drafters, All Other"
+    ],
+    [
+      "17-3029.00",
+      "Engineering Technologists and Technicians, Except Drafters, All Other"
+    ],
+    [
+      "19-1029.00",
+      "Biological Scientists, All Other"
+    ],
+    [
+      "19-1099.00",
+      "Life Scientists, All Other"
+    ],
+    [
+      "19-2099.00",
+      "Physical Scientists, All Other"
+    ],
+    [
+      "19-3039.00",
+      "Psychologists, All Other"
+    ],
+    [
+      "19-3099.00",
+      "Social Scientists and Related Workers, All Other"
+    ],
+    [
+      "19-4099.00",
+      "Life, Physical, and Social Science Technicians, All Other"
+    ],
+    [
+      "21-1019.00",
+      "Counselors, All Other"
+    ],
+    [
+      "21-1029.00",
+      "Social Workers, All Other"
+    ],
+    [
+      "21-1099.00",
+      "Community and Social Service Specialists, All Other"
+    ],
+    [
+      "21-2099.00",
+      "Religious Workers, All Other"
+    ],
+    [
+      "23-2099.00",
+      "Legal Support Workers, All Other"
+    ],
+    [
+      "25-1069.00",
+      "Social Sciences Teachers, Postsecondary, All Other"
+    ],
+    [
+      "25-1199.00",
+      "Postsecondary Teachers, All Other"
+    ],
+    [
+      "25-2059.00",
+      "Special Education Teachers, All Other"
+    ],
+    [
+      "25-3099.00",
+      "Teachers and Instructors, All Other"
+    ],
+    [
+      "25-9049.00",
+      "Teaching Assistants, All Other"
+    ],
+    [
+      "25-9099.00",
+      "Educational Instruction and Library Workers, All Other"
+    ],
+    [
+      "27-1019.00",
+      "Artists and Related Workers, All Other"
+    ],
+    [
+      "27-1029.00",
+      "Designers, All Other"
+    ],
+    [
+      "27-2099.00",
+      "Entertainers and Performers, Sports and Related Workers, All Other"
+    ],
+    [
+      "27-3099.00",
+      "Media and Communication Workers, All Other"
+    ],
+    [
+      "27-4099.00",
+      "Media and Communication Equipment Workers, All Other"
+    ],
+    [
+      "29-1029.00",
+      "Dentists, All Other Specialists"
+    ],
+    [
+      "29-1129.00",
+      "Therapists, All Other"
+    ],
+    [
+      "29-1229.00",
+      "Physicians, All Other"
+    ],
+    [
+      "29-1249.00",
+      "Surgeons, All Other"
+    ],
+    [
+      "29-1299.00",
+      "Healthcare Diagnosing or Treating Practitioners, All Other"
+    ],
+    [
+      "29-2099.00",
+      "Health Technologists and Technicians, All Other"
+    ],
+    [
+      "29-9099.00",
+      "Healthcare Practitioners and Technical Workers, All Other"
+    ],
+    [
+      "31-9099.00",
+      "Healthcare Support Workers, All Other"
+    ],
+    [
+      "33-1099.00",
+      "First-Line Supervisors of Protective Service Workers, All Other"
+    ],
+    [
+      "33-9099.00",
+      "Protective Service Workers, All Other"
+    ],
+    [
+      "35-2019.00",
+      "Cooks, All Other"
+    ],
+    [
+      "35-9099.00",
+      "Food Preparation and Serving Related Workers, All Other"
+    ],
+    [
+      "37-2019.00",
+      "Building Cleaning Workers, All Other"
+    ],
+    [
+      "37-3019.00",
+      "Grounds Maintenance Workers, All Other"
+    ],
+    [
+      "39-3019.00",
+      "Gambling Service Workers, All Other"
+    ],
+    [
+      "39-3099.00",
+      "Entertainment Attendants and Related Workers, All Other"
+    ],
+    [
+      "39-9099.00",
+      "Personal Care and Service Workers, All Other"
+    ],
+    [
+      "41-9099.00",
+      "Sales and Related Workers, All Other"
+    ],
+    [
+      "43-2099.00",
+      "Communications Equipment Operators, All Other"
+    ],
+    [
+      "43-3099.00",
+      "Financial Clerks, All Other"
+    ],
+    [
+      "43-4199.00",
+      "Information and Record Clerks, All Other"
+    ],
+    [
+      "43-9199.00",
+      "Office and Administrative Support Workers, All Other"
+    ],
+    [
+      "45-2099.00",
+      "Agricultural Workers, All Other"
+    ],
+    [
+      "45-4029.00",
+      "Logging Workers, All Other"
+    ],
+    [
+      "47-3019.00",
+      "Helpers, Construction Trades, All Other"
+    ],
+    [
+      "47-4099.00",
+      "Construction and Related Workers, All Other"
+    ],
+    [
+      "47-5049.00",
+      "Underground Mining Machine Operators, All Other"
+    ],
+    [
+      "47-5099.00",
+      "Extraction Workers, All Other"
+    ],
+    [
+      "49-9069.00",
+      "Precision Instrument and Equipment Repairers, All Other"
+    ],
+    [
+      "49-9099.00",
+      "Installation, Maintenance, and Repair Workers, All Other"
+    ],
+    [
+      "51-2099.00",
+      "Assemblers and Fabricators, All Other"
+    ],
+    [
+      "51-3099.00",
+      "Food Processing Workers, All Other"
+    ],
+    [
+      "51-4199.00",
+      "Metal Workers and Plastic Workers, All Other"
+    ],
+    [
+      "51-6099.00",
+      "Textile, Apparel, and Furnishings Workers, All Other"
+    ],
+    [
+      "51-7099.00",
+      "Woodworkers, All Other"
+    ],
+    [
+      "51-8099.00",
+      "Plant and System Operators, All Other"
+    ],
+    [
+      "51-9199.00",
+      "Production Workers, All Other"
+    ],
+    [
+      "53-1049.00",
+      "First-Line Supervisors of Transportation Workers, All Other"
+    ],
+    [
+      "53-3099.00",
+      "Motor Vehicle Operators, All Other"
+    ],
+    [
+      "53-4099.00",
+      "Rail Transportation Workers, All Other"
+    ],
+    [
+      "53-6099.00",
+      "Transportation Workers, All Other"
+    ],
+    [
+      "53-7199.00",
+      "Material Moving Workers, All Other"
+    ],
+    [
+      "55-1011.00",
+      "Air Crew Officers"
+    ],
+    [
+      "55-1012.00",
+      "Aircraft Launch and Recovery Officers"
+    ],
+    [
+      "55-1013.00",
+      "Armored Assault Vehicle Officers"
+    ],
+    [
+      "55-1014.00",
+      "Artillery and Missile Officers"
+    ],
+    [
+      "55-1015.00",
+      "Command and Control Center Officers"
+    ],
+    [
+      "55-1016.00",
+      "Infantry Officers"
+    ],
+    [
+      "55-1017.00",
+      "Special Forces Officers"
+    ],
+    [
+      "55-1019.00",
+      "Military Officer Special and Tactical Operations Leaders, All Other"
+    ],
+    [
+      "55-2011.00",
+      "First-Line Supervisors of Air Crew Members"
+    ],
+    [
+      "55-2012.00",
+      "First-Line Supervisors of Weapons Specialists/Crew Members"
+    ],
+    [
+      "55-2013.00",
+      "First-Line Supervisors of All Other Tactical Operations Specialists"
+    ],
+    [
+      "55-3011.00",
+      "Air Crew Members"
+    ],
+    [
+      "55-3012.00",
+      "Aircraft Launch and Recovery Specialists"
+    ],
+    [
+      "55-3013.00",
+      "Armored Assault Vehicle Crew Members"
+    ],
+    [
+      "55-3014.00",
+      "Artillery and Missile Crew Members"
+    ],
+    [
+      "55-3015.00",
+      "Command and Control Center Specialists"
+    ],
+    [
+      "55-3016.00",
+      "Infantry"
+    ],
+    [
+      "55-3018.00",
+      "Special Forces"
+    ],
+    [
+      "55-3019.00",
+      "Military Enlisted Tactical Operations and Air/Weapons Specialists and Crew Members, All Other"
+    ]
+  ],
+  "outputs": {
+    "files": 927,
+    "bytes": 14384815,
+    "sha256": {
+      "meta.json": "e3d55635a67991495d15a71bfdd6b68627a2ff3a954968ef16bced0e14baa8e1",
+      "occupations.json": "4785482383a6278b436103449553867bd179fb644b001aafffdc7e8f5dca1cc3",
+      "search-core.json": "9ff11da7c521e03eb7251318f392e68406b1571a2aedda0f1197fddfd3e89191",
+      "search-full.json": "89f2725900cd6604f41b6bf671a7d625607e76d900340fb163daa871255e3b20"
+    }
+  }
+}

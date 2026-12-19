@@ -1,0 +1,627 @@
+{
+ "_comment": "Curated facts from the World Economic Forum's Future of Jobs Report 2027. The report is (c) World Economic Forum, all rights reserved, and is NOT redistributed in this repository. This file holds short paraphrased statements and role/skill list memberships with page references so every claim shown in the app can be checked against the original. No figure or table is reproduced. Page numbers are the printed page numbers of the PDF (they match the PDF page index). Verified by hand against the PDF on 2026-12-19.",
+ "source": {
+  "id": "wef_fjr_2027",
+  "title": "Future of Jobs Report 2027",
+  "publisher": "World Economic Forum",
+  "published": "2026-12",
+  "publishedLabel": "Insight Report, December 2026",
+  "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
+  "pdfUrl": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf",
+  "forecastPeriod": "2027–2032",
+  "geography": "Global employer survey; 55 economies; 28 industry clusters",
+  "method": "Future of Jobs Survey 2026, fielded May to September 2026: expectations of more than 1,500 major employers representing over 24 million workers across 28 industries and 55 economies (p.5, p.11).",
+  "licence": "© World Economic Forum. All rights reserved. Facts are cited with page references; no figures or tables are reproduced."
+ },
+ "roleLists": {
+  "fastest_growing": {
+   "label": "Among the 15 fastest-growing job roles (by expected net growth as a share of current workforce)",
+   "figure": "Figure 2.1",
+   "page": 23,
+   "roles": [
+    "Security management specialists",
+    "Process automation specialists",
+    "AI and machine learning specialists",
+    "Internet of things specialists",
+    "Data warehousing specialists",
+    "Information security analysts",
+    "Mathematicians, actuaries and statisticians",
+    "Nurses",
+    "Full stack engineers",
+    "Big data specialists",
+    "Broadcasting technicians",
+    "Autonomous and electric vehicle specialists",
+    "Solar energy installation and system engineers",
+    "Data analysts and scientists",
+    "Environmental engineers"
+   ]
+  },
+  "fastest_declining": {
+   "label": "Among the 15 fastest-declining job roles (by expected net decline as a share of current workforce)",
+   "figure": "Figure 2.1",
+   "page": 23,
+   "roles": [
+    "Postal workers",
+    "Data entry clerks",
+    "Material-recording and stock-keeping clerks",
+    "Web developers",
+    "Administrative assistants",
+    "Accounting, bookkeeping and payroll clerks",
+    "Bank tellers and related clerks",
+    "Legal secretaries",
+    "Software testers",
+    "Customer service workers",
+    "Cashiers",
+    "Handicraft workers",
+    "Telemarketers",
+    "Door-to-door sales workers, news and street vendors, and related workers",
+    "Executive assistants"
+   ]
+  },
+  "largest_growth": {
+   "label": "Among the 15 job roles with the largest expected net job growth in absolute numbers",
+   "figure": "Figure 2.3",
+   "page": 26,
+   "roles": [
+    "Agricultural workers",
+    "Construction trades workers",
+    "Nurses",
+    "Gardeners, horticultural and nursery workers",
+    "Food and beverage serving workers",
+    "Heavy truck and bus drivers",
+    "Social work and counselling professionals",
+    "Health technologists and technicians",
+    "Food processing workers",
+    "Personal care workers",
+    "Fishing and hunting workers",
+    "Janitors and other building cleaners",
+    "Construction laborers",
+    "Light truck or delivery services drivers",
+    "Primary school and early childhood teachers"
+   ]
+  },
+  "largest_decline": {
+   "label": "Among the 15 job roles with the largest expected net job decline in absolute numbers",
+   "figure": "Figure 2.3",
+   "page": 26,
+   "roles": [
+    "Cashiers",
+    "Material-recording and stock-keeping clerks",
+    "Administrative assistants",
+    "Customer service workers",
+    "Accounting, bookkeeping and payroll clerks",
+    "Shop salespersons",
+    "Accountants and auditors",
+    "Data entry clerks",
+    "Bank tellers and related clerks",
+    "Executive assistants",
+    "Recruiters",
+    "Graphic designers",
+    "Software testers",
+    "Paralegals and legal assistants",
+    "Telemarketers"
+   ]
+  }
+ },
+ "pathways": {
+  "_note": "Chapter 4 groups declining roles by the transition options open to workers, using O*NET Related Occupations similarity ranks (very close = rank 1-5, close = 6-10, distant = 11+; Table 4.1, p.69) and expected growth of destination roles (fast-growing = at or above the median expected growth; Table 4.2, p.71). Group membership verified from the panel layout of Figure 4.7, p.72.",
+  "definitionsPage": 71,
+  "figurePage": 72,
+  "classes": {
+   "clear": {
+    "label": "Clear pathways",
+    "definition": "At least one closely related destination role that employers expect to grow fast.",
+    "roles": [
+     "Material-recording and stock-keeping clerks",
+     "Web developers",
+     "Bank tellers and related clerks",
+     "Software testers",
+     "Insurance underwriters",
+     "Graphic designers",
+     "Recruiters",
+     "Survey researchers",
+     "Paralegals and legal assistants",
+     "Title examiners, abstractors and searchers",
+     "Business services and administration managers",
+     "Credit and loans officers",
+     "Financial analysts"
+    ]
+   },
+   "stretch": {
+    "label": "Stretch pathways",
+    "definition": "At least three related growing destination roles, but none both closely related and fast-growing, so moves may take more effort or a bigger change in the type of work.",
+    "roles": [
+     "Administrative assistants",
+     "Customer service workers",
+     "Telemarketers",
+     "Door-to-door sales workers, news and street vendors, and related workers",
+     "Executive assistants",
+     "Accountants and auditors",
+     "Shop salespersons",
+     "Finance and insurance clerks"
+    ]
+   },
+   "limited": {
+    "label": "Limited pathways",
+    "definition": "Two or fewer related growing destination roles in the survey dataset.",
+    "roles": [
+     "Postal workers",
+     "Data entry clerks",
+     "Accounting, bookkeeping and payroll clerks",
+     "Cashiers",
+     "Handicraft workers",
+     "Sheet and structural metal workers"
+    ]
+   }
+  },
+  "statements": [
+   {
+    "id": "tech_declining_close_to_growing",
+    "roles": [
+     "Web developers",
+     "Software testers"
+    ],
+    "text": "The WEF finds that web developers and software testers sit closest to some of the fastest-growing roles in its dataset, such as full stack engineers and fintech engineers.",
+    "page": 73
+   },
+   {
+    "id": "very_close_destinations_declining",
+    "roles": [],
+    "text": "Many of the roles very closely related to declining jobs are themselves expected to decline.",
+    "page": 70
+   },
+   {
+    "id": "cross_family",
+    "roles": [],
+    "text": "Around six in ten pathways from declining to growing roles cross into a different job family.",
+    "page": 73
+   }
+  ]
+ },
+ "aiDeployment": {
+  "_note": "Section 5.3 and Figures 5.11-5.12. Deployment models are defined in Table 5.2 (p.95). Statements are employer expectations about how AI will be deployed by 2032, not measurements.",
+  "models": {
+   "task": "Task-level augmentation",
+   "workflow": "Workflow-level augmentation",
+   "e2e_oversight": "End-to-end automation under regular human oversight",
+   "e2e_limited": "End-to-end automation with limited human intervention",
+   "unclear": "No clear 2032 deployment vision yet"
+  },
+  "roleExamples": [
+   {
+    "model": "task",
+    "roles": [
+     "Social work and counselling professionals",
+     "Food processing workers",
+     "Sales and purchasing agents and brokers"
+    ],
+    "page": 95
+   },
+   {
+    "model": "workflow",
+    "roles": [
+     "Sales representatives",
+     "Industrial engineers"
+    ],
+    "page": 95
+   },
+   {
+    "model": "e2e_oversight",
+    "roles": [
+     "Autonomous and electric vehicle specialists",
+     "Renewable energy engineers",
+     "Security management specialists"
+    ],
+    "page": 95
+   },
+   {
+    "model": "e2e_limited",
+    "roles": [
+     "Software testers",
+     "Accounting, bookkeeping and payroll clerks",
+     "Web developers"
+    ],
+    "page": 96
+   },
+   {
+    "model": "unclear",
+    "roles": [
+     "Mechanical engineers",
+     "Shop salespersons"
+    ],
+    "page": 96
+   }
+  ],
+  "familyStatements": [
+   {
+    "socMajor": [
+     "15"
+    ],
+    "family": "Computer and mathematical",
+    "text": "Employers place computer and mathematical roles furthest towards higher-autonomy AI deployment, led by software testers and DevOps engineers, while system engineers sit closer to workflow-level augmentation.",
+    "page": 96
+   },
+   {
+    "socMajor": [
+     "43"
+    ],
+    "family": "Office and administrative",
+    "text": "Office and administrative roles, including administrative assistants and customer service workers, are concentrated around workflow-level augmentation.",
+    "page": 96
+   },
+   {
+    "socMajor": [
+     "25"
+    ],
+    "family": "Education and training",
+    "text": "Education and training roles are positioned closer to task-level augmentation.",
+    "page": 96
+   },
+   {
+    "socMajor": [
+     "21"
+    ],
+    "family": "Community and social services",
+    "text": "Community and social service roles are positioned closer to task-level augmentation.",
+    "page": 96
+   },
+   {
+    "socMajor": [
+     "53"
+    ],
+    "family": "Transportation and logistics",
+    "text": "Transportation and logistics roles are positioned closer to task-level augmentation.",
+    "page": 96
+   },
+   {
+    "socMajor": [
+     "47"
+    ],
+    "family": "Construction",
+    "text": "Construction shows a split: construction labourers sit closer to task-level augmentation, while construction trades workers are positioned around workflow-level augmentation.",
+    "page": 96
+   },
+   {
+    "socMajor": [
+     "41",
+     "11",
+     "17"
+    ],
+    "family": "Sales; management; architecture and engineering",
+    "text": "Within this job family, roles span different stages of workplace AI deployment.",
+    "page": 96
+   }
+  ]
+ },
+ "skillTrends": {
+  "_note": "Figure 3.6 (p.43) ranks 34 skills by net increase: the share of employers expecting increased use by 2032 minus the share expecting decreased use. The top ten are named in the text on p.43. Career2032 groups the remaining skills into two bands of its own: 'rising' (ranks 11-28) and 'mixed' (ranks 29-34, where far fewer employers expect a net increase). The underlying percentages are not reproduced.",
+  "page": 43,
+  "top10": [
+   "AI literacy",
+   "AI, automation and data application",
+   "Cybersecurity and networks",
+   "Technological literacy (excluding AI)",
+   "Agility, flexibility and resilience",
+   "Creative thinking",
+   "Analytical and systems thinking",
+   "Curiosity and lifelong learning",
+   "Leadership and social influence",
+   "Collaboration"
+  ],
+  "rising": [
+   "Talent management",
+   "Quality and risk management",
+   "Motivation and self-awareness",
+   "Autonomous systems application and design",
+   "Business ethics and governance",
+   "Active listening and empathy",
+   "Sustainable resource management",
+   "Customer service and service orientation",
+   "Design and user experience",
+   "Attention to detail and dependability",
+   "Mentoring and teaching",
+   "Mathematical and statistical thinking",
+   "Energy and environmental systems literacy",
+   "Economic and financial literacy",
+   "Financial and operations management",
+   "Verbal and written communication",
+   "Marketing and media",
+   "Energy and utilities management"
+  ],
+  "mixed": [
+   "Programming",
+   "Multilingualism",
+   "Assisting and caring",
+   "Operating equipment and machinery",
+   "Constructing and installing",
+   "Handling and processing material resources"
+  ],
+  "programmingNote": {
+   "text": "Employer views diverge on programming: a notable share expect its use to fall.",
+   "page": 7
+  }
+ },
+ "economyProfiles": {
+  "_note": "Each economy profile spans two pages and reports economy-wide employer expectations (not occupation-level forecasts). Career2032 links to them; it does not reproduce their contents.",
+  "profiles": {
+   "AR": [
+    119,
+    120
+   ],
+   "AU": [
+    121,
+    122
+   ],
+   "AT": [
+    123,
+    124
+   ],
+   "BH": [
+    125,
+    126
+   ],
+   "BE": [
+    127,
+    128
+   ],
+   "BR": [
+    129,
+    130
+   ],
+   "CA": [
+    131,
+    132
+   ],
+   "CN": [
+    133,
+    134
+   ],
+   "CO": [
+    135,
+    136
+   ],
+   "DK": [
+    137,
+    138
+   ],
+   "EG": [
+    139,
+    140
+   ],
+   "EE": [
+    141,
+    142
+   ],
+   "FI": [
+    143,
+    144
+   ],
+   "FR": [
+    145,
+    146
+   ],
+   "DE": [
+    147,
+    148
+   ],
+   "GR": [
+    149,
+    150
+   ],
+   "HK": [
+    151,
+    152
+   ],
+   "IN": [
+    153,
+    154
+   ],
+   "ID": [
+    155,
+    156
+   ],
+   "IE": [
+    157,
+    158
+   ],
+   "IL": [
+    159,
+    160
+   ],
+   "IT": [
+    161,
+    162
+   ],
+   "JP": [
+    163,
+    164
+   ],
+   "KZ": [
+    165,
+    166
+   ],
+   "KE": [
+    167,
+    168
+   ],
+   "LV": [
+    169,
+    170
+   ],
+   "LT": [
+    171,
+    172
+   ],
+   "MY": [
+    173,
+    174
+   ],
+   "MX": [
+    175,
+    176
+   ],
+   "MA": [
+    177,
+    178
+   ],
+   "NL": [
+    179,
+    180
+   ],
+   "NE": [
+    181,
+    182
+   ],
+   "NG": [
+    183,
+    184
+   ],
+   "NO": [
+    185,
+    186
+   ],
+   "OM": [
+    187,
+    188
+   ],
+   "PE": [
+    189,
+    190
+   ],
+   "PH": [
+    191,
+    192
+   ],
+   "PL": [
+    193,
+    194
+   ],
+   "PT": [
+    195,
+    196
+   ],
+   "QA": [
+    197,
+    198
+   ],
+   "RO": [
+    199,
+    200
+   ],
+   "SA": [
+    201,
+    202
+   ],
+   "SG": [
+    203,
+    204
+   ],
+   "ZA": [
+    205,
+    206
+   ],
+   "KR": [
+    207,
+    208
+   ],
+   "ES": [
+    209,
+    210
+   ],
+   "SE": [
+    211,
+    212
+   ],
+   "CH": [
+    213,
+    214
+   ],
+   "TH": [
+    215,
+    216
+   ],
+   "TR": [
+    217,
+    218
+   ],
+   "UA": [
+    219,
+    220
+   ],
+   "AE": [
+    221,
+    222
+   ],
+   "GB": [
+    223,
+    224
+   ],
+   "US": [
+    225,
+    226
+   ],
+   "ZW": [
+    227,
+    228
+   ]
+  },
+  "names": {
+   "AR": "Argentina",
+   "AU": "Australia",
+   "AT": "Austria",
+   "BH": "Bahrain",
+   "BE": "Belgium",
+   "BR": "Brazil",
+   "CA": "Canada",
+   "CN": "China",
+   "CO": "Colombia",
+   "DK": "Denmark",
+   "EG": "Egypt",
+   "EE": "Estonia",
+   "FI": "Finland",
+   "FR": "France",
+   "DE": "Germany",
+   "GR": "Greece",
+   "HK": "Hong Kong SAR, China",
+   "IN": "India",
+   "ID": "Indonesia",
+   "IE": "Ireland",
+   "IL": "Israel",
+   "IT": "Italy",
+   "JP": "Japan",
+   "KZ": "Kazakhstan",
+   "KE": "Kenya",
+   "LV": "Latvia",
+   "LT": "Lithuania",
+   "MY": "Malaysia",
+   "MX": "Mexico",
+   "MA": "Morocco",
+   "NL": "Netherlands",
+   "NE": "Niger",
+   "NG": "Nigeria",
+   "NO": "Norway",
+   "OM": "Oman",
+   "PE": "Peru",
+   "PH": "Philippines",
+   "PL": "Poland",
+   "PT": "Portugal",
+   "QA": "Qatar",
+   "RO": "Romania",
+   "SA": "Saudi Arabia",
+   "SG": "Singapore",
+   "ZA": "South Africa",
+   "KR": "South Korea",
+   "ES": "Spain",
+   "SE": "Sweden",
+   "CH": "Switzerland",
+   "TH": "Thailand",
+   "TR": "Türkiye",
+   "UA": "Ukraine",
+   "AE": "United Arab Emirates",
+   "GB": "United Kingdom",
+   "US": "United States of America",
+   "ZW": "Zimbabwe"
+  },
+  "_verified": "Each ISO code's first profile page was checked against the economy name printed on that page of the PDF (2026-12-19)."
+ }
+}

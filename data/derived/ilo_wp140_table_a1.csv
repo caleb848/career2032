@@ -1,0 +1,428 @@
+isco08,title,exposure,mean,sd,pdf_page
+1111,Legislators,Not Exposed,0.31,0.04,58
+1112,Senior Government Officials,Minimal Exposure,0.38,0.08,54
+1113,Traditional Chiefs and Heads of Villages,Not Exposed,0.23,0.1,59
+1114,Senior Officials of Special-interest Organizations,Minimal Exposure,0.37,0.06,54
+1120,Managing Directors and Chief Executives,Minimal Exposure,0.38,0.06,54
+1211,Finance Managers,Minimal Exposure,0.37,0.04,55
+1212,Human Resource Managers,Minimal Exposure,0.36,0.05,55
+1213,Policy and Planning Managers,Not Exposed,0.36,0.04,58
+1219,Business Services and Administration Managers Not Elsewhere Classified,Gradient 2,0.42,0.1,53
+1221,Sales and Marketing Managers,Gradient 2,0.41,0.09,53
+1222,Advertising and Public Relations Managers,Minimal Exposure,0.39,0.05,54
+1223,Research and Development Managers,Minimal Exposure,0.4,0.06,54
+1311,Agricultural and Forestry Production Managers,Minimal Exposure,0.27,0.13,57
+1312,Aquaculture and Fisheries Production Managers,Not Exposed,0.22,0.08,59
+1321,Manufacturing Managers,Minimal Exposure,0.38,0.11,54
+1322,Mining Managers,Minimal Exposure,0.35,0.11,55
+1323,Construction Managers,Minimal Exposure,0.34,0.06,56
+1324,"Supply, Distribution and Related Managers",Minimal Exposure,0.38,0.05,54
+1330,Information and Communications Technology Service Managers,Gradient 2,0.44,0.07,53
+1341,Child Care Service Managers,Minimal Exposure,0.3,0.15,57
+1342,Health Service Managers,Minimal Exposure,0.36,0.05,55
+1343,Aged Care Service Managers,Minimal Exposure,0.34,0.09,56
+1344,Social Welfare Managers,Minimal Exposure,0.37,0.07,55
+1345,Education Managers,Minimal Exposure,0.36,0.1,55
+1346,Financial and Insurance Services Branch managers,Gradient 2,0.47,0.12,52
+1349,Professional Services Managers Not Elsewhere Classified,Minimal Exposure,0.38,0.07,54
+1411,Hotel Managers,Gradient 1,0.37,0.13,53
+1412,Restaurant Managers,Minimal Exposure,0.36,0.12,55
+1420,Retail and Wholesale Trade Managers,Gradient 2,0.44,0.15,53
+1431,"Sports, Recreation and Cultural Centre Managers",Minimal Exposure,0.32,0.1,56
+2111,Physicists and Astronomers,Gradient 1,0.38,0.14,53
+2112,Meteorologists,Gradient 3,0.54,0.13,52
+2113,Chemists,Minimal Exposure,0.39,0.1,54
+2114,Geologists and geophysicists,Minimal Exposure,0.36,0.1,55
+2120,"Mathematicians, Actuaries and Statisticians",Gradient 3,0.56,0.09,51
+2131,"Biologists, Botanists, Zoologists and Related Professionals",Gradient 2,0.4,0.1,53
+2132,"Farming, Forestry and Fisheries Advisers",Not Exposed,0.29,0.1,58
+2133,Environmental Protection Professionals,Minimal Exposure,0.38,0.04,54
+2141,Industrial and Production Engineers,Minimal Exposure,0.37,0.07,55
+2142,Civil Engineers,Not Exposed,0.3,0.06,58
+2143,Environmental Engineers,Minimal Exposure,0.38,0.07,54
+2144,Mechanical Engineers,Not Exposed,0.32,0.07,58
+2145,Chemical Engineers,Minimal Exposure,0.35,0.12,55
+2146,"Mining Engineers, Metallurgists and Related Professionals",Not Exposed,0.29,0.05,58
+2149,Engineering Professionals Not Elsewhere Classified,Not Exposed,0.3,0.08,58
+2151,Electrical Engineers,Not Exposed,0.31,0.08,58
+2152,Electronics Engineers,Gradient 2,0.42,0.13,53
+2153,Telecommunications Engineers,Gradient 2,0.48,0.12,52
+2161,Building Architects,Minimal Exposure,0.37,0.08,55
+2162,Landscape Architects,Minimal Exposure,0.37,0.08,55
+2163,Product and Garment Designers,Minimal Exposure,0.35,0.09,56
+2164,Town and Traffic Planners,Minimal Exposure,0.41,0.06,54
+2165,Cartographers and Surveyors,Gradient 2,0.44,0.12,53
+2166,Graphic and Multimedia Designers,Gradient 2,0.49,0.09,52
+2211,Generalist Medical Practitioners,Not Exposed,0.29,0.1,58
+2212,Specialist Medical Practitioners,Not Exposed,0.27,0.12,58
+2221,Nursing Professionals,Not Exposed,0.25,0.13,59
+2222,Midwifery Professionals,Minimal Exposure,0.3,0.15,57
+2230,Traditional and Complementary Medicine Professionals,Minimal Exposure,0.32,0.11,56
+2240,Paramedical Practitioners,Not Exposed,0.23,0.13,59
+2250,Veterinarians,Not Exposed,0.14,0.05,62
+2261,Dentists,Not Exposed,0.15,0.06,62
+2262,Pharmacists,Minimal Exposure,0.33,0.09,56
+2263,Environmental and Occupational Health and Hygiene Professionals,Not Exposed,0.28,0.05,58
+2264,Physiotherapists,Minimal Exposure,0.28,0.14,57
+2265,Dieticians and Nutritionists,Minimal Exposure,0.41,0.07,54
+2266,Audiologists and Speech Therapists,Not Exposed,0.24,0.04,59
+2267,Optometrists and Ophthalmic Opticians,Not Exposed,0.24,0.07,59
+2269,Health Professionals Not Elsewhere Classified,Not Exposed,0.2,0.08,60
+2310,University and Higher Education Teachers,Minimal Exposure,0.37,0.12,55
+2320,Vocational Education Teachers,Minimal Exposure,0.35,0.12,56
+2330,Secondary Education Teachers,Not Exposed,0.3,0.07,58
+2341,Primary School Teachers,Not Exposed,0.26,0.09,58
+2342,Early Childhood Educators,Not Exposed,0.21,0.05,60
+2351,Education Methods Specialists,Gradient 1,0.39,0.11,53
+2352,Special Needs Teachers,Not Exposed,0.28,0.1,58
+2353,Other Language Teachers,Minimal Exposure,0.34,0.11,56
+2354,Other Music Teachers,Minimal Exposure,0.35,0.09,56
+2355,Other Arts Teachers,Minimal Exposure,0.35,0.1,56
+2356,Information Technology Trainers,Gradient 2,0.47,0.1,52
+2359,Teaching Professionals Not Elsewhere Classified,Minimal Exposure,0.33,0.1,56
+2411,Accountants,Gradient 3,0.51,0.08,52
+2412,Financial and Investment Advisers,Gradient 3,0.57,0.11,51
+2413,Financial Analysts,Gradient 4,0.62,0.06,51
+2421,Management and Organization Analysts,Gradient 2,0.46,0.1,52
+2422,Policy Administration Professionals,Minimal Exposure,0.42,0.06,54
+2423,Personnel and Careers Professionals,Gradient 2,0.45,0.07,53
+2424,Training and Staff Development Professionals,Gradient 2,0.41,0.09,53
+2431,Advertising and Marketing Professionals,Gradient 3,0.55,0.09,51
+2432,Public Relations Professionals,Gradient 2,0.43,0.09,53
+2433,Technical and Medical Sales Professionals (excluding ICT),Gradient 3,0.5,0.1,52
+2434,Information and Communications Technology Sales Professionals,Gradient 3,0.51,0.09,52
+2511,Systems Analysts,Gradient 2,0.49,0.05,52
+2512,Software Developers,Gradient 3,0.53,0.07,52
+2513,Web and Multimedia Developers,Gradient 4,0.6,0.08,51
+2514,Applications Programmers,Gradient 3,0.57,0.08,51
+2519,Software and Applications Developers and Analysts Not Elsewhere Classified,Gradient 3,0.55,0.16,51
+2521,Database Designers and Administrators,Gradient 3,0.57,0.08,51
+2522,Systems Aministrators,Gradient 3,0.57,0.05,51
+2523,Computer Network Professionals,Gradient 3,0.52,0.06,52
+2529,Database and Network Professionals Not Elsewhere Classified,Gradient 2,0.49,0.06,52
+2611,Lawyers,Minimal Exposure,0.36,0.09,55
+2612,Judges,Not Exposed,0.31,0.08,58
+2619,Legal Professionals Not Elsewhere Classified,Minimal Exposure,0.37,0.09,55
+2621,Archivists and Curators,Gradient 2,0.47,0.11,52
+2622,Librarians and Related Information Professionals,Gradient 3,0.55,0.04,51
+2631,Economists,Gradient 3,0.55,0.08,52
+2632,"Sociologists, Anthropologists and Related Professionals",Gradient 2,0.48,0.12,52
+2633,"Philosophers, Historians and Political Scientists",Gradient 2,0.47,0.06,52
+2634,Psychologists,Gradient 1,0.39,0.14,53
+2635,Social Work and Counselling Professionals,Not Exposed,0.28,0.1,58
+2636,Religious Professionals,Not Exposed,0.17,0.12,61
+2641,Authors and Related Writers,Gradient 3,0.55,0.09,52
+2642,Journalists,Gradient 3,0.54,0.1,52
+2643,"Translators, Interpreters and Other Linguists",Gradient 3,0.59,0.11,51
+2651,Visual Artists,Not Exposed,0.21,0.04,60
+2652,"Musicians, Singers and Composers",Not Exposed,0.28,0.09,58
+2653,Dancers and Choreographers,Not Exposed,0.19,0.1,60
+2654,"Film, Stage and Related Directors and Producers",Minimal Exposure,0.37,0.07,55
+2655,Actors,Minimal Exposure,0.31,0.15,56
+2656,"Announcers on Radio, Television and Other Media",Gradient 2,0.47,0.12,52
+2659,Creative and Performing Artists Not Elsewhere Classified,Not Exposed,0.13,0.06,62
+3111,Chemical and Physical Science Technicians,Not Exposed,0.26,0.09,58
+3112,Civil Engineering Technicians,Not Exposed,0.28,0.07,58
+3113,Electrical Engineering Technicians,Not Exposed,0.27,0.05,58
+3114,Electronics Engineering Technicians,Minimal Exposure,0.38,0.11,54
+3115,Mechanical Engineering Technicians,Not Exposed,0.26,0.08,58
+3116,Chemical Engineering Technicians,Not Exposed,0.32,0.02,58
+3117,Mining and metallurgical technicians,Not Exposed,0.28,0.06,58
+3118,Draughtspersons,Minimal Exposure,0.35,0.11,56
+3119,Physical and Engineering Science Technicians Not Elsewhere Classified,Not Exposed,0.26,0.05,59
+3121,Mining Supervisors,Not Exposed,0.29,0.08,58
+3122,Manufacturing Supervisors,Minimal Exposure,0.35,0.13,56
+3123,Construction Supervisors,Not Exposed,0.28,0.06,58
+3131,Power Production Plant Operators,Not Exposed,0.28,0.11,58
+3132,Incinerator and Water Treatment Plant Operators,Not Exposed,0.27,0.09,58
+3133,Chemical Processing Plant Controllers,Not Exposed,0.29,0.1,58
+3134,Petroleum and Natural Gas Refining Plant Operators,Not Exposed,0.29,0.11,58
+3135,Metal Production Process Controllers,Minimal Exposure,0.31,0.13,57
+3141,Life Science Technicians (excluding Medical),Gradient 1,0.38,0.18,53
+3142,Agricultural Technicians,Not Exposed,0.26,0.09,59
+3143,Forestry Technicians,Not Exposed,0.21,0.07,60
+3151,Ships' Engineers,Not Exposed,0.23,0.05,59
+3152,Ships' Deck Officers and Pilots,Not Exposed,0.29,0.11,58
+3153,Aircraft Pilots and Related Associate Professionals,Not Exposed,0.27,0.05,58
+3154,Air Traffic Controllers,Minimal Exposure,0.31,0.09,57
+3155,Air Traffic Safety Electronics Technicians,Minimal Exposure,0.34,0.1,56
+3211,Medical Imaging and Therapeutic Equipment Technicians,Not Exposed,0.22,0.03,59
+3212,Medical and Pathology Laboratory Technicians,Minimal Exposure,0.31,0.16,57
+3213,Pharmaceutical Technicians and Assistants,Minimal Exposure,0.3,0.12,57
+3214,Medical and Dental Prosthetic Technicians,Not Exposed,0.18,0.05,60
+3221,Nursing Associate Professionals,Minimal Exposure,0.22,0.21,58
+3222,Midwifery Associate Professionals,Not Exposed,0.2,0.07,60
+3230,Traditional and Complementary Medicine Associate Professionals,Not Exposed,0.19,0.11,60
+3240,Veterinary Technicians and Assistants,Not Exposed,0.14,0.02,62
+3251,Dental Assistants and Therapists,Not Exposed,0.16,0.1,61
+3252,Medical Records and Health Information Technicians,Gradient 3,0.52,0.1,52
+3253,Community Health Workers,Not Exposed,0.22,0.08,59
+3254,Dispensing Opticians,Not Exposed,0.24,0.07,59
+3255,Physiotherapy Technicians and Assistants,Not Exposed,0.17,0.07,61
+3256,Medical Assistants,Gradient 1,0.35,0.23,54
+3257,Environmental and Occupational Health Inspectors and Associates,Not Exposed,0.24,0.04,59
+3258,Ambulance Workers,Not Exposed,0.22,0.17,59
+3259,Health Associate Professionals Not Elsewhere Classified,Minimal Exposure,0.3,0.15,57
+3311,Securities and Finance Dealers and Brokers,Gradient 4,0.63,0.04,51
+3312,Credit and Loans Officers,Gradient 4,0.6,0.04,51
+3313,Accounting Associate Professionals,Gradient 2,0.49,0.13,52
+3314,"Statistical, Mathematical and Related Associate Professionals",Gradient 3,0.57,0.1,51
+3315,Valuers and Loss Assessors,Gradient 2,0.45,0.19,53
+3321,Insurance Representatives,Gradient 3,0.53,0.12,52
+3322,Commercial Sales Representatives,Gradient 2,0.49,0.08,52
+3323,Buyers,Minimal Exposure,0.39,0.08,54
+3324,Trade Brokers,Gradient 2,0.44,0.1,53
+3331,Clearing and Forwarding Aents,Gradient 3,0.57,0.09,51
+3332,Conference and Event Planners,Gradient 2,0.48,0.14,52
+3333,Employment agents and contractors,Minimal Exposure,0.39,0.09,54
+3334,Real Estate Agents and Property Managers,Minimal Exposure,0.35,0.09,56
+3339,Business Services Agents Not Elsewhere Classified,Gradient 2,0.44,0.12,53
+3341,Office Supervisors,Gradient 2,0.43,0.11,53
+3342,Legal Secretaries,Gradient 3,0.55,0.13,52
+3343,Administrative and Executive Secretaries,Gradient 3,0.54,0.14,52
+3344,Medical Secretaries,Gradient 3,0.53,0.11,52
+3351,Customs and Border Inspectors,Minimal Exposure,0.32,0.14,56
+3352,Government Tax and Excise Officials,Gradient 2,0.49,0.12,52
+3353,Government Social Benefits Officials,Gradient 2,0.45,0.07,53
+3354,Government Licensing Officials,Gradient 2,0.43,0.07,53
+3355,Police Inspectors and Detectives,Not Exposed,0.23,0.07,59
+3359,Government Regulatory AssociatePprofessionals Not Elsewhere Classified,Minimal Exposure,0.36,0.1,55
+3411,Legal and Related Associate Professionals,Gradient 1,0.39,0.14,53
+3412,Social Work Associate Professionals,Minimal Exposure,0.33,0.13,56
+3413,Religious Associate Professionals,Not Exposed,0.12,0.07,63
+3421,Athletes and Sports Players,Not Exposed,0.23,0.11,59
+3422,"Sports Coaches, Instructors and Officials",Minimal Exposure,0.37,0.12,55
+3423,Fitness and Recreation Instructors and Programme Leaders,Not Exposed,0.25,0.07,59
+3431,Photographers,Gradient 1,0.39,0.12,53
+3432,Interior Designers and Decorators,Minimal Exposure,0.37,0.08,55
+3433,"Gallery, Museum and Library Technicians",Gradient 1,0.37,0.2,54
+3434,Chefs,Not Exposed,0.25,0.06,59
+3511,Information and Communications Technology Operations Technicians,Gradient 2,0.43,0.13,53
+3512,Information and Communications Technology User Support Technicians,Gradient 2,0.47,0.19,52
+3513,Computer Network and Systems Technicians,Gradient 2,0.43,0.08,53
+3514,Web Technicians,Gradient 3,0.53,0.12,52
+3521,Broadcasting and Audio-visual Technicians,Minimal Exposure,0.35,0.11,56
+3522,Telecommunications Engineering Technicians,Minimal Exposure,0.45,0.04,54
+4110,General Office Clerks,Gradient 4,0.6,0.1,51
+4120,Secretaries (general),Gradient 3,0.58,0.1,51
+4131,Typists and Word Processing Operators,Gradient 4,0.65,0.05,51
+4132,Data Entry Clerks,Gradient 4,0.7,0.03,51
+4211,Bank Tellers and Related Clerks,Gradient 3,0.58,0.09,51
+4212,"Bookmakers, Croupiers and Related Gaming Workers",Gradient 2,0.45,0.19,53
+4213,Pawnbrokers and Money-lenders,Gradient 2,0.48,0.06,52
+4214,Debt Collectors and Related Workers,Gradient 2,0.43,0.07,53
+4221,Travel Consultants and Clerks,Gradient 3,0.56,0.07,51
+4222,Contact Centre Information Clerks,Gradient 3,0.58,0.06,51
+4223,Telephone Switchboard Operators,Gradient 3,0.54,0.15,52
+4224,Hotel Receptionists,Gradient 3,0.51,0.07,52
+4225,Inquiry Clerks,Gradient 3,0.57,0.09,51
+4226,Receptionists (general),Gradient 3,0.57,0.17,51
+4227,Survey and Market Research Interviewers,Gradient 3,0.55,0.16,52
+4229,Client Information Workers Not Elsewhere Classified,Gradient 2,0.42,0.13,53
+4311,Accounting and Bookkeeping Clerks,Gradient 4,0.64,0.07,51
+4312,"Statistical, Finance and Insurance Clerks",Gradient 4,0.64,0.02,51
+4313,Payroll Clerks,Gradient 4,0.61,0.08,51
+4321,Stock Clerks,Minimal Exposure,0.37,0.06,55
+4322,Production Clerks,Gradient 2,0.44,0.06,53
+4323,Transport Clerks,Gradient 3,0.5,0.1,52
+4411,Library Clerks,Gradient 2,0.46,0.18,52
+4412,Mail Carriers and Sorting Clerks,Gradient 2,0.41,0.15,53
+4413,"Coding, Proofreading and Related Clerks",Gradient 3,0.51,0.2,52
+4414,Scribes and Related Workers,Gradient 3,0.58,0.08,51
+4415,Filing and Copying Clerks,Gradient 1,0.37,0.17,54
+4416,Personnel Clerks,Gradient 4,0.6,0.09,51
+4419,Clerical Support Workers Not Elsewhere Classified,Gradient 4,0.63,0.03,51
+5111,Travel Attendants and Travel Stewards,Not Exposed,0.22,0.1,59
+5112,Transport Conductors,Minimal Exposure,0.25,0.17,57
+5113,Travel Guides,Minimal Exposure,0.32,0.11,56
+5120,Cooks,Not Exposed,0.18,0.06,60
+5131,Waiters,Minimal Exposure,0.28,0.16,57
+5132,Bartenders,Not Exposed,0.26,0.12,59
+5141,Hairdressers,Not Exposed,0.17,0.18,61
+5142,Beauticians and Related Workers,Not Exposed,0.18,0.19,61
+5151,"Cleaning and Housekeeping Supervisors in Offices, Hotels and Other Establishments",Not Exposed,0.22,0.1,59
+5152,Domestic Housekeepers,Not Exposed,0.2,0.1,60
+5153,Building Caretakers,Minimal Exposure,0.27,0.16,57
+5161,"Astrologers, Fortune-tellers and Related Workers",Minimal Exposure,0.3,0.16,57
+5162,Companions and Valets,Not Exposed,0.22,0.05,59
+5163,Undertakers and Embalmers,Not Exposed,0.17,0.17,61
+5164,Pet Groomers and Animal Care Workers,Not Exposed,0.14,0.06,62
+5165,Driving Instructors,Not Exposed,0.2,0.03,60
+5169,Personal Services Workers Not Elsewhere Classified,Not Exposed,0.21,0.07,60
+5211,Stall and Market Salespersons,Gradient 1,0.35,0.17,54
+5212,Street Food Salespersons,Not Exposed,0.22,0.11,59
+5221,Shopkeepers,Gradient 2,0.43,0.1,53
+5222,Shop Supervisors,Minimal Exposure,0.36,0.12,55
+5223,Shop Sales Assistants,Gradient 1,0.38,0.16,53
+5230,Cashiers and Ticket Clerks,Gradient 1,0.39,0.14,53
+5241,Fashion and Other Models,Not Exposed,0.25,0.06,59
+5242,Sales Demonstrators,Gradient 2,0.42,0.11,53
+5243,Door-to-door Salespersons,Gradient 2,0.46,0.18,53
+5244,Contact Centre Salespersons,Gradient 4,0.61,0.1,51
+5245,Service Station Attendants,Minimal Exposure,0.24,0.16,58
+5246,Food Service Counter Attendants,Not Exposed,0.24,0.13,59
+5311,Child Care Workers,Not Exposed,0.19,0.09,60
+5312,Teachers' Aides,Not Exposed,0.24,0.14,59
+5321,Health Care Assistants,Not Exposed,0.14,0.06,62
+5322,Home-based Personal Care Workers,Minimal Exposure,0.25,0.18,57
+5329,Personal Care Workers in Health Services Not Elsewhere Classified,Not Exposed,0.15,0.03,62
+5411,Fire Fighters,Not Exposed,0.18,0.1,61
+5412,Police Officers,Not Exposed,0.14,0.03,62
+5413,Prison Guards,Not Exposed,0.14,0.04,62
+5414,Security Guards,Not Exposed,0.2,0.09,60
+5419,Protective Services Workers Not Elsewhere Classified,Not Exposed,0.2,0.05,60
+6111,Field Crop and Vegetable Growers,Not Exposed,0.18,0.12,61
+6112,Tree and Shrub Crop Growers,Not Exposed,0.17,0.11,61
+6113,"Gardeners, Horticultural and Nursery Growers",Not Exposed,0.18,0.11,61
+6114,Mixed Crop Growers,Not Exposed,0.17,0.12,61
+6121,Livestock and Dairy Producers,Not Exposed,0.17,0.1,61
+6122,Poultry Producers,Not Exposed,0.19,0.1,60
+6123,Apiarists and Sericulturists,Not Exposed,0.22,0.11,59
+6129,Animal Producers Not Elsewhere Classified,Not Exposed,0.2,0.14,60
+6130,Mixed Crop and Animal Producers,Not Exposed,0.19,0.11,60
+6210,Forestry and Related Workers,Not Exposed,0.12,0.05,63
+6221,Aquaculture Workers,Not Exposed,0.22,0.15,59
+6222,Inland and Coastal Waters Fishery Workers,Not Exposed,0.17,0.1,61
+6223,Deep-sea Fishery Workers,Not Exposed,0.18,0.07,61
+6224,Hunters and Trappers,Not Exposed,0.09,0.03,63
+6310,Subsistence Crop Farmers,Not Exposed,0.13,0.05,62
+6320,Subsistence Livestock Farmers,Not Exposed,0.13,0.04,62
+6330,Subsistence Mixed Crop and Livestock Farmers,Not Exposed,0.12,0.05,63
+6340,"Subsistence Fishers, Hunters, Trappers and Gatherers",Not Exposed,0.12,0.05,63
+7111,House Builders,Not Exposed,0.14,0.07,62
+7112,Bricklayers and Related Workers,Not Exposed,0.09,0.01,63
+7113,"Stonemasons, Stone Cutters, Splitters and Carvers",Not Exposed,0.11,0.02,63
+7114,"Concrete Placers, Concrete Finishers and Related Workers",Not Exposed,0.1,0.03,63
+7115,Carpenters and Joiners,Not Exposed,0.13,0.02,62
+7119,Building Frame and Related Trades Workers Not Elsewhere Classified,Not Exposed,0.09,0.01,64
+7121,Roofers,Not Exposed,0.13,0.08,62
+7122,Floor Layers and Tile Setters,Not Exposed,0.1,0.02,63
+7123,Plasterers,Not Exposed,0.11,0.01,63
+7124,Insulation Workers,Not Exposed,0.13,0.02,63
+7125,Glaziers,Not Exposed,0.14,0.0,62
+7126,Plumbers and Pipe Fitters,Not Exposed,0.18,0.1,61
+7127,Air Conditioning and Refrigeration Mechanics,Not Exposed,0.21,0.11,60
+7131,Painters and Related Workers,Not Exposed,0.13,0.04,63
+7132,Spray Painters and Varnishers,Not Exposed,0.12,0.0,63
+7133,Building Structure Cleaners,Not Exposed,0.09,0.01,64
+7211,Metal Moulders and Coremakers,Not Exposed,0.13,0.01,63
+7212,Welders and Flame Cutters,Not Exposed,0.13,0.05,63
+7213,Sheet Metal Workers,Not Exposed,0.21,0.09,60
+7214,Structural Metal Preparers and Erectors,Not Exposed,0.11,0.02,63
+7215,Riggers and Cable Splicers,Not Exposed,0.13,0.03,63
+7221,"Blacksmiths, Hammersmiths and Forging Press Workers",Not Exposed,0.17,0.05,61
+7222,Toolmakers and Related Workers,Not Exposed,0.2,0.1,60
+7223,Metal Working Machine Tool Setters and  Operators,Not Exposed,0.18,0.05,61
+7224,"Metal Polishers, Wheel Grinders and Tool Sharpeners",Not Exposed,0.17,0.05,61
+7231,Motor Vehicle Mechanics and Repairers,Not Exposed,0.18,0.04,61
+7232,Aircraft Engine Mechanics and Repairers,Not Exposed,0.19,0.07,60
+7233,Agricultural and Industrial Machinery Mechanics and Repairers,Not Exposed,0.17,0.04,61
+7234,Bicycle and Related Repairers,Not Exposed,0.13,0.02,63
+7311,Precision-instrument Makers and Repairers,Not Exposed,0.21,0.08,60
+7312,Musical Instrument Makers and Tuners,Not Exposed,0.14,0.02,62
+7313,Jewellery and Precious Metal Workers,Not Exposed,0.18,0.05,61
+7314,Potters and Related Workers,Not Exposed,0.18,0.07,61
+7315,"Glass Makers, Cutters, Grinders and Finishers",Not Exposed,0.19,0.06,60
+7316,"Sign Writers, Decorative Painters, Engravers and Etchers",Not Exposed,0.18,0.08,61
+7317,"Handicraft Workers in Wood, Basketry and Related Materials",Not Exposed,0.14,0.01,62
+7318,"Handicraft Workers in Textile, Leather and Related Materials",Not Exposed,0.13,0.03,63
+7321,Pre-press Technicians,Gradient 1,0.38,0.22,53
+7322,Printers,Not Exposed,0.25,0.11,59
+7323,Print Finishing and Binding Workers,Not Exposed,0.22,0.09,59
+7411,Building and Related Electricians,Not Exposed,0.19,0.06,60
+7412,Electrical Mechanics and Fitters,Not Exposed,0.17,0.05,61
+7413,Electrical Line Installers and Repairers,Not Exposed,0.15,0.08,62
+7421,Electronics Mechanics and Servicers,Not Exposed,0.25,0.13,59
+7422,Information and Communications Technology Installers and Servicers,Not Exposed,0.24,0.14,59
+7511,"Butchers, Fishmongers and Related Food Preparers",Not Exposed,0.13,0.03,63
+7512,"Bakers, Pastry-cooks and Confectionery Makers",Not Exposed,0.17,0.08,61
+7513,Dairy Products Makers,Not Exposed,0.22,0.17,59
+7514,"Fruit, Vegetable and Related Preservers",Not Exposed,0.15,0.04,62
+7515,Food and Beverage Tasters and Graders,Minimal Exposure,0.31,0.16,57
+7516,Tobacco Preparers and Tobacco Products Makers,Not Exposed,0.14,0.06,62
+7521,Wood Treaters,Not Exposed,0.22,0.15,60
+7522,Cabinet-makers and Related Workers,Not Exposed,0.16,0.06,62
+7523,Woodworking Machine Tool Setters and Operators,Not Exposed,0.22,0.16,60
+7531,"Tailors, Dressmakers, Furriers and Hatters",Not Exposed,0.15,0.05,62
+7532,Garment and Related Patternmakers and Cutters,Not Exposed,0.17,0.04,61
+7533,"Sewing, Embroidery and Related Workers",Not Exposed,0.12,0.02,63
+7534,Upholsterers and Related Workers,Not Exposed,0.18,0.09,61
+7535,"Pelt Dressers, Tanners and Fellmongers",Not Exposed,0.11,0.03,63
+7536,Shoemakers and Related Workers,Not Exposed,0.17,0.06,61
+7541,Underwater Divers,Not Exposed,0.16,0.09,62
+7542,Shotfirers and Blasters,Not Exposed,0.12,0.05,63
+7543,Product Graders and Testers (except Foods and Beverages),Minimal Exposure,0.31,0.11,57
+7544,Fumigators and Other Pest and Weed Controllers,Not Exposed,0.13,0.04,63
+7549,Craft and Related Workers not Elsewhere Classified,Not Exposed,0.14,0.01,62
+8111,Miners and Quarriers,Not Exposed,0.17,0.11,61
+8112,Mineral and Stone Processing Plant Operators,Not Exposed,0.21,0.1,60
+8113,Well Drillers and Borers and Related Workers,Not Exposed,0.19,0.12,60
+8114,"Cement, Stone and Other Mineral Products Machine Operators",Not Exposed,0.23,0.11,59
+8121,Metal Processing Plant Operators,Not Exposed,0.26,0.1,59
+8122,"Metal Finishing, Plating and Coating Machine Operators",Not Exposed,0.2,0.04,60
+8131,Chemical Products Plant and Machine Operators,Not Exposed,0.24,0.07,59
+8132,Photographic Products Machine Operators,Not Exposed,0.27,0.06,58
+8141,Rubber Products Machine Operators,Not Exposed,0.18,0.05,61
+8142,Plastic Products Machine Operators,Not Exposed,0.17,0.05,61
+8143,Paper Products Machine Operators,Not Exposed,0.18,0.02,61
+8151,"Fibre Preparing, Spinning and Winding Machine Operators",Not Exposed,0.15,0.02,62
+8152,Weaving and Knitting Machine Operators,Not Exposed,0.16,0.03,62
+8153,Sewing Machine Operators,Not Exposed,0.15,0.03,62
+8154,"Bleaching, Dyeing and Fabric Cleaning Machine Operators",Not Exposed,0.21,0.15,60
+8155,Fur and Leather Preparing Machine Operators,Not Exposed,0.15,0.02,62
+8156,Shoemaking and Related Machine Operators,Not Exposed,0.16,0.02,62
+8157,Laundry Machine Operators,Not Exposed,0.16,0.03,62
+8159,"Textile, Fur and Leather Products Machine Operators Not Elsewhere Classified",Not Exposed,0.16,0.01,62
+8160,Food and Related Products Machine Operators,Not Exposed,0.15,0.03,62
+8171,Pulp and Papermaking Plant Operators,Minimal Exposure,0.28,0.14,57
+8172,Wood Processing Plant Operators,Not Exposed,0.14,0.05,62
+8181,Glass and Ceramics Plant Operators,Not Exposed,0.17,0.06,61
+8182,Steam Engine and Boiler Operators,Not Exposed,0.2,0.04,60
+8183,"Packing, Bottling and Labelling Machine Operators",Not Exposed,0.22,0.01,60
+8211,Mechanical Machinery Assemblers,Minimal Exposure,0.27,0.17,57
+8212,Electrical and Electronic Equipment Assemblers,Minimal Exposure,0.28,0.19,57
+8219,Assemblers Not Elsewhere Classified,Minimal Exposure,0.32,0.17,56
+8311,Locomotive Engine Drivers,Not Exposed,0.2,0.08,60
+8312,"Railway Brake, Signal and Switch Operators",Not Exposed,0.17,0.04,61
+8321,Motorcycle Drivers,Minimal Exposure,0.25,0.17,57
+8322,"Car, Taxi and Van Drivers",Gradient 1,0.28,0.23,54
+8331,Bus and Tram Drivers,Not Exposed,0.18,0.06,61
+8332,Heavy Truck and Lorry Drivers,Minimal Exposure,0.24,0.22,58
+8341,Mobile Farm and Forestry Plant Operators,Not Exposed,0.12,0.03,63
+8342,Earthmoving and Related Plant Operators,Not Exposed,0.13,0.02,63
+8343,"Crane, hoist and related plant operators",Not Exposed,0.18,0.03,61
+8344,Lifting Truck Operators,Not Exposed,0.2,0.1,60
+8350,Ships' Deck Crews and Related Workers,Not Exposed,0.14,0.02,62
+9111,Domestic Cleaners and Helpers,Not Exposed,0.14,0.08,62
+9112,"Cleaners and Helpers in Offices, Hotels and Other Establishments",Not Exposed,0.12,0.02,63
+9121,Hand Launderers and Pressers,Not Exposed,0.14,0.03,62
+9122,Vehicle Cleaners,Not Exposed,0.09,0.01,64
+9123,Window Cleaners,Not Exposed,0.11,0.03,63
+9129,Other Cleaning Workers,Not Exposed,0.1,0.01,63
+9211,Crop Farm Labourers,Not Exposed,0.09,0.02,64
+9212,Livestock Farm Labourers,Not Exposed,0.12,0.03,63
+9213,Mixed Crop and Livestock Farm Labourers,Not Exposed,0.11,0.03,63
+9214,Garden and Horticultural Labourers,Not Exposed,0.12,0.02,63
+9215,Forestry Labourers,Not Exposed,0.09,0.02,64
+9216,Fishery and Aquaculture Labourers,Not Exposed,0.11,0.03,63
+9311,Mining and Quarrying Labourers,Not Exposed,0.11,0.02,63
+9312,Civil Engineering Labourers,Not Exposed,0.09,0.02,64
+9313,Building Construction Labourers,Not Exposed,0.09,0.02,64
+9321,Hand Packers,Not Exposed,0.2,0.05,60
+9329,Manufacturing Labourers Not Elsewhere Classified,Not Exposed,0.12,0.02,63
+9331,Hand and Pedal Vehicle Drivers,Not Exposed,0.21,0.08,60
+9332,Drivers of Animal-drawn Vehicles and Machinery,Not Exposed,0.13,0.08,63
+9333,Freight Handlers,Not Exposed,0.14,0.03,62
+9334,Shelf Fillers,Not Exposed,0.2,0.1,60
+9411,Fast Food Preparers,Not Exposed,0.18,0.05,61
+9412,Kitchen Helpers,Not Exposed,0.13,0.02,63
+9510,Street and Related Service Workers,Not Exposed,0.18,0.09,61
+9520,Street Vendors (excluding Food),Not Exposed,0.2,0.1,60
+9611,Garbage and Recycling Collectors,Not Exposed,0.09,0.02,64
+9612,Refuse Sorters,Not Exposed,0.18,0.11,61
+9613,Sweepers and Related Labourers,Not Exposed,0.09,0.03,64
+9621,"Messengers, Package Deliverers and Luggage Porters",Gradient 1,0.37,0.19,54
+9622,Odd Job Persons,Not Exposed,0.11,0.03,63
+9623,Meter Readers and Vending-machine Collectors,Gradient 1,0.38,0.21,53
+9624,Water and Firewood Collectors,Not Exposed,0.09,0.03,64
+9629,Elementary Workers Not Elsewhere Classified,Minimal Exposure,0.29,0.14,57

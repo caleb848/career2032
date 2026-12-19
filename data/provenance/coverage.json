@@ -1,0 +1,154 @@
+{
+  "dataset": "2026.12.1",
+  "occupations": 923,
+  "countries": {
+    "US": {
+      "direction": {
+        "decline": 199,
+        "flat": 51,
+        "growth": 341,
+        "modest": 332
+      },
+      "basis": {
+        "national": 923
+      },
+      "confidence": {},
+      "skillsMin": 6,
+      "skillsMax": 8
+    },
+    "CA": {
+      "direction": {
+        "decline": 61,
+        "flat": 50,
+        "growth": 523,
+        "mixed": 115,
+        "modest": 119,
+        "unknown": 55
+      },
+      "basis": {
+        "global-survey": 1,
+        "national": 867,
+        "none": 55
+      },
+      "confidence": {
+        "high": 397,
+        "low": 266,
+        "medium": 260
+      },
+      "skillsMin": 6,
+      "skillsMax": 8
+    },
+    "GB": {
+      "direction": {
+        "decline": 272,
+        "flat": 40,
+        "growth": 437,
+        "mixed": 111,
+        "modest": 63
+      },
+      "basis": {
+        "national": 923
+      },
+      "confidence": {
+        "high": 365,
+        "low": 184,
+        "medium": 374
+      },
+      "skillsMin": 6,
+      "skillsMax": 8
+    },
+    "IN": {
+      "direction": {
+        "decline": 22,
+        "growth": 111,
+        "unknown": 790
+      },
+      "basis": {
+        "global-survey": 133,
+        "none": 790
+      },
+      "confidence": {},
+      "skillsMin": 6,
+      "skillsMax": 8
+    },
+    "AU": {
+      "direction": {
+        "decline": 22,
+        "growth": 111,
+        "unknown": 790
+      },
+      "basis": {
+        "global-survey": 133,
+        "none": 790
+      },
+      "confidence": {},
+      "skillsMin": 6,
+      "skillsMax": 8
+    },
+    "DE": {
+      "direction": {
+        "decline": 22,
+        "growth": 111,
+        "unknown": 790
+      },
+      "basis": {
+        "global-survey": 133,
+        "none": 790
+      },
+      "confidence": {},
+      "skillsMin": 6,
+      "skillsMax": 8
+    },
+    "BR": {
+      "direction": {
+        "decline": 22,
+        "growth": 111,
+        "unknown": 790
+      },
+      "basis": {
+        "global-survey": 133,
+        "none": 790
+      },
+      "confidence": {},
+      "skillsMin": 6,
+      "skillsMax": 8
+    }
+  },
+  "links": {
+    "exposure": {
+      "group": 897,
+      "majority": 23,
+      "not linked": 3
+    },
+    "canada": {
+      "concordance": 150,
+      "title": 773
+    },
+    "unitedKingdom": {
+      "isco": 60,
+      "title": 863
+    }
+  },
+  "exposure": {
+    "g1": 36,
+    "g2": 106,
+    "g3": 74,
+    "g4": 23,
+    "min": 207,
+    "none": 474,
+    "not linked": 3
+  },
+  "transformation": {
+    "augmentation": 215,
+    "human-centred": 412,
+    "human-centred-ai-assisted": 97,
+    "routine-exposed": 33,
+    "routine-physical": 166
+  },
+  "taskStatements": 18838,
+  "relatedShown": {
+    "total": 7384,
+    "plausiblePathways": 4716
+  },
+  "wefLinkedOccupations": 153
+}

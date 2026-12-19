@@ -1,0 +1,42 @@
+{
+  "name": "career2032",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "coverage": "WRITE_COVERAGE=1 vitest run tests/unit/coverage.test.ts",
+    "data": "npm run data:fetch && npm run data:build",
+    "data:fetch": ".venv/bin/python -I scripts/data/fetch_sources.py",
+    "data:verify": ".venv/bin/python -I scripts/data/fetch_sources.py --verify",
+    "data:build": "node scripts/build-countries.mjs && .venv/bin/python -I scripts/data/build_dataset.py",
+    "data:bls": ".venv/bin/python -I scripts/data/crawl_onetonline.py data/raw/onet/db_31_1_csv/occupation_data.csv data/raw/onetonline/projections.json",
+    "check-links": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

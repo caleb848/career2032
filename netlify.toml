@@ -1,0 +1,45 @@
+# Career2032 is a static site. The build type-checks, bundles the app, and
+# prerenders one HTML page per occupation (scripts/prerender.mjs).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# A result for a country, /o/{slug}/{cc}, is served by the occupation's
+# prerendered page; the app reads the country from the address. Unknown
+# occupations fall through to 404.html, where the app explains what happened.
+[[redirects]]
+  from = "/o/:slug/:cc"
+  to = "/o/:slug/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # No third-party requests of any kind: scripts, styles, fonts and data are
+    # all served from this site. Inline style attributes are used by the charts.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    Strict-Transport-Security = "max-age=31536000"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Data files are requested with the dataset version in the query string.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

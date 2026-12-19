@@ -1,0 +1,251 @@
+{
+  "_comment": "Registry of every external source Career2032 uses. scripts/data/fetch_sources.py downloads the files listed under 'files' into data/raw/ and records SHA-256 checksums in sources.lock.json. Dates are publication dates as stated by the publisher. 'redistributed' says whether derived values from the source ship in public/data/.",
+  "sources": [
+    {
+      "id": "onet",
+      "name": "O*NET® 31.1 Database",
+      "publisher": "U.S. Department of Labor, Employment and Training Administration (USDOL/ETA); National Center for O*NET Development",
+      "published": "2026-12",
+      "publishedLabel": "December 2026 release",
+      "geography": "United States (occupation descriptors are widely used internationally as a reference taxonomy)",
+      "period": "Current descriptors; ratings collected between 2008 and 2026",
+      "landing": "https://www.onetcenter.org/database.html",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.onetcenter.org/license_db.html",
+      "attribution": "This site includes information from the O*NET 31.1 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. Caleb has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+      "usedFor": "Occupations, job titles, task statements, detailed work activities, skills, knowledge, work styles, technology skills, related occupations, job zones, emerging tasks",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "onet/db_31_1_csv.zip",
+          "url": "https://www.onetcenter.org/dl_files/database/db_31_1_csv.zip",
+          "unzip": true
+        }
+      ]
+    },
+    {
+      "id": "onet_esco",
+      "name": "ESCO to O*NET-SOC crosswalk",
+      "publisher": "O*NET Resource Center (USDOL/ETA); ESCO classification © European Union",
+      "published": null,
+      "geography": "European Union classification (ESCO) linked to O*NET-SOC 2019; ESCO codes embed ISCO-08 unit groups",
+      "period": "Current classification",
+      "landing": "https://www.onetcenter.org/crosswalks.html",
+      "licence": "CC BY 4.0 (crosswalk file); ESCO classification of the European Commission, reusable free of charge with acknowledgement (Commission Decision 2011/833/EU)",
+      "licenceUrl": "https://esco.ec.europa.eu/en/about-esco/faq",
+      "usedFor": "Linking O*NET occupations to ISCO-08 unit groups (for ILO exposure gradients and the UK mapping) and adding ESCO occupation titles to search",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "crosswalks/ESCO_to_ONET-SOC.xlsx",
+          "url": "https://www.onetcenter.org/crosswalks/esco/ESCO_to_ONET-SOC.xlsx"
+        }
+      ],
+      "publishedLabel": "Date not stated on the download page; downloaded 2026-12-19",
+      "attribution": "This service uses the ESCO classification of the European Commission. The ESCO to O*NET-SOC crosswalk is provided by the O*NET Resource Center (USDOL/ETA) under CC BY 4.0; per its publisher, the mapping combined AI techniques with human validation."
+    },
+    {
+      "id": "onet_soc2018",
+      "name": "O*NET-SOC 2019 to 2018 SOC crosswalk",
+      "publisher": "O*NET Resource Center (USDOL/ETA)",
+      "published": null,
+      "geography": "United States",
+      "period": "Current classification",
+      "landing": "https://www.onetcenter.org/crosswalks.html",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.onetcenter.org/crosswalks.html",
+      "usedFor": "Linking O*NET occupations to 2018 SOC detailed occupations (for BLS projections and the Canadian concordance)",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "crosswalks/2019_to_SOC_Crosswalk.xlsx",
+          "url": "https://www.onetcenter.org/taxonomy/2019/soc/2019_to_SOC_Crosswalk.xlsx?fmt=xlsx"
+        }
+      ],
+      "publishedLabel": "O*NET-SOC 2019 taxonomy crosswalk",
+      "attribution": "O*NET-SOC 2019 to SOC 2018 crosswalk by the O*NET Resource Center (USDOL/ETA), used under the CC BY 4.0 license."
+    },
+    {
+      "id": "bls_ep",
+      "name": "Employment Projections 2025–2035 (as published in O*NET OnLine)",
+      "publisher": "U.S. Bureau of Labor Statistics; republished by O*NET OnLine (USDOL/ETA)",
+      "published": "2026",
+      "geography": "United States",
+      "period": "2025–2035",
+      "landing": "https://www.onetonline.org/",
+      "licence": "BLS data are in the public domain; O*NET OnLine content CC BY 4.0",
+      "licenceUrl": "https://www.onetonline.org/help/license",
+      "usedFor": "U.S. employment in 2025 and the BLS projected-growth category for 2025–2035, per occupation",
+      "redistributed": true,
+      "note": "Collected from O*NET OnLine occupation summary pages (robots.txt permits /link/summary/) by scripts/data/crawl_onetonline.py at one request every ~1.3 seconds. For O*NET specialty occupations (codes not ending in .00) the published figures describe the broader SOC occupation.",
+      "files": [],
+      "attribution": "Employment projections: U.S. Bureau of Labor Statistics (public domain), as republished in O*NET OnLine by USDOL/ETA under CC BY 4.0."
+    },
+    {
+      "id": "ilo_wp140",
+      "name": "Generative AI and Jobs: A Refined Global Index of Occupational Exposure (ILO Working Paper 140)",
+      "publisher": "International Labour Organization; authors Gmyrek, Berg, Kamiński, Konopczyński, Ładna, Nafradi, Rosłaniec, Troszyński",
+      "published": "2025-05",
+      "geography": "Global (ISCO-08 occupations)",
+      "period": "Exposure to generative AI as assessed in 2025",
+      "landing": "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html",
+      "doi": "10.54394/HETP0387",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K., Troszyński, M. Generative AI and Jobs: A Refined Global Index of Occupational Exposure. ILO Working Paper 140. Geneva: International Labour Office, 2025. © ILO. This is an adaptation of a copyrighted work of the International Labour Organization (ILO). This adaptation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO adaptation. The ILO disclaims all responsibility for its content and accuracy. Responsibility rests solely with the author(s) of the adaptation.",
+      "usedFor": "Generative-AI exposure gradient, mean and standard deviation for each ISCO-08 unit group (Annex Table A1)",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "ilo/WP140_web.pdf",
+          "url": "https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cops",
+      "name": "Canadian Occupational Projection System (COPS) – 2026 to 2035 projections",
+      "publisher": "Employment and Social Development Canada",
+      "published": "2026-10-30",
+      "geography": "Canada (national), NOC 2021 occupations",
+      "period": "2026–2035 (base year 2025)",
+      "landing": "https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890",
+      "licence": "Open Government Licence – Canada",
+      "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+      "attribution": "Contains information licensed under the Open Government Licence – Canada.",
+      "usedFor": "Projected labour market conditions (shortage, balance, surplus), 2025 employment and projected employment change by NOC 2021 occupation",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "cops/summary_sommaire_2026_2035.csv",
+          "url": "https://open.canada.ca/data/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890/resource/7c4767a5-f807-441d-9776-a0074b5870a0/download/summary_sommaire_2026_2035.csv"
+        },
+        {
+          "path": "cops/flmc_cfmt_2026_2035.csv",
+          "url": "https://open.canada.ca/data/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890/resource/446fe474-96e7-47cd-a3f9-3bb391b2df60/download/flmc_cfmt_2026_2035.csv"
+        },
+        {
+          "path": "cops/employment_emploi_2026_2035.csv",
+          "url": "https://open.canada.ca/data/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890/resource/da1135c5-a1df-4a07-a81e-de308ae6cce6/download/employment_emploi_2026_2035.csv"
+        }
+      ]
+    },
+    {
+      "id": "statcan_noc_soc",
+      "name": "Correspondence table: NOC 2016 Version 1.3 – SOC 2018 (US)",
+      "publisher": "Statistics Canada",
+      "published": "2025-07-03",
+      "publishedLabel": "page last modified 2025-07-03",
+      "geography": "Canada / United States",
+      "period": "Classification",
+      "landing": "https://www.statcan.gc.ca/en/statistical-programs/document/noc2016v1_3-soc2018US",
+      "licence": "Statistics Canada Open Licence",
+      "licenceUrl": "https://www.statcan.gc.ca/en/reference/licence",
+      "usedFor": "First step of the official chain linking U.S. SOC 2018 occupations to Canadian NOC occupations",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "statcan/noc2016v1_3-soc2018us-eng.csv",
+          "url": "https://www.statcan.gc.ca/en/statistical-programs/document/noc2016v1_3-soc2018us-eng.csv"
+        }
+      ],
+      "attribution": "Adapted from Statistics Canada, Correspondence table: NOC 2016 Version 1.3 – SOC 2018 (US). This does not constitute an endorsement by Statistics Canada of this product."
+    },
+    {
+      "id": "statcan_noc_2016_2021",
+      "name": "Correspondence table: NOC 2016 Version 1.3 – NOC 2021 Version 1.0",
+      "publisher": "Statistics Canada",
+      "published": "2021-09-28",
+      "geography": "Canada",
+      "period": "Classification",
+      "landing": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1",
+      "licence": "Statistics Canada Open Licence",
+      "licenceUrl": "https://www.statcan.gc.ca/en/reference/licence",
+      "usedFor": "Second step of the chain, from NOC 2016 to NOC 2021 (the classification COPS uses)",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "statcan/noc2016v1_3-noc2021v1_0-eng.csv",
+          "url": "https://www.statcan.gc.ca/en/statistical-programs/document/noc2016v1_3-noc2021v1_0-eng.csv"
+        }
+      ],
+      "attribution": "Adapted from Statistics Canada, Correspondence table: NOC 2016 Version 1.3 – NOC 2021 Version 1.0. This does not constitute an endorsement by Statistics Canada of this product."
+    },
+    {
+      "id": "statcan_noc_2021_elements",
+      "name": "National Occupational Classification (NOC) 2021 Version 1.0 – classification elements (example titles)",
+      "publisher": "Statistics Canada",
+      "published": "2021-09-28",
+      "geography": "Canada",
+      "period": "Classification",
+      "landing": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1",
+      "licence": "Statistics Canada Open Licence",
+      "licenceUrl": "https://www.statcan.gc.ca/en/reference/licence",
+      "usedFor": "Example job titles for each NOC 2021 unit group, matched against O*NET job titles to link occupations to Canadian unit groups",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "statcan/noc-2021-v1.0-elements.csv",
+          "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv"
+        }
+      ],
+      "attribution": "Adapted from Statistics Canada, National Occupational Classification (NOC) 2021 Version 1.0. This does not constitute an endorsement by Statistics Canada of this product."
+    },
+    {
+      "id": "uk_si2035",
+      "name": "UK Skills Imperative 2035 employment projections by occupation",
+      "publisher": "Department for Education (Explore Education Statistics), from the publication 'Supply of skills for jobs in science and technology'",
+      "published": "2024-05-09",
+      "geography": "United Kingdom, SOC 2020",
+      "period": "2021–2035",
+      "landing": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/7c4f23df-1d18-4979-b8d2-1d48b53326f6",
+      "licence": "Open Government Licence v3.0",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "usedFor": "Projected employment change 2025–2035 for SOC 2020 sub-major groups. The publisher states that unit-group values are based on the value for the relevant sub-major group, so Career2032 reports these projections at group level only.",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "uk/si2035_occupation.csv",
+          "url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/7c4f23df-1d18-4979-b8d2-1d48b53326f6/csv"
+        }
+      ]
+    },
+    {
+      "id": "ons_soc2020_index",
+      "name": "SOC 2020 Volume 2: the coding index (version 14)",
+      "publisher": "Office for National Statistics",
+      "published": "2026-08-27",
+      "geography": "United Kingdom",
+      "period": "Classification",
+      "landing": "https://www.ons.gov.uk/methodology/classificationsandstandards/standardoccupationalclassificationsoc/soc2020/soc2020volume2codingrulesandconventions",
+      "licence": "Open Government Licence v3.0",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Source: Office for National Statistics licensed under the Open Government Licence v3.0.",
+      "usedFor": "Linking ISCO-08 unit groups to UK SOC 2020 unit and sub-major groups, using the ISCO-08 code ONS assigns to each of the index's job titles",
+      "redistributed": true,
+      "files": [
+        {
+          "path": "ons/soc2020_coding_index.xlsx",
+          "url": "https://www.ons.gov.uk/file?uri=/methodology/classificationsandstandards/standardoccupationalclassificationsoc/soc2020/soc2020volume2codingrulesandconventions/soc2020volume2thecodingindexexcel20260827v4.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "wef_fjr_2027",
+      "name": "Future of Jobs Report 2027",
+      "publisher": "World Economic Forum",
+      "published": "2026-12",
+      "publishedLabel": "Insight Report, December 2026",
+      "geography": "Global employer survey covering 55 economies and 28 industry clusters",
+      "period": "2027–2032",
+      "landing": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
+      "licence": "© World Economic Forum, all rights reserved. Not redistributed.",
+      "licenceUrl": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
+      "usedFor": "Short paraphrased facts and role or skill list memberships, each with a page reference (data/curated/wef_fjr_2027.json). No figures, tables or substantial excerpts are reproduced.",
+      "redistributed": false,
+      "files": [],
+      "attribution": "World Economic Forum, Future of Jobs Report 2027 (December 2026). Findings are cited by page; the report is not reproduced or redistributed, and links open the WEF’s own copy."
+    }
+  ]
+}

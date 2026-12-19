@@ -1,0 +1,788 @@
+{
+ "checked": "2026-12-19T07:24:10.536Z",
+ "total": 84,
+ "failed": 0,
+ "results": [
+  {
+   "url": "https://careerswales.gov.wales/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://careerswales.gov.wales/",
+   "usedBy": [
+    "service:GB"
+   ]
+  },
+  {
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "usedBy": [
+    "licence:ilo_wp140"
+   ]
+  },
+  {
+   "url": "https://cs50.harvard.edu/x/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://cs50.harvard.edu/x/",
+   "usedBy": [
+    "skill:programming"
+   ]
+  },
+  {
+   "url": "https://docs.ros.org/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://docs.ros.org/",
+   "usedBy": [
+    "skill:autonomous-systems"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.54394/HETP0387",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://researchrepository.ilo.org/esploro/outputs/encyclopediaEntry/995653520102676",
+   "usedBy": [
+    "doi:ilo_wp140"
+   ]
+  },
+  {
+   "url": "https://dschool.stanford.edu/innovate/tools",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://dschool.stanford.edu/innovate/tools",
+   "usedBy": [
+    "skill:creative-thinking"
+   ]
+  },
+  {
+   "url": "https://esco.ec.europa.eu/en/about-esco/faq",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://esco.ec.europa.eu/en/about-esco/faq",
+   "usedBy": [
+    "licence:onet_esco"
+   ]
+  },
+  {
+   "url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/7c4f23df-1d18-4979-b8d2-1d48b53326f6",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/7c4f23df-1d18-4979-b8d2-1d48b53326f6",
+   "usedBy": [
+    "source:uk_si2035"
+   ]
+  },
+  {
+   "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/",
+   "usedBy": [
+    "skill:communication"
+   ]
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/training/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://learn.microsoft.com/en-us/training/",
+   "usedBy": [
+    "skill:technological-literacy"
+   ]
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/",
+   "usedBy": [
+    "skill:ai-literacy"
+   ]
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://nationalcareers.service.gov.uk/",
+   "usedBy": [
+    "service:GB"
+   ]
+  },
+  {
+   "url": "https://ocw.mit.edu/courses/15-317-organizational-leadership-and-change-summer-2009/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://ocw.mit.edu/courses/15-317-organizational-leadership-and-change-summer-2009/",
+   "usedBy": [
+    "skill:leadership-influence"
+   ]
+  },
+  {
+   "url": "https://oecd.ai/en/ai-principles",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://oecd.ai/en/ai-principles",
+   "usedBy": [
+    "skill:ethics-governance"
+   ]
+  },
+  {
+   "url": "https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890",
+   "usedBy": [
+    "source:cops"
+   ]
+  },
+  {
+   "url": "https://open.canada.ca/en/open-government-licence-canada",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://open.canada.ca/en/open-government-licence-canada",
+   "usedBy": [
+    "licence:cops"
+   ]
+  },
+  {
+   "url": "https://openwho.org/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://openwho.org/",
+   "usedBy": [
+    "skill:assisting-caring"
+   ]
+  },
+  {
+   "url": "https://owl.purdue.edu/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://owl.purdue.edu/",
+   "usedBy": [
+    "skill:communication"
+   ]
+  },
+  {
+   "url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf",
+   "usedBy": [
+    "source:wef_fjr_2027:pdf"
+   ]
+  },
+  {
+   "url": "https://sdgacademy.org/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://sdgacademy.org/",
+   "usedBy": [
+    "skill:sustainable-resources"
+   ]
+  },
+  {
+   "url": "https://skillshop.withgoogle.com/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://skillshop.withgoogle.com/",
+   "usedBy": [
+    "skill:marketing-media"
+   ]
+  },
+  {
+   "url": "https://unccelearn.org/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://unccelearn.org/",
+   "usedBy": [
+    "skill:energy-environment-literacy",
+    "skill:energy-utilities-management",
+    "skill:sustainable-resources"
+   ]
+  },
+  {
+   "url": "https://unglobalcompact.org/what-is-gc/mission/principles",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://unglobalcompact.org/what-is-gc/mission/principles",
+   "usedBy": [
+    "skill:ethics-governance"
+   ]
+  },
+  {
+   "url": "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html",
+   "usedBy": [
+    "source:ilo_wp140"
+   ]
+  },
+  {
+   "url": "https://www.ccohs.ca/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.ccohs.ca/",
+   "usedBy": [
+    "skill:constructing-installing",
+    "skill:handling-materials",
+    "skill:operating-equipment"
+   ]
+  },
+  {
+   "url": "https://www.cisa.gov/cybersecurity-training-exercises",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.cisa.gov/topics/cybersecurity-best-practices/cybersecurity-training-exercises",
+   "usedBy": [
+    "skill:cybersecurity-networks"
+   ]
+  },
+  {
+   "url": "https://www.core-econ.org/",
+   "ok": true,
+   "status": 520,
+   "finalUrl": "https://www.core-econ.org/",
+   "manuallyVerified": {
+    "date": "2026-12-19",
+    "method": "Separate web fetch: 200 OK, title \"CORE Econ: Home of The Economy 2.0 and More\""
+   },
+   "usedBy": [
+    "skill:economic-financial-literacy"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/active-listening-enhancing-communication-skills",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/active-listening-enhancing-communication-skills",
+   "usedBy": [
+    "skill:customer-service",
+    "skill:listening-empathy"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/creative-thinking-techniques-and-tools-for-success",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/creative-thinking-techniques-and-tools-for-success",
+   "usedBy": [
+    "skill:creative-thinking"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/learning-how-to-learn",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/learning-how-to-learn",
+   "usedBy": [
+    "skill:curiosity-lifelong-learning"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/mindshift",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/mindshift",
+   "usedBy": [
+    "skill:curiosity-lifelong-learning"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/motivate-people-teams",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/motivate-people-teams",
+   "usedBy": [
+    "skill:leadership-influence"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/recruiting-hiring-onboarding-employees",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/recruiting-hiring-onboarding-employees",
+   "usedBy": [
+    "skill:talent-management"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/systems-thinking",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/systems-thinking",
+   "usedBy": [
+    "skill:analytical-systems-thinking"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/teaching-learning",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/teaching-learning",
+   "usedBy": [
+    "skill:mentoring-teaching"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/teamwork-skills-effective-communication",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/teamwork-skills-effective-communication",
+   "usedBy": [
+    "skill:collaboration"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/the-science-of-well-being",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/the-science-of-well-being",
+   "usedBy": [
+    "skill:agility-resilience"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/understanding-arguments",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/understanding-arguments",
+   "usedBy": [
+    "skill:analytical-systems-thinking"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/wharton-accounting",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/wharton-accounting",
+   "usedBy": [
+    "skill:financial-operations-management"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/learn/wharton-operations",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/learn/wharton-operations",
+   "usedBy": [
+    "skill:financial-operations-management"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/specializations/coaching-skills-manager",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/specializations/coaching-skills-manager",
+   "usedBy": [
+    "skill:mentoring-teaching",
+    "skill:talent-management"
+   ]
+  },
+  {
+   "url": "https://www.coursera.org/specializations/modernrobotics",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.coursera.org/specializations/modernrobotics",
+   "usedBy": [
+    "skill:autonomous-systems"
+   ]
+  },
+  {
+   "url": "https://www.cyber.gov.au/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.cyber.gov.au/",
+   "usedBy": [
+    "skill:cybersecurity-networks"
+   ]
+  },
+  {
+   "url": "https://www.duolingo.com/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.duolingo.com/",
+   "usedBy": [
+    "skill:multilingualism"
+   ]
+  },
+  {
+   "url": "https://www.elementsofai.com/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.elementsofai.com/",
+   "usedBy": [
+    "skill:ai-literacy"
+   ]
+  },
+  {
+   "url": "https://www.facebook.com/business/learn",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.facebook.com/business/learn",
+   "usedBy": [
+    "skill:marketing-media"
+   ]
+  },
+  {
+   "url": "https://www.freecodecamp.org/learn/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.freecodecamp.org/learn",
+   "usedBy": [
+    "skill:programming"
+   ]
+  },
+  {
+   "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.freecodecamp.org/learn/data-analysis-with-python",
+   "usedBy": [
+    "skill:ai-data-application"
+   ]
+  },
+  {
+   "url": "https://www.getcybersafe.gc.ca/en",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.getcybersafe.gc.ca/en",
+   "usedBy": [
+    "skill:cybersecurity-networks"
+   ]
+  },
+  {
+   "url": "https://www.hse.gov.uk/construction/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.hse.gov.uk/construction/",
+   "usedBy": [
+    "skill:constructing-installing"
+   ]
+  },
+  {
+   "url": "https://www.hse.gov.uk/msd/manual-handling/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.hse.gov.uk/msd/manual-handling/",
+   "usedBy": [
+    "skill:handling-materials"
+   ]
+  },
+  {
+   "url": "https://www.hse.gov.uk/simple-health-safety/risk/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.hse.gov.uk/simple-health-safety/risk/",
+   "usedBy": [
+    "skill:quality-risk"
+   ]
+  },
+  {
+   "url": "https://www.hse.gov.uk/work-equipment-machinery/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.hse.gov.uk/work-equipment-machinery/",
+   "usedBy": [
+    "skill:operating-equipment"
+   ]
+  },
+  {
+   "url": "https://www.jobbank.gc.ca/",
+   "ok": true,
+   "status": 0,
+   "error": "UND_ERR_SOCKET",
+   "manuallyVerified": {
+    "date": "2026-12-19",
+    "method": "Separate web fetch: 302 to /home, 200 OK, title \"Job Bank\""
+   },
+   "usedBy": [
+    "service:CA"
+   ]
+  },
+  {
+   "url": "https://www.kaggle.com/learn",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.kaggle.com/learn",
+   "usedBy": [
+    "skill:ai-data-application"
+   ]
+  },
+  {
+   "url": "https://www.khanacademy.org/economics-finance-domain",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.khanacademy.org/economics-finance-domain",
+   "usedBy": [
+    "skill:economic-financial-literacy"
+   ]
+  },
+  {
+   "url": "https://www.khanacademy.org/math/statistics-probability",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.khanacademy.org/math/statistics-probability",
+   "usedBy": [
+    "skill:math-statistics"
+   ]
+  },
+  {
+   "url": "https://www.learnfree.org/explore/computers-101",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.learnfree.org/explore/computers-101",
+   "usedBy": [
+    "skill:technological-literacy"
+   ]
+  },
+  {
+   "url": "https://www.mynextmove.org/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.mynextmove.org/",
+   "usedBy": [
+    "service:US"
+   ]
+  },
+  {
+   "url": "https://www.myworldofwork.co.uk/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.myworldofwork.co.uk/",
+   "usedBy": [
+    "service:GB"
+   ]
+  },
+  {
+   "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "usedBy": [
+    "licence:ons_soc2020_index",
+    "licence:uk_si2035"
+   ]
+  },
+  {
+   "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online",
+   "usedBy": [
+    "skill:cybersecurity-networks"
+   ]
+  },
+  {
+   "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+   "usedBy": [
+    "skill:cybersecurity-networks"
+   ]
+  },
+  {
+   "url": "https://www.nidirect.gov.uk/campaigns/careers",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.nidirect.gov.uk/campaigns/careers",
+   "usedBy": [
+    "service:GB"
+   ]
+  },
+  {
+   "url": "https://www.nist.gov/baldrige",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.nist.gov/baldrige",
+   "usedBy": [
+    "skill:quality-risk"
+   ]
+  },
+  {
+   "url": "https://www.nngroup.com/articles/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.nngroup.com/articles/",
+   "usedBy": [
+    "skill:design-ux"
+   ]
+  },
+  {
+   "url": "https://www.onetcenter.org/crosswalks.html",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.onetcenter.org/crosswalks.html",
+   "usedBy": [
+    "licence:onet_soc2018",
+    "source:onet_esco",
+    "source:onet_soc2018"
+   ]
+  },
+  {
+   "url": "https://www.onetcenter.org/database.html",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.onetcenter.org/database.html",
+   "usedBy": [
+    "source:onet"
+   ]
+  },
+  {
+   "url": "https://www.onetcenter.org/license_db.html",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.onetcenter.org/license_db.html",
+   "usedBy": [
+    "licence:onet"
+   ]
+  },
+  {
+   "url": "https://www.onetonline.org/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.onetonline.org/",
+   "usedBy": [
+    "service:US",
+    "source:bls_ep"
+   ]
+  },
+  {
+   "url": "https://www.onetonline.org/help/license",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.onetonline.org/help/license",
+   "usedBy": [
+    "licence:bls_ep"
+   ]
+  },
+  {
+   "url": "https://www.ons.gov.uk/methodology/classificationsandstandards/standardoccupationalclassificationsoc/soc2020/soc2020volume2codingrulesandconventions",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.ons.gov.uk/methodology/classificationsandstandards/standardoccupationalclassificationsoc/soc2020/soc2020volume2codingrulesandconventions",
+   "usedBy": [
+    "source:ons_soc2020_index"
+   ]
+  },
+  {
+   "url": "https://www.openintro.org/book/os/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.openintro.org/book/os/",
+   "usedBy": [
+    "skill:math-statistics"
+   ]
+  },
+  {
+   "url": "https://www.osha.gov/construction",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.osha.gov/construction",
+   "usedBy": [
+    "skill:constructing-installing"
+   ]
+  },
+  {
+   "url": "https://www.osha.gov/training",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.osha.gov/training",
+   "usedBy": [
+    "skill:handling-materials",
+    "skill:operating-equipment"
+   ]
+  },
+  {
+   "url": "https://www.safeworkaustralia.gov.au/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.safeworkaustralia.gov.au/",
+   "usedBy": [
+    "skill:constructing-installing",
+    "skill:handling-materials",
+    "skill:operating-equipment"
+   ]
+  },
+  {
+   "url": "https://www.skills.google/course_templates/536",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.skills.google/course_templates/536",
+   "usedBy": [
+    "skill:ai-literacy"
+   ]
+  },
+  {
+   "url": "https://www.statcan.gc.ca/en/reference/licence",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "usedBy": [
+    "licence:statcan_noc_2016_2021",
+    "licence:statcan_noc_2021_elements",
+    "licence:statcan_noc_soc"
+   ]
+  },
+  {
+   "url": "https://www.statcan.gc.ca/en/statistical-programs/document/noc2016v1_3-soc2018US",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.statcan.gc.ca/en/statistical-programs/document/noc2016v1_3-soc2018US",
+   "usedBy": [
+    "source:statcan_noc_soc"
+   ]
+  },
+  {
+   "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1",
+   "usedBy": [
+    "source:statcan_noc_2016_2021",
+    "source:statcan_noc_2021_elements"
+   ]
+  },
+  {
+   "url": "https://www.theodinproject.com/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.theodinproject.com/",
+   "usedBy": [
+    "skill:programming"
+   ]
+  },
+  {
+   "url": "https://www.w3.org/WAI/fundamentals/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.w3.org/WAI/fundamentals/",
+   "usedBy": [
+    "skill:design-ux"
+   ]
+  },
+  {
+   "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
+   "usedBy": [
+    "licence:wef_fjr_2027",
+    "source:wef_fjr_2027"
+   ]
+  },
+  {
+   "url": "https://www.yourcareer.gov.au/",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://www.yourcareer.gov.au/",
+   "usedBy": [
+    "service:AU"
+   ]
+  }
+ ]
+}

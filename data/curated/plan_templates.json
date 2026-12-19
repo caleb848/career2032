@@ -1,0 +1,376 @@
+{
+  "_comment": "Career2032 90-day plan templates, one per occupational family (by SOC 2018 major group). Text is Career2032's own. Slots are filled from the occupation's data: {skill1} {skill2} {skill3} = the occupation's top prioritised skills; {tech1} {tech2} = O*NET hot or in-demand technologies for the occupation; {autoTask} {augTask} {humanTask} = the most important O*NET task in each Career2032 task group; {related1} = the closest O*NET related occupation; {service} = the official careers service for the selected country, or a generic phrase. An action whose slots cannot be filled uses its 'alt' text if it has one, otherwise it is left out.",
+  "version": "2026.12.1",
+  "phases": [
+    {"id": "learn", "days": "Days 1–30", "title": "Learn and assess", "intent": "Understand how your work is changing and where you stand."},
+    {"id": "practise", "days": "Days 31–60", "title": "Practise and implement", "intent": "Apply new skills and tools to real work, safely."},
+    {"id": "demonstrate", "days": "Days 61–90", "title": "Demonstrate", "intent": "Make your progress visible and choose your next step."}
+  ],
+  "families": [
+    {
+      "id": "management",
+      "label": "Management",
+      "socMajor": ["11"],
+      "learn": [
+        {"text": "List the recurring tasks in your area and mark which ones fit the 'more susceptible to automation' group, starting with: “{autoTask}”.", "alt": "List the recurring tasks in your area and mark which ones are routine enough for software to take over."},
+        {"text": "Complete a short course in {skill1} and write down two decisions in your area it would change."},
+        {"text": "Ask three people in your team where AI tools already help or hinder their work, and what support they need."},
+        {"text": "Read the workforce-strategy chapter (Chapter 5) of the WEF Future of Jobs Report 2027 and note the practices that fit your organisation."}
+      ],
+      "practise": [
+        {"text": "Pilot one AI-assisted process with clear human checkpoints, for example around “{augTask}”, and measure time saved and errors.", "alt": "Pilot one AI-assisted process with clear human checkpoints and measure time saved and errors."},
+        {"text": "Agree simple rules for responsible AI use in your team: what data may be shared, who reviews output and how it is disclosed."},
+        {"text": "Redirect time freed by the pilot to work that depends on people, such as “{humanTask}”.", "alt": "Redirect time freed by the pilot to coaching, relationships and decisions that depend on people."},
+        {"text": "Practise {skill2} through a stretch assignment, such as leading a cross-team review."}
+      ],
+      "demonstrate": [
+        {"text": "Present a one-page result of your pilot to leadership: what changed, what it cost, what risks you managed and what comes next."},
+        {"text": "Add the pilot and its measured results to your CV and professional profile as a leadership achievement."},
+        {"text": "Agree a development goal on {skill1} with each person you manage."},
+        {"text": "Talk to a mentor, or use {service}, to compare next roles such as {related1}.", "alt": "Talk to a mentor, or use {service}, to compare next roles."}
+      ]
+    },
+    {
+      "id": "business-finance",
+      "label": "Business and financial operations",
+      "socMajor": ["13"],
+      "learn": [
+        {"text": "Audit a typical week: which tasks are routine processing, like “{autoTask}”, and which need your judgement?", "alt": "Audit a typical week: which tasks are routine processing and which need your judgement?"},
+        {"text": "Take a short course in {skill1} and apply one technique to a live piece of work."},
+        {"text": "Learn the advanced features of {tech1} that your team uses least.", "alt": "Learn the advanced features of the main software your team uses."},
+        {"text": "Find out which AI or automation tools your organisation has approved for analysis, reporting or documents."}
+      ],
+      "practise": [
+        {"text": "Use an approved AI or automation tool to speed up one recurring analysis or report, then check every figure against source data."},
+        {"text": "Document the checks you ran so a colleague could repeat them; this is where your accountability sits."},
+        {"text": "Take on work that relies on judgement and relationships, such as “{humanTask}”.", "alt": "Take on work that relies on judgement and relationships, such as advising stakeholders."},
+        {"text": "Practise {skill2} by presenting your analysis to a non-specialist audience."}
+      ],
+      "demonstrate": [
+        {"text": "Write a short case study: the process you improved, time saved, errors caught and how you assured quality."},
+        {"text": "Gain or plan a recognised credential linked to {skill1} or {tech1}.", "alt": "Gain or plan a recognised credential linked to {skill1}."},
+        {"text": "Share what you learned in a team session or internal note."},
+        {"text": "Use {service} to explore related roles such as {related1} and the skills they ask for.", "alt": "Use {service} to explore related roles and the skills they ask for."}
+      ]
+    },
+    {
+      "id": "computing-data",
+      "label": "Computing and data",
+      "socMajor": ["15"],
+      "learn": [
+        {"text": "Review where AI coding and analysis tools already handle work like “{augTask}”, and where their output most often needs fixing.", "alt": "Review where AI coding and analysis tools already handle parts of your work, and where their output most often needs fixing."},
+        {"text": "Deepen {skill1} with a course or a hands-on project outside your day-to-day stack."},
+        {"text": "Check your organisation's rules for using AI tools with code, data and credentials."},
+        {"text": "Pick one technology employers list for your occupation, such as {tech1}, and assess your level honestly.", "alt": "Pick one technology employers list for your occupation and assess your level honestly."}
+      ],
+      "practise": [
+        {"text": "Build or improve one small tool with an AI assistant, reviewing, testing and documenting every change yourself."},
+        {"text": "Strengthen the parts of your work that depend on judgement: architecture, security, requirements and review."},
+        {"text": "Pair with a colleague from another discipline on a problem that needs {skill2}."},
+        {"text": "Add automated tests or monitoring to something you own."}
+      ],
+      "demonstrate": [
+        {"text": "Publish a write-up or portfolio piece showing a problem, your approach, how you verified AI-assisted work and the result."},
+        {"text": "Gain or plan a credential in {tech1} or {skill1}.", "alt": "Gain or plan a credential in {skill1}."},
+        {"text": "Mentor someone newer on safe use of AI tools in your stack."},
+        {"text": "Compare your profile with growing roles such as {related1} and decide on one skill to add next.", "alt": "Compare your profile with growing roles in your field and decide on one skill to add next."}
+      ]
+    },
+    {
+      "id": "engineering-architecture",
+      "label": "Architecture and engineering",
+      "socMajor": ["17"],
+      "learn": [
+        {"text": "Map your workflow from brief to sign-off and mark which steps software already automates or assists, such as “{augTask}”.", "alt": "Map your workflow from brief to sign-off and mark which steps software already automates or assists."},
+        {"text": "Take a short course in {skill1} relevant to your discipline."},
+        {"text": "Learn what generative design, simulation or AI checking tools are used in your field, and their limits."},
+        {"text": "Review the codes, standards and liability rules that apply when software contributes to a design."}
+      ],
+      "practise": [
+        {"text": "Try one AI-assisted or automated design or analysis step on a low-risk project, with your own independent check."},
+        {"text": "Improve your skill in {tech1}.", "alt": "Improve your skill in the main design or analysis software of your discipline."},
+        {"text": "Lead a part of the work that depends on people and judgement, such as “{humanTask}”.", "alt": "Lead a part of the work that depends on people and judgement, such as client or site coordination."},
+        {"text": "Practise {skill2} with colleagues from another discipline."}
+      ],
+      "demonstrate": [
+        {"text": "Document a project where new tools changed your process: what you gained, what you checked and what you would not delegate."},
+        {"text": "Plan continuing professional development hours or a certification linked to {skill1}."},
+        {"text": "Present your findings at a team or professional body meeting."},
+        {"text": "Explore adjacent roles such as {related1} and the evidence for their outlook in your country.", "alt": "Explore adjacent roles and the evidence for their outlook in your country."}
+      ]
+    },
+    {
+      "id": "science",
+      "label": "Life, physical and social science",
+      "socMajor": ["19"],
+      "learn": [
+        {"text": "Review which parts of your research or analysis, like “{augTask}”, AI tools can speed up, and how errors would be caught.", "alt": "Review which parts of your research or analysis AI tools can speed up, and how errors would be caught."},
+        {"text": "Strengthen {skill1} through a course or a reproducible mini-project."},
+        {"text": "Learn your institution's rules on AI use, data protection and research integrity."},
+        {"text": "Find out which tools, such as {tech1}, are becoming standard in your field.", "alt": "Find out which analysis tools are becoming standard in your field."}
+      ],
+      "practise": [
+        {"text": "Use an AI or automation tool for one literature, coding or analysis step and validate it against a manual sample."},
+        {"text": "Make one analysis fully reproducible: versioned data, scripts and a short method note."},
+        {"text": "Practise {skill2} by explaining your work to a non-specialist audience."},
+        {"text": "Collaborate with someone outside your field on a shared question."}
+      ],
+      "demonstrate": [
+        {"text": "Share a methods note or poster on how you used and validated new tools."},
+        {"text": "Plan a credential, course or conference linked to {skill1}."},
+        {"text": "Mentor a junior colleague on reproducible, well-documented analysis."},
+        {"text": "Compare your options in related roles such as {related1}.", "alt": "Compare your options in related research and analytical roles."}
+      ]
+    },
+    {
+      "id": "community-legal",
+      "label": "Community, social services and legal",
+      "socMajor": ["21", "23"],
+      "learn": [
+        {"text": "Identify the paperwork and research in your role, such as “{autoTask}”, that tools could speed up without touching the human core of your work.", "alt": "Identify the paperwork and research in your role that tools could speed up without touching the human core of your work."},
+        {"text": "Learn your profession's guidance on AI, confidentiality and consent."},
+        {"text": "Take a short course in {skill1}."},
+        {"text": "Talk with colleagues about which tasks must stay with people, such as “{humanTask}”.", "alt": "Talk with colleagues about which tasks must always stay with people."}
+      ],
+      "practise": [
+        {"text": "Trial an approved tool for one administrative or research task, keeping personal data out unless explicitly permitted."},
+        {"text": "Use any time saved for direct work with the people you serve."},
+        {"text": "Practise {skill2} through supervision, peer review or a case discussion."},
+        {"text": "Keep a log of errors or risks you spotted in tool output."}
+      ],
+      "demonstrate": [
+        {"text": "Write a short reflective note on what changed for the people you serve, for your supervisor or professional development record."},
+        {"text": "Plan continuing education linked to {skill1}."},
+        {"text": "Share safe-practice tips with your team."},
+        {"text": "Use {service} to look at related roles such as {related1}.", "alt": "Use {service} to look at related roles."}
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education and training",
+      "socMajor": ["25"],
+      "learn": [
+        {"text": "List the preparation and admin tasks, such as “{autoTask}”, where tools could save time, and the teaching moments that must stay human.", "alt": "List the preparation and admin tasks where tools could save time, and the teaching moments that must stay human."},
+        {"text": "Learn your institution's policy on AI use by staff and learners."},
+        {"text": "Take a short course in {skill1} for educators."},
+        {"text": "Ask learners how they already use AI tools, without judgement."}
+      ],
+      "practise": [
+        {"text": "Use an approved tool to draft one resource or assessment, then adapt and check it for accuracy, bias and level."},
+        {"text": "Redesign one assignment so it assesses thinking and process, not just a final product."},
+        {"text": "Practise {skill2} in your planning or with colleagues."},
+        {"text": "Spend time saved on feedback, inclusion and pastoral work."}
+      ],
+      "demonstrate": [
+        {"text": "Share a lesson or resource you redesigned, with what learners did and what you learned."},
+        {"text": "Record the change in your professional development log or portfolio."},
+        {"text": "Lead a short session for colleagues on responsible AI use."},
+        {"text": "Explore related roles such as {related1} if you are considering a move.", "alt": "Explore related roles in learning design, training or support if you are considering a move."}
+      ]
+    },
+    {
+      "id": "arts-media",
+      "label": "Arts, design, media and communications",
+      "socMajor": ["27"],
+      "learn": [
+        {"text": "Try current generative tools on tasks like “{augTask}” and note where they help and where they fall short of your standard.", "alt": "Try current generative tools on routine parts of your craft and note where they help and where they fall short of your standard."},
+        {"text": "Learn the rules on copyright, licensing and disclosure for AI-assisted work in your field and with your clients."},
+        {"text": "Deepen {skill1} with a course or a self-directed project."},
+        {"text": "Identify what clients value that tools cannot supply: concept, taste, relationships, such as “{humanTask}”.", "alt": "Identify what clients value that tools cannot supply: concept, taste and relationships."}
+      ],
+      "practise": [
+        {"text": "Build one project that combines your craft with AI-assisted production, keeping a record of what you made and what the tool made."},
+        {"text": "Strengthen your skill in {tech1}.", "alt": "Strengthen your skill in the main production software of your field."},
+        {"text": "Practise {skill2} by pitching or presenting your work."},
+        {"text": "Collaborate with someone in an adjacent discipline, such as UX, strategy or data."}
+      ],
+      "demonstrate": [
+        {"text": "Update your portfolio with a case study that shows your thinking, process and judgement, not just outputs."},
+        {"text": "Be open with clients about how you use tools and how you protect their rights."},
+        {"text": "Share your process publicly or in a professional community."},
+        {"text": "Look at roles such as {related1} where your skills transfer.", "alt": "Look at related roles where your skills transfer."}
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Healthcare",
+      "socMajor": ["29", "31"],
+      "learn": [
+        {"text": "Find out which digital and AI tools your organisation uses or is testing, for documentation, triage, imaging or scheduling."},
+        {"text": "Learn the rules for safe and approved use of these tools, including patient privacy and clinical responsibility."},
+        {"text": "Take a short course in {skill1} relevant to care settings."},
+        {"text": "Note which parts of your shift are documentation, such as “{autoTask}”, and which are direct care.", "alt": "Note which parts of your shift are documentation and which are direct care."}
+      ],
+      "practise": [
+        {"text": "Use an approved tool for one documentation or information task and check the output before it enters any record."},
+        {"text": "Put time saved into direct care, communication and teamwork, such as “{humanTask}”.", "alt": "Put time saved into direct care, communication and teamwork."},
+        {"text": "Practise {skill2} through reflective practice or supervision."},
+        {"text": "Report any safety concern about a digital tool through your organisation's process."}
+      ],
+      "demonstrate": [
+        {"text": "Record what you learned in your continuing professional development or revalidation portfolio."},
+        {"text": "Share a practical tip on safe tool use at a team huddle or meeting."},
+        {"text": "Plan training linked to {skill1} or a specialism you want to move towards."},
+        {"text": "Explore related roles such as {related1}, checking local registration requirements.", "alt": "Explore related roles, checking local registration requirements."}
+      ]
+    },
+    {
+      "id": "public-safety",
+      "label": "Protective services",
+      "socMajor": ["33"],
+      "learn": [
+        {"text": "Learn which technologies your service uses or is adopting, such as video, sensors or analytics, and the rules on their use."},
+        {"text": "Identify report-writing and records tasks, such as “{autoTask}”, where approved tools could save time.", "alt": "Identify report-writing and records tasks where approved tools could save time."},
+        {"text": "Take a course in {skill1}."},
+        {"text": "Review the legal and ethical limits on automated tools in your work."}
+      ],
+      "practise": [
+        {"text": "Use approved tools for one documentation or analysis task and verify every detail before it is relied on."},
+        {"text": "Strengthen the human core of the role, such as “{humanTask}”.", "alt": "Strengthen the human core of the role: de-escalation, judgement and community contact."},
+        {"text": "Practise {skill2} in training scenarios."},
+        {"text": "Join a working group or briefing on new technology in your service."}
+      ],
+      "demonstrate": [
+        {"text": "Record completed training and certifications."},
+        {"text": "Share lessons learned with your team."},
+        {"text": "Plan a specialism or certification linked to {skill1}."},
+        {"text": "Explore related roles such as {related1}.", "alt": "Explore related roles in your service or sector."}
+      ]
+    },
+    {
+      "id": "personal-service",
+      "label": "Food, cleaning, personal care and service",
+      "socMajor": ["35", "37", "39"],
+      "learn": [
+        {"text": "Notice which parts of your work are being changed by ordering apps, scheduling tools or self-service machines."},
+        {"text": "Find out which certificates are valued in your area, such as food safety, first aid or care qualifications."},
+        {"text": "Take a short course in {skill1}."},
+        {"text": "List the parts of your work customers value most from a person, such as “{humanTask}”.", "alt": "List the parts of your work customers value most from a person."}
+      ],
+      "practise": [
+        {"text": "Learn the digital systems at your workplace, such as {tech1}, beyond the basics.", "alt": "Learn the digital systems at your workplace beyond the basics."},
+        {"text": "Offer to help train a new colleague."},
+        {"text": "Practise {skill2} with customers or clients."},
+        {"text": "Ask for feedback from a supervisor on what would make you ready for more responsibility."}
+      ],
+      "demonstrate": [
+        {"text": "Complete one recognised certificate."},
+        {"text": "Update your CV with skills, certificates and any responsibility you took on."},
+        {"text": "Talk to your manager about a step up, such as supervising a shift."},
+        {"text": "Use {service} to explore roles such as {related1}.", "alt": "Use {service} to explore related roles and training."}
+      ]
+    },
+    {
+      "id": "sales",
+      "label": "Sales and customer-facing",
+      "socMajor": ["41"],
+      "learn": [
+        {"text": "Find out which tools your organisation uses for leads, quotes and customer records, and what they automate, such as “{autoTask}”.", "alt": "Find out which tools your organisation uses for leads, quotes and customer records, and what they automate."},
+        {"text": "Take a short course in {skill1}."},
+        {"text": "Review the customer conversations that win business: what do customers want from a person?"},
+        {"text": "Learn the data-protection rules that apply to customer information."}
+      ],
+      "practise": [
+        {"text": "Use an approved tool to prepare for meetings or draft follow-ups, and personalise everything before it is sent."},
+        {"text": "Spend time saved on relationships and complex needs, such as “{humanTask}”.", "alt": "Spend time saved on relationships and complex customer needs."},
+        {"text": "Practise {skill2} with a colleague using real objections."},
+        {"text": "Strengthen your skill in {tech1}.", "alt": "Strengthen your skill in your customer relationship software."}
+      ],
+      "demonstrate": [
+        {"text": "Track and share one measurable improvement, such as response time or customer satisfaction."},
+        {"text": "Add product or sector expertise to your profile."},
+        {"text": "Mentor a newer colleague."},
+        {"text": "Explore related roles such as {related1}.", "alt": "Explore related roles in account management, customer success or purchasing."}
+      ]
+    },
+    {
+      "id": "office-admin",
+      "label": "Office and administrative support",
+      "socMajor": ["43"],
+      "learn": [
+        {"text": "List your recurring tasks and mark the routine ones, like “{autoTask}”, that software is most likely to take over.", "alt": "List your recurring tasks and mark the routine ones that software is most likely to take over."},
+        {"text": "Learn the advanced features of {tech1} and any automation your organisation already has.", "alt": "Learn the advanced features of the software you use daily and any automation your organisation already has."},
+        {"text": "Take a short course in {skill1}."},
+        {"text": "Talk with your manager about how your role is expected to change."}
+      ],
+      "practise": [
+        {"text": "Automate or streamline one routine task with approved tools and document the new process."},
+        {"text": "Take on work that needs people, such as “{humanTask}”: coordination, problem-solving, customer contact.", "alt": "Take on work that needs people: coordination, problem-solving and customer contact."},
+        {"text": "Practise {skill2} through a small project, such as improving a process or a guide."},
+        {"text": "Ask to shadow a colleague in a role you might move to."}
+      ],
+      "demonstrate": [
+        {"text": "Show your manager the time saved and how you used it."},
+        {"text": "Gain or plan a recognised certificate, for example in project coordination, bookkeeping or data skills."},
+        {"text": "Update your CV with the process improvements you led."},
+        {"text": "Use {service} to compare related roles such as {related1}.", "alt": "Use {service} to compare related roles and training options."}
+      ]
+    },
+    {
+      "id": "trades-production",
+      "label": "Skilled trades, construction, maintenance and production",
+      "socMajor": ["45", "47", "49", "51"],
+      "learn": [
+        {"text": "Learn what new equipment, sensors or digital tools are arriving in your trade, and what skills they need."},
+        {"text": "Check which certifications are in demand locally, including for energy-efficient or low-carbon work."},
+        {"text": "Take a short course in {skill1}."},
+        {"text": "Note the parts of your work that rely on hands-on skill and judgement, such as “{humanTask}”.", "alt": "Note the parts of your work that rely on hands-on skill and judgement."}
+      ],
+      "practise": [
+        {"text": "Get hands-on time with {tech1} or newer equipment on site.", "alt": "Get hands-on time with newer equipment or digital tools on site."},
+        {"text": "Practise reading digital plans, diagnostics or maintenance records."},
+        {"text": "Practise {skill2} by teaching an apprentice or a newer colleague."},
+        {"text": "Refresh safety training for any new equipment."}
+      ],
+      "demonstrate": [
+        {"text": "Complete or book a certification that adds a growing specialism."},
+        {"text": "Keep a photo log or record of completed work as a portfolio."},
+        {"text": "Talk to your employer or union about progression and training support."},
+        {"text": "Use {service} to explore related trades such as {related1}.", "alt": "Use {service} to explore related trades and apprenticeships."}
+      ]
+    },
+    {
+      "id": "transport-logistics",
+      "label": "Transportation and logistics",
+      "socMajor": ["53"],
+      "learn": [
+        {"text": "Find out which telematics, routing, driver-assistance or warehouse systems your employer uses or plans."},
+        {"text": "Check which licences or endorsements are in demand where you live."},
+        {"text": "Take a short course in {skill1}."},
+        {"text": "Note the parts of your work that rely on people, such as “{humanTask}”.", "alt": "Note the parts of your work that rely on people: safety, customer contact and problem-solving."}
+      ],
+      "practise": [
+        {"text": "Learn the data and diagnostics side of your vehicles or equipment, not only the controls."},
+        {"text": "Refresh safety and compliance training."},
+        {"text": "Practise {skill2} with customers, dispatch or your team."},
+        {"text": "Ask to train on newer or more automated equipment."}
+      ],
+      "demonstrate": [
+        {"text": "Add a licence, endorsement or certificate."},
+        {"text": "Keep a clean record of safety and performance to show employers."},
+        {"text": "Talk to your employer about routes into planning, dispatch, training or maintenance."},
+        {"text": "Use {service} to explore related roles such as {related1}.", "alt": "Use {service} to explore related roles."}
+      ]
+    },
+    {
+      "id": "general",
+      "label": "General",
+      "socMajor": [],
+      "learn": [
+        {"text": "List your recurring tasks and mark which are routine, which tools could assist and which depend on you."},
+        {"text": "Take a short course in {skill1}."},
+        {"text": "Find out which AI or digital tools your organisation has approved."}
+      ],
+      "practise": [
+        {"text": "Use an approved tool on one real task and check its output carefully."},
+        {"text": "Practise {skill2} on a real piece of work."},
+        {"text": "Ask for feedback from someone whose judgement you trust."}
+      ],
+      "demonstrate": [
+        {"text": "Write down what changed in your work and what you achieved."},
+        {"text": "Update your CV and professional profile."},
+        {"text": "Use {service} to explore related roles.", "alt": "Explore related roles and the training they need."}
+      ]
+    }
+  ]
+}

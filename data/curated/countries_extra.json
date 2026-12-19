@@ -1,0 +1,175 @@
+{
+ "_comment": "Country list extras for Career2032. Names come from the Unicode CLDR via Node's Intl.DisplayNames at build time (scripts/build-countries.mjs). 'exclude' removes ISO 3166-1 territories without a resident workforce. 'add' includes widely used codes outside ISO 3166-1. 'aliases' are extra search terms. 'services' are official public careers services, checked by scripts/check-links.mjs.",
+ "exclude": [
+  "AQ",
+  "BV",
+  "GS",
+  "HM",
+  "TF",
+  "UM"
+ ],
+ "add": [
+  "XK"
+ ],
+ "aliases": {
+  "US": [
+   "USA",
+   "United States of America",
+   "America",
+   "U.S."
+  ],
+  "GB": [
+   "UK",
+   "Britain",
+   "Great Britain",
+   "England",
+   "Scotland",
+   "Wales",
+   "Northern Ireland"
+  ],
+  "AE": [
+   "UAE",
+   "Emirates"
+  ],
+  "SA": [
+   "KSA"
+  ],
+  "KR": [
+   "Korea",
+   "Republic of Korea"
+  ],
+  "KP": [
+   "DPRK"
+  ],
+  "CZ": [
+   "Czech Republic"
+  ],
+  "CI": [
+   "Ivory Coast",
+   "Cote d'Ivoire"
+  ],
+  "MM": [
+   "Burma"
+  ],
+  "SZ": [
+   "Swaziland"
+  ],
+  "TR": [
+   "Turkey",
+   "Turkiye"
+  ],
+  "NL": [
+   "Holland"
+  ],
+  "CD": [
+   "DRC",
+   "Congo-Kinshasa",
+   "Democratic Republic of the Congo"
+  ],
+  "CG": [
+   "Congo-Brazzaville",
+   "Republic of the Congo"
+  ],
+  "TL": [
+   "East Timor"
+  ],
+  "CV": [
+   "Cape Verde"
+  ],
+  "MK": [
+   "Macedonia"
+  ],
+  "VN": [
+   "Viet Nam"
+  ],
+  "RU": [
+   "Russian Federation"
+  ],
+  "IR": [
+   "Persia"
+  ],
+  "LA": [
+   "Laos"
+  ],
+  "BO": [
+   "Bolivia"
+  ],
+  "VE": [
+   "Venezuela"
+  ],
+  "TZ": [
+   "Tanzania"
+  ],
+  "SY": [
+   "Syria"
+  ],
+  "MD": [
+   "Moldova"
+  ],
+  "HK": [
+   "Hong Kong SAR"
+  ],
+  "MO": [
+   "Macau",
+   "Macao SAR"
+  ],
+  "PS": [
+   "Palestine"
+  ],
+  "VA": [
+   "Vatican",
+   "Holy See"
+  ],
+  "FM": [
+   "Micronesia"
+  ],
+  "BN": [
+   "Brunei Darussalam"
+  ]
+ },
+ "services": {
+  "US": [
+   {
+    "name": "My Next Move (U.S. Department of Labor)",
+    "url": "https://www.mynextmove.org/"
+   },
+   {
+    "name": "O*NET OnLine (U.S. Department of Labor)",
+    "url": "https://www.onetonline.org/"
+   }
+  ],
+  "CA": [
+   {
+    "name": "Job Bank (Government of Canada)",
+    "url": "https://www.jobbank.gc.ca/"
+   }
+  ],
+  "GB": [
+   {
+    "name": "National Careers Service (England)",
+    "url": "https://nationalcareers.service.gov.uk/"
+   },
+   {
+    "name": "My World of Work (Scotland)",
+    "url": "https://www.myworldofwork.co.uk/"
+   },
+   {
+    "name": "Careers Wales",
+    "url": "https://careerswales.gov.wales/"
+   },
+   {
+    "name": "nidirect careers (Northern Ireland)",
+    "url": "https://www.nidirect.gov.uk/campaigns/careers"
+   }
+  ],
+  "AU": [
+   {
+    "name": "Your Career (Australian Government)",
+    "url": "https://www.yourcareer.gov.au/"
+   }
+  ]
+ },
+ "notes": {
+  "AU": "Jobs and Skills Australia publishes official occupation-level employment projections. They are not yet included in Career2032's dataset, so results for Australia use the global occupational outlook."
+ }
+}

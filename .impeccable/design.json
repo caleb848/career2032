@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T16:27:50.594Z",
+  "title": "Design System: Career2032",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(96.8% 0.011 84.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#44423d",
+          "#64615a",
+          "#85827b",
+          "#a8a59f",
+          "#cbc9c5",
+          "#efeeed"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper 2",
+        "canonical": "oklch(94.1% 0.017 88.0)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272521",
+          "#45423a",
+          "#656157",
+          "#868277",
+          "#a8a59c",
+          "#cbc9c3",
+          "#efeeec"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Paper 3",
+        "canonical": "oklch(90.5% 0.017 84.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272521",
+          "#45423a",
+          "#666156",
+          "#878277",
+          "#a9a49b",
+          "#cbc9c3",
+          "#efeeec"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "oklch(99.4% 0.007 88.6)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#84827e",
+          "#a6a5a1",
+          "#cac9c7",
+          "#efeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(85.9% 0.013 82.4)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272522",
+          "#45423c",
+          "#656159",
+          "#868279",
+          "#a8a49e",
+          "#cbc9c5",
+          "#efeeed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(23.4% 0.013 233.1)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222628",
+          "#3d4347",
+          "#5a6367",
+          "#7b8489",
+          "#9fa6aa",
+          "#c5cacc",
+          "#edefef"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(40.0% 0.012 229.2)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222627",
+          "#3d4346",
+          "#5a6367",
+          "#7b8488",
+          "#9fa6aa",
+          "#c5cacc",
+          "#edefef"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(49.5% 0.012 238.7)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#3e4347",
+          "#5b6267",
+          "#7c8389",
+          "#a0a6aa",
+          "#c6cacc",
+          "#edefef"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Deep Harbour Teal",
+        "canonical": "oklch(44.9% 0.075 189.8)",
+        "tonalRamp": [
+          "#060d0c",
+          "#0d2b29",
+          "#0f4c49",
+          "#1f6f6a",
+          "#46918c",
+          "#79b1ad",
+          "#b0d1ce",
+          "#e7f1f0"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Harbour Teal, Pressed",
+        "canonical": "oklch(38.3% 0.066 190.3)",
+        "tonalRamp": [
+          "#070d0c",
+          "#112a28",
+          "#1a4b48",
+          "#2c6d6a",
+          "#508f8b",
+          "#7fb0ac",
+          "#b3d0ce",
+          "#e7f1f0"
+        ]
+      },
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Teal Wash",
+        "canonical": "oklch(95.0% 0.015 186.7)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#212626",
+          "#3b4443",
+          "#586462",
+          "#798584",
+          "#9da8a6",
+          "#c4cbca",
+          "#edefef"
+        ]
+      },
+      "grow": {
+        "role": "data",
+        "displayName": "Growth Emerald",
+        "canonical": "oklch(55.0% 0.110 154.8)",
+        "tonalRamp": [
+          "#060d08",
+          "#0c2c1a",
+          "#0b4f2c",
+          "#1c7344",
+          "#449664",
+          "#78b68d",
+          "#b0d4bb",
+          "#e6f2ea"
+        ]
+      },
+      "decline": {
+        "role": "data",
+        "displayName": "Decline Ochre",
+        "canonical": "oklch(50.9% 0.103 70.8)",
+        "tonalRamp": [
+          "#0f0a05",
+          "#342107",
+          "#5d3900",
+          "#85560a",
+          "#a97736",
+          "#c69d6b",
+          "#dec5a8",
+          "#f5ede4"
+        ]
+      },
+      "routine": {
+        "role": "data",
+        "displayName": "Routine Ochre",
+        "canonical": "oklch(64.0% 0.130 71.9)",
+        "tonalRamp": [
+          "#100a04",
+          "#371f00",
+          "#633600",
+          "#8d5100",
+          "#b17301",
+          "#cd9a58",
+          "#e3c39e",
+          "#f7ede1"
+        ]
+      },
+      "assisted": {
+        "role": "data",
+        "displayName": "AI-assisted Cyan",
+        "canonical": "oklch(61.4% 0.107 211.3)",
+        "tonalRamp": [
+          "#040d0f",
+          "#002b33",
+          "#004d5c",
+          "#007084",
+          "#0093a7",
+          "#5fb4c3",
+          "#a4d3dc",
+          "#e3f2f5"
+        ]
+      },
+      "human": {
+        "role": "data",
+        "displayName": "Human-led Green",
+        "canonical": "oklch(46.4% 0.101 162.6)",
+        "tonalRamp": [
+          "#060d09",
+          "#0a2c1e",
+          "#044f35",
+          "#137350",
+          "#409570",
+          "#75b596",
+          "#aed3c0",
+          "#e6f2eb"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error Rust",
+        "canonical": "oklch(46.0% 0.124 40.4)",
+        "tonalRamp": [
+          "#120906",
+          "#3c1a0d",
+          "#6c2c13",
+          "#9a4423",
+          "#c06645",
+          "#da9075",
+          "#ecbdad",
+          "#faebe5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home question and result-page occupation titles (2.5rem to 4.5rem by breakpoint)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; the outlook direction line uses this size in the sans."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Skills, plan phases and sub-headings inside sections."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose at a 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, share heading, disclosure toggles."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Evidence sidenotes, captions, footer dataset line."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 12px 32px -8px rgb(24 31 35 / 0.18), 0 2px 6px rgb(24 31 35 / 0.06)",
+        "purpose": "Suggestion lists while open; the only floating surface."
+      },
+      {
+        "name": "button-hairline",
+        "value": "0 1px 2px rgb(24 31 35 / 0.12)",
+        "purpose": "Primary button only."
+      },
+      {
+        "name": "specimen",
+        "value": "0 18px 40px -24px rgb(24 31 35 / 0.28)",
+        "purpose": "The home page specimen of a real result, laid on the paper like a clipping."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrances and the outlook marker."
+      },
+      {
+        "name": "reveal",
+        "value": "520ms ease-out-expo, from opacity 0.6 and translateY(8px)",
+        "purpose": "Entrance of page headers, the picker and the change panel. Starts visible; removed under reduced motion."
+      },
+      {
+        "name": "marker-settle",
+        "value": "1100ms ease-out-expo on left",
+        "purpose": "Outlook marker moves from zero to its value once. Removed under reduced motion."
+      },
+      {
+        "name": "state",
+        "value": "160ms ease-out",
+        "purpose": "Colour, border and shadow changes on hover and focus."
+      },
+      {
+        "name": "skeleton",
+        "value": "1.4s ease-in-out shimmer",
+        "purpose": "Loading placeholders in the occupation picker and compare view. Static under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "assets": [
+      {
+        "path": "public/og.png",
+        "kind": "raster",
+        "size": "1200x630",
+        "provenance": "Rendered from scripts/og/og.html by scripts/make-og.mjs (headless Chromium screenshot of an HTML page set in the site fonts). Contains only text set in Source Serif 4 and Source Sans 3 and the evidence glyphs; no photography or generated imagery."
+      },
+      {
+        "path": "share card (runtime)",
+        "kind": "raster",
+        "size": "1200x1500",
+        "provenance": "Drawn in the browser on a canvas by src/lib/shareCard.ts from the visitor's result; never uploaded."
+      },
+      {
+        "path": "public/favicon.svg",
+        "kind": "vector",
+        "provenance": "Hand-written SVG."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action of a form (\"See the outlook\", \"Update\").",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">See the outlook <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.125rem;border-radius:8px;font:600 1rem/1.2 \"Source Sans 3\",\"Segoe UI\",system-ui,sans-serif;background:var(--color-accent,#0a625e);color:#fff;border:1px solid var(--color-accent,#0a625e);box-shadow:0 1px 2px rgb(24 31 35/.12);cursor:pointer;transition:background-color 160ms ease-out}.ds-btn-primary:hover{background:var(--color-accent-strong,#004e4b)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-accent,#0a625e);outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary actions such as printing the plan.",
+      "html": "<button class=\"ds-btn-quiet\" type=\"button\">Print or save the plan as PDF</button>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.125rem;border-radius:8px;font:600 1rem/1.2 \"Source Sans 3\",\"Segoe UI\",system-ui,sans-serif;background:transparent;color:#181f23;border:1px solid #d5d0c7;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}.ds-btn-quiet:hover{background:#f0ebdf;border-color:#5c6368}.ds-btn-quiet:focus-visible{outline:2px solid #0a625e;outline-offset:3px}"
+    },
+    {
+      "name": "Job title field with suggestions",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Combobox with a floating suggestion list; the active option has the teal wash.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-t\">Job title</label><input id=\"ds-t\" class=\"ds-input\" value=\"Graphic\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"ds-l\"><ul id=\"ds-l\" class=\"ds-listbox\" role=\"listbox\" aria-label=\"Matching job titles\"><li class=\"ds-option\" role=\"option\" aria-selected=\"true\">Graphic Designer<span class=\"ds-option-sub\">O*NET occupation</span></li><li class=\"ds-option\" role=\"option\" aria-selected=\"false\">Graphic Artist<span class=\"ds-option-sub\">Graphic Designers</span></li></ul></div>",
+      "css": ".ds-field{position:relative;max-width:28rem;font-family:\"Source Sans 3\",\"Segoe UI\",system-ui,sans-serif}.ds-label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.375rem;color:#181f23}.ds-input{width:100%;box-sizing:border-box;min-height:3rem;padding:.625rem .875rem;border:1px solid #b9b3a8;border-radius:8px;background:#fffdf8;color:#181f23;font-size:1.0625rem}.ds-input:hover{border-color:#5c6368}.ds-input:focus{outline:none;border-color:#0a625e;box-shadow:0 0 0 3px color-mix(in oklab,#0a625e 22%,transparent)}.ds-listbox{list-style:none;margin:4px 0 0;padding:.25rem;background:#fffdf8;border:1px solid #d5d0c7;border-radius:10px;box-shadow:0 12px 32px -8px rgb(24 31 35/.18),0 2px 6px rgb(24 31 35/.06)}.ds-option{display:block;padding:.5rem .75rem;border-radius:6px;line-height:1.35;color:#181f23;cursor:pointer}.ds-option[aria-selected=true]{background:#e4f2f0}.ds-option-sub{display:block;font-size:.875rem;color:#5c6368}"
+    },
+    {
+      "name": "Section chips (mobile)",
+      "kind": "nav",
+      "refersTo": "section-chip",
+      "description": "Horizontally scrolling section index on small screens.",
+      "html": "<nav aria-label=\"Sections\"><ul class=\"ds-chips\"><li><a class=\"ds-chip\" href=\"#outlook\">Outlook</a></li><li><a class=\"ds-chip\" href=\"#tasks\">Tasks</a></li><li><a class=\"ds-chip\" href=\"#skills\">Skills</a></li><li><a class=\"ds-chip\" href=\"#plan\">90-day plan</a></li></ul></nav>",
+      "css": ".ds-chips{display:flex;gap:.5rem;list-style:none;margin:0;padding:0 0 .5rem;overflow-x:auto;white-space:nowrap;font:400 .875rem/1.4 \"Source Sans 3\",\"Segoe UI\",system-ui,sans-serif}.ds-chips li{flex:none}.ds-chip{display:block;border:1px solid #d5d0c7;border-radius:9999px;padding:.375rem .75rem;color:#41494d;text-decoration:none}.ds-chip:hover{border-color:#5c6368;color:#181f23}.ds-chip:focus-visible{outline:2px solid #0a625e;outline-offset:3px}"
+    },
+    {
+      "name": "Evidence key",
+      "kind": "custom",
+      "description": "The three evidence-kind glyphs that label every claim.",
+      "html": "<p class=\"ds-key\"><span><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.5\" fill=\"#41494d\"/></svg> Measured data</span><span><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"none\" stroke=\"#41494d\" stroke-width=\"1.6\"/></svg> Published projection</span><span><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.4 10.6 6 6 10.6 1.4 6Z\" fill=\"none\" stroke=\"#41494d\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg> Career2032 analysis</span></p>",
+      "css": ".ds-key{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0;font:400 .875rem/1.5 \"Source Sans 3\",\"Segoe UI\",system-ui,sans-serif;color:#41494d}.ds-key span{display:inline-flex;align-items:center;gap:.375rem}"
+    },
+    {
+      "name": "Outlook direction line",
+      "kind": "custom",
+      "description": "The headline of the Outlook section: a direction mark beside a plain-language label.",
+      "html": "<p class=\"ds-headline\"><svg width=\"44\" height=\"44\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"14\" fill=\"oklch(0.93 0.045 160)\"/><path d=\"M9 19 19 9M11.5 9H19v7.5\" fill=\"none\" stroke=\"#318454\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Growth projected</p>",
+      "css": ".ds-headline{display:flex;align-items:center;gap:.875rem;margin:0;font:600 2rem/1.2 \"Source Sans 3\",\"Segoe UI\",system-ui,sans-serif;letter-spacing:-.01em;color:#181f23}"
+    },
+    {
+      "name": "Task units",
+      "kind": "custom",
+      "description": "One square per O*NET task statement, grouped and counted; not shares of time.",
+      "html": "<div class=\"ds-units\"><div class=\"ds-row\"><span class=\"ds-lab\">Human-led <b>9</b></span><span class=\"ds-sq\" style=\"--c:#006a48\"></span><span class=\"ds-sq\" style=\"--c:#006a48\"></span><span class=\"ds-sq\" style=\"--c:#006a48\"></span></div><div class=\"ds-row\"><span class=\"ds-lab\">AI-assisted <b>5</b></span><span class=\"ds-sq\" style=\"--c:#0095a9\"></span><span class=\"ds-sq\" style=\"--c:#0095a9\"></span></div><div class=\"ds-row\"><span class=\"ds-lab\">Routine <b>2</b></span><span class=\"ds-sq\" style=\"--c:#bc7d19\"></span></div></div>",
+      "css": ".ds-units{display:grid;gap:.75rem;font:400 .9375rem/1.3 \"Source Sans 3\",\"Segoe UI\",system-ui,sans-serif;color:#181f23}.ds-row{display:flex;align-items:center;gap:3px}.ds-lab{width:9.5rem}.ds-lab b{font-weight:400;color:#5c6368;font-variant-numeric:tabular-nums}.ds-sq{display:block;width:14px;height:14px;border-radius:2px;background:var(--c)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Sourced Article",
+    "overview": "Career2032 reads like careful long-form journalism about one occupation, not like a dashboard. The outlook is prose with its evidence beside it; missing evidence is stated where it occurs. Warm paper, charcoal ink and one deep teal; emerald marks growth and ochre marks routine work and decline; no red, no score, no probability.",
+    "keyCharacteristics": [
+      "Source Serif 4 headlines over Source Sans 3 text, self-hosted",
+      "One accent with a job; data colours only mark, never colour text",
+      "A text equivalent beside every chart and an evidence glyph beside every claim",
+      "Hairline rules and whitespace instead of cards",
+      "Motion starts visible and disappears under reduced motion"
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Teal is the only accent: links, one button per form, focus rings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marks Are Not Text Rule",
+        "body": "Data colours mark shapes; values and labels use the ink colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Alarm Rule",
+        "body": "No red. Decline is ochre; errors are dark rust beside a fixable field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Sentence case everywhere; no eyebrows, no letter-spaced capitals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Nothing at rest is raised except the primary button hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put the source and evidence kind beside every claim.",
+      "Do state missing evidence in place.",
+      "Do keep prose to 68ch and divide items with 1px hairlines.",
+      "Do start motion from a visible state and drop it under reduced motion.",
+      "Do give every chart a text equivalent and every control a visible focus ring."
+    ],
+    "donts": [
+      "Don't add a score, gauge, risk percentage or job-loss probability.",
+      "Don't use gradients, glows, gradient text, emoji icons, side-stripe borders or hard shadows.",
+      "Don't box content in cards or same-size card grids.",
+      "Don't add eyebrow labels or letter-spaced capitals.",
+      "Don't colour text with data colours or introduce red.",
+      "Don't load third-party fonts, scripts or images."
+    ]
+  }
+}

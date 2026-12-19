@@ -1,0 +1,555 @@
+@import 'tailwindcss';
+
+/* Self-hosted variable fonts (one file per subset serves every weight). */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-sans-3-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --font-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+
+  /* Paper and ink */
+  --color-paper: #f8f4ec;
+  --color-paper-2: #f0ebdf;
+  --color-paper-3: #e5dfd3;
+  --color-rule: #d5d0c7;
+  --color-ink: #181f23;
+  --color-ink-2: #41494d;
+  --color-ink-3: #5c6368;
+
+  /* One deep teal doing real jobs: links, controls, focus, markers */
+  --color-accent: #0a625e;
+  --color-accent-strong: #004e4b;
+  --color-accent-wash: #e4f2f0;
+
+  /* Direction marks (never used for text) */
+  --color-grow: #318454;
+  --color-decline: #8a5a12;
+
+  /* Task groups: validated categorical trio (dataviz validator, paper surface) */
+  --color-routine: #bc7d19;
+  --color-assisted: #0095a9;
+  --color-human: #006a48;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-paper-3) var(--color-paper);
+    scroll-padding-top: 1.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    caret-color: var(--color-accent);
+    font-kerning: normal;
+  }
+  ::selection {
+    background: #cfe6e2;
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  a {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+    transition: text-decoration-color 160ms ease-out, color 160ms ease-out;
+  }
+  a:hover {
+    color: var(--color-accent-strong);
+    text-decoration-color: currentColor;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    /* The longhand, so an inherited white-space: nowrap still applies. */
+    text-wrap-style: balance;
+    letter-spacing: -0.012em;
+  }
+  p,
+  li {
+    text-wrap-style: pretty;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-paper-3);
+    border-radius: 10px;
+    border: 2px solid var(--color-paper);
+  }
+}
+
+@layer components {
+  .measure {
+    max-width: 68ch;
+  }
+  /* Headings that carry an occupation's name. A long word such as
+     “Telecommunications” would run off a phone screen at full size, so the
+     heading shrinks just enough for its longest unbreakable piece to fit the
+     column. --letters is that piece's length (longestUnbreakable(), set
+     inline), --fit-size the heading's normal size, and the parent is the
+     container (@container). At 0.6em a letter, all 923 titles fit at every
+     width from 320px, measured in Source Serif 4 semibold; titles without a
+     long word keep their full size. The first line serves browsers without
+     container units. */
+  .title-fit {
+    font-size: var(--fit-size);
+    font-size: min(var(--fit-size), 100cqi / (var(--letters, 1) * 0.6));
+    overflow-wrap: break-word;
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.5rem 0.875rem;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 1rem;
+    color: var(--color-paper);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      border-color 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+    border: 1px solid var(--color-accent);
+    box-shadow: 0 1px 2px rgb(24 31 35 / 0.12);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-strong);
+    color: #fff;
+  }
+  .btn-primary:disabled {
+    background: var(--color-paper-3);
+    border-color: var(--color-paper-3);
+    color: var(--color-ink-3);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .btn-quiet {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-rule);
+  }
+  .btn-quiet:hover {
+    border-color: var(--color-ink-3);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+  }
+  .linklike {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+  }
+  .linklike:hover {
+    color: var(--color-accent-strong);
+    text-decoration-color: currentColor;
+  }
+
+  /* Form fields */
+  .field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: 0.375rem;
+    color: var(--color-ink);
+  }
+  .field-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #b9b3a8;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    transition:
+      border-color 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+  .field-input::placeholder {
+    color: #6b7175;
+  }
+  .field-input:hover {
+    border-color: var(--color-ink-3);
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 22%, transparent);
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: #a4441f;
+  }
+  .field-error {
+    color: #8f3a18;
+    font-size: 0.9375rem;
+    margin-top: 0.375rem;
+  }
+  .listbox {
+    position: absolute;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    max-height: min(22rem, 60vh);
+    overflow-y: auto;
+    background: #fffdf8;
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    box-shadow:
+      0 12px 32px -8px rgb(24 31 35 / 0.18),
+      0 2px 6px rgb(24 31 35 / 0.06);
+    padding: 0.25rem;
+    overscroll-behavior: contain;
+  }
+  .option {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+  .option[aria-selected='true'] {
+    background: var(--color-accent-wash);
+  }
+  .option-sub {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-ink-3);
+  }
+
+  /* Evidence glyphs inline with text */
+  .glyph {
+    display: inline-block;
+    vertical-align: -0.05em;
+    flex: none;
+  }
+
+  /* Result layout: section index | text | evidence notes */
+  .result-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .result-grid {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+  }
+  .section-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+  }
+  @media (min-width: 1280px) {
+    .section-grid {
+      grid-template-columns: minmax(0, 42rem) minmax(15rem, 1fr);
+    }
+  }
+  .notes-col {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+
+  /* Charts */
+  .chart-text {
+    font-family: var(--font-sans);
+    fill: var(--color-ink-2);
+    font-size: 0.8125rem;
+  }
+  .chart-text-strong {
+    font-family: var(--font-sans);
+    fill: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .chart-tick {
+    font-family: var(--font-sans);
+    fill: var(--color-ink-3);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .marker-settle {
+    transition: transform 1100ms var(--ease-out-expo);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marker-settle {
+      transition: none;
+    }
+  }
+  .reveal {
+    animation: reveal 520ms var(--ease-out-expo) both;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.6;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-paper-2), var(--color-paper-3), var(--color-paper-2));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    border-radius: 6px;
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+
+  /* Long-form documents rendered from the repository's Markdown */
+  .prose-doc h1 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+  .prose-doc h2 {
+    font-size: 1.625rem;
+    line-height: 1.2;
+    margin: 2.75rem 0 0.75rem;
+    font-weight: 600;
+  }
+  .prose-doc h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin: 2rem 0 0.5rem;
+    font-weight: 600;
+  }
+  .prose-doc p,
+  .prose-doc ul,
+  .prose-doc ol,
+  .prose-doc blockquote {
+    margin: 0 0 1rem;
+    max-width: 68ch;
+  }
+  .prose-doc ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-doc ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+  .prose-doc li {
+    margin: 0.25rem 0;
+  }
+  .prose-doc blockquote {
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+  }
+  .prose-doc code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.875em;
+    background: var(--color-paper-2);
+    border-radius: 4px;
+    padding: 0.05em 0.3em;
+    /* Long file paths wrap on narrow screens instead of widening the page. */
+    overflow-wrap: anywhere;
+  }
+  /* Tables scroll sideways in .table-wrap, so their code keeps its width. */
+  .prose-doc td code,
+  .prose-doc th code {
+    overflow-wrap: normal;
+  }
+  .prose-doc pre {
+    background: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+    border-radius: 8px;
+    padding: 0.875rem 1rem;
+    overflow-x: auto;
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+  }
+  .prose-doc pre code {
+    background: none;
+    padding: 0;
+  }
+  .prose-doc .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 1.25rem;
+  }
+  .prose-doc table {
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    min-width: 32rem;
+  }
+  .prose-doc th,
+  .prose-doc td {
+    border-bottom: 1px solid var(--color-rule);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-doc th {
+    font-weight: 600;
+  }
+}
+
+/* Print: the plan prints on its own when asked; otherwise the full report. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    font-size: 11pt;
+  }
+  .no-print,
+  header[data-site-header],
+  nav[aria-label='Sections'],
+  .listbox {
+    display: none !important;
+  }
+  .result-grid,
+  .section-grid {
+    display: block !important;
+  }
+  [data-print-expand][hidden] {
+    display: block !important;
+  }
+  section {
+    break-inside: auto;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li {
+    break-inside: avoid;
+  }
+  a {
+    color: var(--color-ink) !important;
+    text-decoration: none !important;
+  }
+  body.print-plan main [data-section]:not([data-section='plan']) {
+    display: none !important;
+  }
+  body.print-plan main [data-print-hide-in-plan] {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
+}
