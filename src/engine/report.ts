@@ -142,6 +142,12 @@ function copsClaim(c: { noc: string; title: string; growthPct: number | null; fl
     : `COPS projects ${change} for ${who} (2025 base to 2035); it publishes no labour market assessment for this unit group.`
 }
 
+function copsGroupsClaim(groups: { noc: string; title: string; growthPct: number | null }[], more: boolean): string {
+  const parts = groups.map((c) => `NOC ${c.noc} “${c.title}” ${fmtPct(c.growthPct!)}`)
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]
+  return `COPS projects employment change from the 2025 base to 2035 for the unit groups linked to this occupation${more ? ', among them' : ''}: ${list}.`
+}
+
 /** Why no national figure sets the direction, as the opening of a headline note. */
 function missingNational(national: NationalOutlook | null, country: Country): string {
   if (national?.country === 'CA' && national.primary && national.primary.growthPct == null)
@@ -272,10 +278,13 @@ function buildEvidence(
   }
   if (national?.country === 'CA') {
     const main = national.primary ?? national.linked[0]
+    // With no main unit group, cite every group the chart shows, not just the first.
+    const withFigures = national.primary ? [] : national.linked.filter((c) => c.growthPct != null)
+    const shown = withFigures.slice(0, 4)
     items.push({
       id: 'ca-projection',
       section: 'A',
-      claim: main ? copsClaim(main, meta) : 'COPS projections are linked to this occupation.',
+      claim: shown.length > 1 ? copsGroupsClaim(shown, withFigures.length > shown.length) : main ? copsClaim(main, meta) : 'COPS projections are linked to this occupation.',
       kind: 'projection',
       source: src(meta, 'cops'),
       period: '2026–2035 (base year 2025)',

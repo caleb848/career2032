@@ -4,7 +4,7 @@ import { bandFromPct, concordanceScope, consensus } from '../../src/engine/outlo
 import type { Report } from '../../src/engine/report'
 import { inScope } from '../../src/engine/skills'
 import { CURATED } from '../../src/lib/curated'
-import { wefLine } from '../../src/lib/shareCard'
+import { nationalLine, wefLine } from '../../src/lib/shareCard'
 import { meta, occ, report, summaries } from './data'
 
 /** Every user-visible string in a report, excluding the raw occupation record. */
@@ -64,6 +64,24 @@ describe('the six cases named in the brief', () => {
     expect(r.national.confidence).toBe('low')
     expect(r.coverage[0].status).toBe('partial')
     expect(r.headline.basis).toBe('national')
+    // All four linked unit groups grow, so the reading they all support is modest
+    // growth. The headline, the evidence and the share card give the same range.
+    expect(r.headline.label).toBe('Modest growth projected')
+    expect(r.headline.note).toContain('between +3% and +20.1% over ten years')
+    const ev = r.evidence.find((e) => e.id === 'ca-projection')!
+    for (const noc of ['20012', '70010', '51120', '52121']) expect(ev.claim).toContain(`NOC ${noc}`)
+    expect(nationalLine(r, meta)).toBe('Canada, COPS 2026–2035: linked unit groups range from +3% to +20.1% by 2035 (linked with low confidence)')
+  })
+
+  it('a low-confidence UK reading gives the share card the same range as the headline', () => {
+    // Marketing Managers' titles spread over three UK sub-major groups.
+    const r = report('11-2021.00', 'GB')
+    if (r.national?.country !== 'GB') throw new Error('no GB outlook')
+    expect(r.national.confidence).toBe('low')
+    expect(r.headline.note).toContain('between +4.6% and +12.2% over ten years')
+    expect(nationalLine(r, meta)).toBe('UK Skills Imperative 2035: linked occupational groups range from +4.6% to +12.2%, 2025 to 2035 (linked with low confidence)')
+    // A medium-confidence reading still names its group.
+    expect(nationalLine(report('27-1024.00', 'GB'), meta)).toContain('occupational group 21')
   })
 
   it('Marketing Manager in Canada links to NOC 10022', () => {

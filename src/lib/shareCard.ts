@@ -57,16 +57,23 @@ export function nationalLine(r: Report, meta: Meta): string {
     if (p && p.growthPct == null) return `Canada, COPS 2026–2035: no employment projection published for NOC ${p.noc}`
     if (p?.growthPct != null)
       return `Canada, COPS 2026–2035: employment ${fmtPct(p.growthPct)} by 2035 (all occupations ${fmtPct(n.average)})${p.flmc ? `; ${meta.flmcLabels[p.flmc].toLowerCase()}` : ''}`
+    // Low confidence: the same groups and range as the headline note.
+    if (n.range && n.range.min !== n.range.max)
+      return `Canada, COPS 2026–2035: linked unit groups range from ${fmtPct(n.range.min)} to ${fmtPct(n.range.max)} by 2035 (linked with low confidence)`
     const vals = n.linked.map((c) => c.growthPct).filter((v): v is number => v != null)
     if (!vals.length) return 'Canada, COPS 2026–2035: projection linked with low confidence'
     const lo = Math.min(...vals)
     const hi = Math.max(...vals)
     return lo === hi
       ? `Canada, COPS 2026–2035: employment ${fmtPct(lo)} by 2035 in the linked unit group${vals.length > 1 ? 's' : ''} (linked with low confidence)`
-      : `Canada, COPS 2026–2035: linked unit groups range from ${fmtPct(lo)} to ${fmtPct(hi)} by 2035`
+      : `Canada, COPS 2026–2035: linked unit groups range from ${fmtPct(lo)} to ${fmtPct(hi)} by 2035 (linked with low confidence)`
   }
-  if (n?.country === 'GB')
+  if (n?.country === 'GB') {
+    // Low confidence: the outlook rests on several groups, so the card gives their range, as the headline note does.
+    if (n.confidence === 'low' && n.range && n.range.min !== n.range.max)
+      return `UK Skills Imperative 2035: linked occupational groups range from ${fmtPct(n.range.min)} to ${fmtPct(n.range.max)}, 2025 to 2035 (linked with low confidence)`
     return `UK Skills Imperative 2035, occupational group ${n.group.code}: jobs ${fmtPct(n.group.changePct)} from 2025 to 2035 (all occupations ${fmtPct(n.average)})`
+  }
   return `No occupation-level projection for ${r.country.name} in the dataset; global occupational outlook`
 }
 
