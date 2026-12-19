@@ -2,7 +2,7 @@
 
 Release checked: dataset 2026.12.1, code b334f07, live at [career2032.netlify.app](https://career2032.netlify.app) since 19 December 2026.
 
-This report records what was checked before release and how to repeat each check. Every number in it comes from a command in this repository or from the committed coverage summary, `data/provenance/coverage.json`.
+This report records what was checked before release and how to repeat each check. Every number in it comes from a command or script in this repository, or from the committed coverage summary, `data/provenance/coverage.json`.
 
 ## Results at a glance
 
@@ -13,7 +13,7 @@ This report records what was checked before release and how to repeat each check
 | Unit tests: engine rules, search, every occupation in five countries | `npm test` | 75 of 75 pass |
 | Browser tests against the production site, desktop (1366×900) and phone (Pixel 7) | `E2E_BASE_URL=https://career2032.netlify.app npm run test:e2e` | 194 pass, 4 skipped |
 | Links the app shows to outside sources | `npm run check-links` | 84 of 84 answer 200 |
-| No sideways scrolling on a 320px screen, every occupation page | scripted sweep of all 923 pages | 923 of 923 fit |
+| No sideways scrolling on a 320px screen, every occupation page | `node scripts/qa/reflow-sweep.mjs` | 923 of 923 fit |
 | Lint | `npm run lint` | No errors; 11 style warnings |
 
 The four skipped browser tests are checks that run once, in the desktop project, instead of twice. Against a local build, the security-header test is also skipped, because it needs a deployed site.
@@ -161,8 +161,8 @@ The search asks for nothing beyond a job title and a country.
 
 The automated suite runs in Chromium, on a desktop window and an emulated Pixel 7. Two other engines were smoke-tested against the production site:
 
-- **Firefox 162:** Playwright's build. Tested on the home page, a long-title result, a global-outlook result and the method page, at 320px and 390px, plus the search flow.
-- **WebKit, Safari's engine:** a small WKWebView harness on macOS 14, because Playwright's WebKit build does not run on this machine. Tested on the same pages, plus a desktop result at 1280px. WebKit's scrollbar left 310px and 380px of usable width at the phone sizes.
+- **Firefox 162:** Playwright's build, run with `scripts/qa/smoke.mjs`. Tested on the home page, a long-title result, a global-outlook result and the method page, at 320px and 390px, plus the search flow.
+- **WebKit, Safari's engine:** a small WKWebView harness, `scripts/qa/webkit-check.swift`, on macOS 14, because Playwright's WebKit build does not run on this machine. Tested on the same pages, plus a desktop result at 1280px. WebKit's scrollbar left 310px and 380px of usable width at the phone sizes.
 
 In both engines:
 
@@ -201,4 +201,7 @@ npm run build
 npm run test:e2e            # local production build
 E2E_BASE_URL=https://career2032.netlify.app npx playwright test   # deployed site, two workers
 npm run check-links
+node scripts/qa/reflow-sweep.mjs http://127.0.0.1:4174 320       # with npx vite preview --port 4174 running
+ENGINE=firefox node scripts/qa/smoke.mjs                          # after npx playwright install firefox
+swiftc -O scripts/qa/webkit-check.swift -o /tmp/webkit-check      # macOS; see the file for usage
 ```
