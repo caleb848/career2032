@@ -4,6 +4,11 @@
 
 Live site: [career2032.netlify.app](https://career2032.netlify.app)
 
+<p>
+  <img src="docs/screenshots/home-desktop.png" alt="The Career2032 home page: the question “How might your job change by 2032?”, a form with a job title and a country, and an example result for Registered Nurses in Canada." width="620">
+  <img src="docs/screenshots/result-mobile.png" alt="A Career2032 result on a phone: Registered Nurses in Australia, labelled a global occupational outlook for 2027–2032." width="170">
+</p>
+
 An independent open-source career intelligence project built by Caleb.
 
 ## What it covers
@@ -21,7 +26,7 @@ An independent open-source career intelligence project built by Caleb.
 - **No job-loss probabilities and no single score.** Outlook, AI exposure, tasks and skills stay separate.
 - **Private by design.** No accounts, no tracking, no cookies, no backend. Everything is computed in your browser from versioned static files; nothing you type is sent anywhere.
 
-Read [METHODOLOGY.md](METHODOLOGY.md) for every rule, threshold and weight, and [DATA_SOURCES.md](DATA_SOURCES.md) for sources and licences.
+Read [METHODOLOGY.md](METHODOLOGY.md) for every rule, threshold and weight, [DATA_SOURCES.md](DATA_SOURCES.md) for sources and licences, and [QA_REPORT.md](QA_REPORT.md) for what was checked before release.
 
 ## Run it locally
 
