@@ -13,7 +13,7 @@ An independent open-source career intelligence project built by Caleb.
 
 ## What it covers
 
-- **923 occupations** from the O*NET 31.1 database, found through 45,495 job titles, abbreviations and international spellings.
+- **923 occupations** from the O*NET 31.1 database, found through 45,524 job titles, abbreviations and international spellings.
 - **244 countries and territories.** The United States, Canada and the United Kingdom have national occupation projections (BLS, COPS, UK Skills Imperative 2035). Everywhere else, results are a global occupational outlook and say so.
 - **Six sections per result:** outlook, tasks, skills to build, career moves, a 90-day plan, and an evidence panel that gives the source, publication date, forecast period and geography of every significant claim.
 - **Comparison** of two occupations, or of one occupation in two countries.

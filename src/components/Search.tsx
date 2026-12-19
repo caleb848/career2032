@@ -4,7 +4,7 @@ import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useSt
 import { flushSync } from 'react-dom'
 import { COUNTRIES, countryByCode, exactCountry, searchCountries } from '../engine/countries'
 import { truncateWords } from '../engine/format'
-import { resolveQuery, resolveSuggestion, searchRows, type IndexRow, type Resolution, type Suggestion } from '../engine/search'
+import { generalTitle, resolveQuery, resolveSuggestion, searchRows, type IndexRow, type Resolution, type Suggestion } from '../engine/search'
 import type { Country } from '../engine/types'
 import { loadIndexCore, loadIndexFull, loadOcc, loadSummaries, type Summaries } from '../lib/data'
 import { navigate } from '../lib/router'
@@ -446,6 +446,18 @@ export function SearchForm({
         res = resolveSuggestion(chosen)
         stripped = chosen.variant === 'stripped'
       } else {
+        // A level or a stage of working life on its own ('Manager', 'Intern')
+        // names no occupation: ask for the field rather than guess one.
+        const general = generalTitle(t)
+        if (general) {
+          setPicker(null)
+          setTitleError(
+            general.kind === 'role'
+              ? `“${t}” is used in many different occupations. Add the field you work in, for example “${general.example}”.`
+              : `Career2032 looks at occupations rather than career stages. Enter the job you do or are aiming for, for example “${general.example}”.`,
+          )
+          return
+        }
         const found = searchRows(all, t, 8)
         res = resolveQuery(found)
         stripped = found.strippedSeniority

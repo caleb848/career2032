@@ -22,7 +22,7 @@ Shared lookups, loaded once.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `version` | string | Dataset version, for example `2026.12.1` |
+| `version` | string | Dataset version, for example `2026.12.2` |
 | `builtFrom` | string | When the sources were retrieved |
 | `counts` | object | Totals: occupations, excluded codes, search titles, task statements, and occupations with each kind of evidence |
 | `sources` | array | The source registry from `data/provenance/sources.json` |
@@ -82,7 +82,7 @@ Everything one results page needs. 923 files, one per occupation.
 
 ### `search-core.json` and `search-full.json`
 
-The job-title index, split in two so the first search can start before the larger file arrives. The files are disjoint: 7,791 and 37,704 titles, 45,495 in all.
+The job-title index, split in two so the first search can start before the larger file arrives. The files are disjoint: 7,836 and 37,688 titles, 45,524 in all.
 
 | Field | Meaning |
 | --- | --- |
@@ -109,7 +109,8 @@ Editorial files, written by hand and reviewed like code.
 | `task_rules.json` | Generalized work activity → task group; tie-break verb lists; tie order |
 | `skills_library.json` | The 34 WEF skills: linked O*NET elements, ways to develop them, tool patterns and checked learning resources |
 | `plan_templates.json` | 90-day plan phases and 16 templates (15 families plus general) with slots for occupation details |
-| `search_synonyms.json` | 66 curated title synonyms |
+| `search_synonyms.json` | 135 curated search titles, each linked to one or more occupations, most common meaning first |
+| `title_exclusions.json` | 4 O*NET job-title links set aside as errors, each with a reason |
 | `normalization_rules.json` | 35 spelling rules shared by the build script and the browser |
 | `countries_extra.json` | Country list exclusions and additions, search aliases, official careers services, notes |
 

@@ -26,8 +26,8 @@ Python that reads downloaded files always runs isolated: `.venv/bin/python -I ..
 
 - `src/engine/`: pure TypeScript analysis (search, outlook, tasks, skills, related, plan, report, evidence). No DOM or browser APIs here; unit tests run it in Node.
 - `src/components/`, `src/pages/`: UI. `src/lib/` holds the router, data loading, URLs, the share-card renderer and the markdown renderer used for the method and sources pages.
-- `data/curated/`: editorial JSON (WEF facts and role map, task rules, skills library, plan templates, synonyms, spelling rules, country extras).
-- `scripts/data/build_dataset.py`: the whole pipeline from `data/raw/` to `public/data/`, with 24 consistency checks written to `data/provenance/build-manifest.json`.
+- `data/curated/`: editorial JSON (WEF facts and role map, task rules, skills library, plan templates, synonyms, title exclusions, spelling rules, country extras).
+- `scripts/data/build_dataset.py`: the whole pipeline from `data/raw/` to `public/data/`, with 25 consistency checks written to `data/provenance/build-manifest.json`.
 
 ## Rules that must not be broken
 

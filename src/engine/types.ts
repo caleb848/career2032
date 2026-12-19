@@ -269,6 +269,8 @@ export interface SkillDef {
   name: string
   mode: 'onet' | 'exposure' | 'foundation'
   elements: string[]
+  /** O*NET-SOC code prefixes the skill is limited to, when the linked elements cannot tell its work apart from unrelated work. */
+  scope?: string[]
   approx?: boolean
   techPattern?: string
   why: string

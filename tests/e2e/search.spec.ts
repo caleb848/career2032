@@ -116,6 +116,41 @@ test('nonsense gets a clear message, not a guess', async ({ page }) => {
   await expect(page).toHaveURL(/\/$/)
 })
 
+test('a level on its own asks for the field instead of guessing', async ({ page }) => {
+  await title(page).fill('Manager')
+  await chooseCountry(page, 'Canada', 'Canada')
+  await page.getByRole('button', { name: 'See the outlook' }).click()
+  await expect(page.getByText('“Manager” is used in many different occupations. Add the field you work in, for example “Marketing Manager”.')).toBeVisible()
+  await expect(title(page)).toHaveAttribute('aria-invalid', 'true')
+  await expect(page.locator('#picker-heading')).toHaveCount(0)
+  await expect(page).toHaveURL(/\/$/)
+})
+
+test('titles from professional profiles reach the common meaning', async ({ page }) => {
+  await title(page).fill('Head of Marketing')
+  await chooseCountry(page, 'Canada', 'Canada')
+  await page.getByRole('button', { name: 'See the outlook' }).click()
+  await expect(page).toHaveURL(/\/o\/marketing-managers\/ca$/)
+
+  await page.goto('/')
+  await title(page).fill('Business Development Manager')
+  await chooseCountry(page, 'Canada', 'Canada')
+  await page.getByRole('button', { name: 'See the outlook' }).click()
+  const picker = page.getByRole('group', { name: /“Business Development Manager” is used in more than one occupation/ })
+  // The common meanings come first; O*NET's own, narrower link stays as a later choice.
+  await expect(picker.getByRole('button').nth(0)).toContainText('Sales Managers')
+  await expect(picker.getByRole('button').nth(1)).toContainText('Marketing Managers')
+})
+
+test('a job title O*NET files under an unrelated field is not offered there', async ({ page }) => {
+  await title(page).fill('Full Stack Developer')
+  await chooseCountry(page, 'Canada', 'Canada')
+  await page.getByRole('button', { name: 'See the outlook' }).click()
+  const picker = page.getByRole('group', { name: /“Full Stack Developer” is used in more than one occupation/ })
+  await expect(picker.getByRole('button').first()).toContainText('Software Developers')
+  await expect(picker).not.toContainText('Photographic')
+})
+
 test('abbreviations and synonyms resolve: RN, Physio, Solicitor', async ({ page }) => {
   for (const [typed, slug] of [
     ['RN', 'registered-nurses'],

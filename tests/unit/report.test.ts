@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { COUNTRIES, countryByCode } from '../../src/engine/countries'
-import { bandFromPct } from '../../src/engine/outlook'
+import { bandFromPct, concordanceScope, consensus } from '../../src/engine/outlook'
 import type { Report } from '../../src/engine/report'
+import { inScope } from '../../src/engine/skills'
+import { CURATED } from '../../src/lib/curated'
 import { wefLine } from '../../src/lib/shareCard'
 import { meta, occ, report, summaries } from './data'
 
@@ -239,10 +241,70 @@ describe('outlook rules', () => {
     expect(lines).toBeGreaterThan(50)
   })
 
+  it('reads growth as modest growth when every linked group grows, and as mixed only when they differ in direction', () => {
+    expect(consensus(['growth', 'modest', 'growth'])).toBe('modest')
+    expect(consensus(['growth', 'growth'])).toBe('growth')
+    expect(consensus(['growth', 'decline'])).toBe('mixed')
+    expect(consensus(['modest', 'flat'])).toBe('mixed')
+    expect(consensus(['decline', 'flat'])).toBe('mixed')
+    expect(consensus([null, 'decline'])).toBe('decline')
+    expect(consensus([null])).toBe('unknown')
+  })
+
+  it('states the range of the linked groups when the link is uncertain', () => {
+    // Canadian electricians: three title-linked unit groups, all growing.
+    const el = report('47-2111.00', 'CA')
+    if (el.national?.country !== 'CA') throw new Error('no CA outlook')
+    expect(el.national.confidence).toBe('low')
+    expect(el.headline.label).toBe('Modest growth projected')
+    expect(el.headline.note).toContain('All the linked unit groups are projected to grow, by between +3.3% and +24.9% over ten years.')
+    // Canadian cashiers: linked groups decline and change little, so the evidence stays mixed.
+    const ca = report('41-2011.00', 'CA')
+    expect(ca.headline.label).toBe('Mixed evidence')
+    expect(ca.headline.note).toContain('The linked unit groups differ, from −5.4% to −0.6% over ten years.')
+    // A UK low-confidence link names occupational groups.
+    const mm = report('11-2021.00', 'GB')
+    expect(mm.headline.note).toContain('All the linked occupational groups are projected to grow')
+    // A close link has no range sentence.
+    expect(report('29-1141.00', 'CA').headline.note).not.toContain('linked unit groups')
+  })
+
+  it('shows which part of an occupation a concordance link covers', () => {
+    expect(concordanceScope(['Only project management specialists in interior design'])).toBe(
+      'for project management specialists in interior design only',
+    )
+    expect(concordanceScope(['Excluding conductors of railways, railway yards, freight and passengers'])).toBe(
+      'excluding conductors of railways, railway yards, freight and passengers',
+    )
+    expect(concordanceScope(['Only police officers not accounted for in other relationships between this NOC code and SOC'])).toBeNull()
+    expect(concordanceScope([])).toBeNull()
+  })
+
   it('reads national averages from the dataset', () => {
     expect(meta.nationalAverages.GB.changePct).toBeCloseTo(4.3, 1)
     expect(meta.nationalAverages.CA?.growthPct).toBeCloseTo(8.3, 1)
     expect(countryByCode('ca')?.code).toBe('CA')
     expect(occ('29-1141.00').title).toBe('Registered Nurses')
+  })
+})
+
+describe('skill rules', () => {
+  const has = (code: string, id: string) => report(code, 'US').skills.picks.some((p) => p.def.id === id)
+
+  it('suggests energy and utilities management only for energy, utility and plant work', () => {
+    // O*NET's equipment-operation ratings are high for dishwashers and drivers
+    // too, so the skill is limited to the occupations its scope lists.
+    for (const code of ['35-9021.00', '53-3032.00', '29-2032.00', '37-3011.00'])
+      expect(has(code, 'energy-utilities-management'), code).toBe(false)
+    for (const code of ['51-8013.00', '51-8031.00', '51-8011.00'])
+      expect(has(code, 'energy-utilities-management'), code).toBe(true)
+  })
+
+  it('applies a skill scope by O*NET-SOC code prefix', () => {
+    const def = CURATED.skills.find((s) => s.id === 'energy-utilities-management')
+    if (!def) throw new Error('missing skill')
+    expect(inScope(def, '51-8013.00')).toBe(true)
+    expect(inScope(def, '35-9021.00')).toBe(false)
+    expect(inScope({ ...def, scope: undefined }, '35-9021.00')).toBe(true)
   })
 })

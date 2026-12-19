@@ -1,11 +1,11 @@
 {
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "builtFrom": "Sources retrieved 2026-12-19 (see sources.json and sources.lock.json)",
   "counts": {
     "occupations": 923,
     "excludedNoTasks": 93,
-    "searchTitles": 45495,
-    "searchTitlesCore": 7791,
+    "searchTitles": 45524,
+    "searchTitlesCore": 7836,
     "withUS": 923,
     "withCA": 923,
     "withGB": 923,
@@ -73,6 +73,11 @@
       "check": "NOC 2021 example titles",
       "ok": true,
       "detail": "27932 distinct example titles"
+    },
+    {
+      "check": "Title exclusions match O*NET rows",
+      "ok": true,
+      "detail": "4 links set aside"
     },
     {
       "check": "Canadian coverage",
@@ -519,12 +524,12 @@
   ],
   "outputs": {
     "files": 927,
-    "bytes": 14384815,
+    "bytes": 14386286,
     "sha256": {
-      "meta.json": "e3d55635a67991495d15a71bfdd6b68627a2ff3a954968ef16bced0e14baa8e1",
-      "occupations.json": "4785482383a6278b436103449553867bd179fb644b001aafffdc7e8f5dca1cc3",
-      "search-core.json": "9ff11da7c521e03eb7251318f392e68406b1571a2aedda0f1197fddfd3e89191",
-      "search-full.json": "89f2725900cd6604f41b6bf671a7d625607e76d900340fb163daa871255e3b20"
+      "meta.json": "ac5f7d7da061b314f0e753a0aa4a421a0811de204205b74aa178864b2bb31ef4",
+      "occupations.json": "7388b73dd072baa73ac6085a0a43f517f84c9dd47f468a8007f354ede878b964",
+      "search-core.json": "4032eba1cbc1b477fc13dd2cff9edca0e74374c797ff1d8411dceccb464c576c",
+      "search-full.json": "c5c649ecab0e6713c14dada8a71ac1d2ee4f0ca325f792231c5d8ae3ff9ff0ae"
     }
   }
 }

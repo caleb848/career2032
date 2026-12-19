@@ -28,7 +28,8 @@ Most judgement calls live in `data/curated/` as JSON, so they can be reviewed li
 | `task_rules.json` | A generalized work activity belongs in a different task group |
 | `skills_library.json` | A skill's O*NET links, development advice or learning resources need updating |
 | `plan_templates.json` | A 90-day plan action is unclear or unsuitable for a family of occupations |
-| `search_synonyms.json` | A common job title finds the wrong occupation |
+| `search_synonyms.json` | A common job title finds the wrong occupation, or offers the right ones in an unlikely order. Record the evidence in `basis` |
+| `title_exclusions.json` | An O*NET job title is attached to an occupation in an unrelated field. Give the reason; the build checks that the title still matches an O*NET row |
 | `countries_extra.json` | A country alias, careers service or note is missing or wrong |
 
 Explain the reasoning in the pull request, with sources. Then rebuild and test:
@@ -39,7 +40,7 @@ npm run coverage
 npm test
 ```
 
-`npm run data:build` rebuilds `public/data` from the raw files you already have (run `npm run data` once first). The build runs 24 consistency checks and stops if any fails. `npm run coverage` rewrites `data/provenance/coverage.json`; review its diff, because `npm test` fails until the committed summary matches the data.
+`npm run data:build` rebuilds `public/data` from the raw files you already have (run `npm run data` once first). The build runs 25 consistency checks and stops if any fails. `npm run coverage` rewrites `data/provenance/coverage.json`; review its diff, because `npm test` fails until the committed summary matches the data.
 
 ## Adding a learning resource
 

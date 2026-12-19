@@ -37,6 +37,7 @@ export const ABBREVIATIONS: Record<string, string> = {
   cpa: 'certified public accountant',
   hr: 'human resources',
   hrbp: 'hr business partner',
+  pr: 'public relations',
   it: 'information technology',
   qa: 'quality assurance',
   ba: 'business analyst',
@@ -55,6 +56,7 @@ export const ABBREVIATIONS: Record<string, string> = {
   coo: 'chief operating officer',
   cmo: 'chief marketing officer',
   cio: 'chief information officer',
+  chro: 'chief human resources officer',
   vp: 'vice president',
   hgv: 'heavy goods vehicle',
   hvac: 'heating ventilation and air conditioning',
@@ -95,6 +97,26 @@ export interface Variant {
   kind: 'exact' | 'expanded' | 'stripped'
 }
 
+/**
+ * 'Head of Marketing', 'Director of Sales' and 'VP of Finance' are written the
+ * other way round in the sources ('Marketing Manager', 'Sales Director',
+ * 'Finance Director'). The sources treat a field's head, director and manager
+ * as one occupation, so each form is tried. Keys are already normalised and
+ * singular.
+ */
+export function roleOfForms(key: string): string[] {
+  const k = key.replace(/^(?:associate|assistant|deputy|executive) (?=(?:director|manager|head|vice president) )/, '')
+  const head = /^head of (?:the )?(.+)$/.exec(k)
+  if (head) return [`${head[1]} manager`, `${head[1]} director`]
+  const vp = /^vice president (?:of (?:the )?)?(.+)$/.exec(k)
+  if (vp) return [`${vp[1]} vice president`, `${vp[1]} director`, `${vp[1]} manager`]
+  const director = /^director of (?:the )?(.+)$/.exec(k)
+  if (director) return [`${director[1]} director`, `${director[1]} manager`]
+  const manager = /^manager of (?:the )?(.+)$/.exec(k)
+  if (manager) return [`${manager[1]} manager`]
+  return []
+}
+
 export function queryVariants(query: string): Variant[] {
   const base = matchKey(query)
   if (!base) return []
@@ -107,9 +129,66 @@ export function queryVariants(query: string): Variant[] {
     const stripped = parts.filter((t) => !SENIORITY.has(t)).join(' ')
     if (stripped && stripped !== v.key) out.push({ key: stripped, kind: 'stripped' })
   }
+  for (const v of [...out]) {
+    for (const key of roleOfForms(v.key)) out.push({ key, kind: v.kind === 'stripped' ? 'stripped' : 'expanded' })
+  }
   // Deduplicate, keeping the first (most faithful) kind for each key.
   const seen = new Set<string>()
   return out.filter((v) => (seen.has(v.key) ? false : (seen.add(v.key), true)))
+}
+
+/**
+ * Words that name a level, a role found in almost every field, or a stage of
+ * working life rather than an occupation. Typed on their own (seniority words
+ * aside), they are not resolved to an occupation: the app asks for the field
+ * and shows an example title that does resolve. Keys are normalised and
+ * singular, as matchKey gives them.
+ */
+export const GENERAL_TITLES: Record<string, { kind: 'role' | 'stage'; example: string }> = {
+  manager: { kind: 'role', example: 'Marketing Manager' },
+  director: { kind: 'role', example: 'Marketing Director' },
+  'vice president': { kind: 'role', example: 'Vice President of Sales' },
+  'associate director': { kind: 'role', example: 'Associate Director of Marketing' },
+  'deputy director': { kind: 'role', example: 'Deputy Director of Finance' },
+  head: { kind: 'role', example: 'Head of Marketing' },
+  executive: { kind: 'role', example: 'Account Executive' },
+  officer: { kind: 'role', example: 'Loan Officer' },
+  assistant: { kind: 'role', example: 'Administrative Assistant' },
+  associate: { kind: 'role', example: 'Sales Associate' },
+  partner: { kind: 'role', example: 'HR Business Partner' },
+  representative: { kind: 'role', example: 'Sales Representative' },
+  specialist: { kind: 'role', example: 'Marketing Specialist' },
+  supervisor: { kind: 'role', example: 'Site Supervisor' },
+  technician: { kind: 'role', example: 'Pharmacy Technician' },
+  agent: { kind: 'role', example: 'Real Estate Agent' },
+  consultant: { kind: 'role', example: 'Management Consultant' },
+  coordinator: { kind: 'role', example: 'Project Coordinator' },
+  administrator: { kind: 'role', example: 'Systems Administrator' },
+  advisor: { kind: 'role', example: 'Financial Advisor' },
+  analyst: { kind: 'role', example: 'Data Analyst' },
+  lead: { kind: 'role', example: 'Sales Team Leader' },
+  'team lead': { kind: 'role', example: 'Sales Team Leader' },
+  'team leader': { kind: 'role', example: 'Sales Team Leader' },
+  intern: { kind: 'stage', example: 'Graphic Designer' },
+  student: { kind: 'stage', example: 'Graphic Designer' },
+  graduate: { kind: 'stage', example: 'Graphic Designer' },
+  trainee: { kind: 'stage', example: 'Graphic Designer' },
+  apprentice: { kind: 'stage', example: 'Electrician' },
+  volunteer: { kind: 'stage', example: 'Graphic Designer' },
+  employee: { kind: 'stage', example: 'Graphic Designer' },
+  worker: { kind: 'stage', example: 'Graphic Designer' },
+  staff: { kind: 'stage', example: 'Graphic Designer' },
+  freelancer: { kind: 'stage', example: 'Graphic Designer' },
+  'self employed': { kind: 'stage', example: 'Graphic Designer' },
+}
+
+/** The general word a typed title comes down to, if it names no occupation by itself. */
+export function generalTitle(query: string): { word: string; kind: 'role' | 'stage'; example: string } | null {
+  for (const v of queryVariants(query)) {
+    const g = GENERAL_TITLES[v.key]
+    if (g) return { word: v.key, ...g }
+  }
+  return null
 }
 
 const FLAG_BONUS = (flags: number) =>
@@ -157,6 +236,17 @@ export function scoreKey(key: string, q: string): number {
   return 450 + (inOrder ? 40 : 0) - 8 * (kt.length - qt.length)
 }
 
+/**
+ * Words found in titles across every field. A near match on these alone
+ * ('Head of Growth' and 'Head of workshop' share only 'head' and 'of') says
+ * nothing about the work, so it does not count.
+ */
+const WEAK_TOKENS = new Set([
+  'of', 'the', 'and', 'for', 'in', 'at', 'to', 'head', 'chief', 'vice', 'president', 'director', 'manager',
+  'officer', 'senior', 'junior', 'lead', 'leader', 'team', 'assistant', 'associate', 'specialist',
+  'coordinator', 'executive', 'staff', 'general',
+])
+
 /** Partial overlap used only when nothing matches every query token. */
 function overlapScore(key: string, q: string): number {
   const qt = q.split(' ').filter((t) => t.length > 1)
@@ -164,6 +254,8 @@ function overlapScore(key: string, q: string): number {
   const kt = new Set(key.split(' '))
   const hit = qt.filter((t) => kt.has(t)).length
   if (hit === 0 || hit < qt.length / 2) return 0
+  const telling = qt.filter((t) => !WEAK_TOKENS.has(t))
+  if (telling.length && !telling.some((t) => kt.has(t))) return 0
   return Math.round(200 * (hit / qt.length)) - 4 * Math.max(0, kt.size - hit)
 }
 

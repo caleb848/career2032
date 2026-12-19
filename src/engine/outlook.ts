@@ -90,6 +90,12 @@ export interface CaLinked extends CaCandidate {
   role: 'primary' | 'linked' | 'concordance'
 }
 
+/** Projected ten-year change, lowest and highest, across the groups a low-confidence reading rests on. */
+export interface ChangeRange {
+  min: number
+  max: number
+}
+
 export interface CaOutlook {
   country: 'CA'
   method: 'title' | 'concordance'
@@ -97,6 +103,8 @@ export interface CaOutlook {
   confidence: Confidence
   primary: CaLinked | null
   linked: CaLinked[]
+  /** Set only for low confidence, from the unit groups the reading rests on. */
+  range: ChangeRange | null
   average: number | null
   period: string
 }
@@ -107,6 +115,8 @@ export interface GbOutlook {
   confidence: Confidence
   method: 'title' | 'isco'
   group: { code: string; title: string; changePct: number; jobs2025: number; jobs2035: number; share: number }
+  /** Set only for low confidence, from the main group and its alternatives. */
+  range: ChangeRange | null
   alternatives: { code: string; title: string; changePct: number; share: number; direction: Direction }[]
   unitGroups: { code: string; title: string }[]
   average: number
@@ -171,10 +181,38 @@ export function usOutlook(occ: OccDetail): UsOutlook | null {
   }
 }
 
-function consensus(dirs: (Direction | null)[]): Direction {
+/**
+ * The reading every linked group supports. Groups that all grow, some by 5% or
+ * more and some by less, support modest growth; any other disagreement is
+ * mixed evidence.
+ */
+export function consensus(dirs: (Direction | null)[]): Direction {
   const known = dirs.filter((d): d is Direction => d !== null)
   if (!known.length) return 'unknown'
-  return known.every((d) => d === known[0]) ? known[0] : 'mixed'
+  if (known.every((d) => d === known[0])) return known[0]
+  if (known.every((d) => d === 'growth' || d === 'modest')) return 'modest'
+  return 'mixed'
+}
+
+/**
+ * Statistics Canada's concordance note on which part of an occupation a link
+ * covers ("Only project management specialists in interior design"), as a
+ * phrase for the chart. Notes that only say a link covers whatever other links
+ * do not are left out: they tell the reader nothing.
+ */
+export function concordanceScope(notes: string[]): string | null {
+  const note = notes.find((n) => /^(Only|Excluding) /.test(n) && !/not accounted for/i.test(n))
+  if (!note) return null
+  return note.startsWith('Only ') ? `for ${note.slice(5)} only` : `${note[0].toLowerCase()}${note.slice(1)}`
+}
+
+/** COPS rounds employment and growth to the nearest 100 jobs; below this many workers that moves a percentage by more than half a point. */
+export const COPS_SMALL_GROUP = 10_000
+
+/** Lowest and highest projected change among the groups a low-confidence reading rests on. */
+function rangeOf(values: (number | null | undefined)[]): ChangeRange | null {
+  const v = values.filter((x): x is number => x != null)
+  return v.length > 1 ? { min: Math.min(...v), max: Math.max(...v) } : null
 }
 
 export function caOutlook(occ: OccDetail, meta: Meta): CaOutlook | null {
@@ -190,6 +228,7 @@ export function caOutlook(occ: OccDetail, meta: Meta): CaOutlook | null {
   let linked: CaLinked[]
   let direction: Direction
   let confidence: Confidence
+  let range: ChangeRange | null = null
   const top = sorted[0]
   if (r.method === 'title' && top.titleShare >= 0.5) {
     primary = withDir(top, 'primary')
@@ -200,6 +239,7 @@ export function caOutlook(occ: OccDetail, meta: Meta): CaOutlook | null {
     linked = sorted.map((c) => withDir(c, c.titleShare > 0 ? 'linked' : 'concordance'))
     const considered = r.method === 'title' ? linked.filter((c) => c.titleShare > 0) : linked
     direction = consensus(considered.map((c) => c.direction))
+    range = rangeOf(considered.map((c) => c.growthPct))
     confidence = 'low'
   }
   return {
@@ -209,6 +249,7 @@ export function caOutlook(occ: OccDetail, meta: Meta): CaOutlook | null {
     confidence,
     primary,
     linked,
+    range,
     average: meta.nationalAverages.CA?.growthPct ?? null,
     period: '2026-2035',
   }
@@ -232,11 +273,13 @@ export function gbOutlook(occ: OccDetail, meta: Meta): GbOutlook | null {
   const groupDir = bandFromPct(g.changePct)
   let direction: Direction
   let confidence: Confidence
+  let range: ChangeRange | null = null
   if (r.share >= 0.5) {
     direction = groupDir
     confidence = r.share >= 0.75 ? 'high' : 'medium'
   } else {
     direction = consensus([groupDir, ...alternatives.map((a) => a.direction)])
+    range = rangeOf([g.changePct, ...alternatives.map((a) => a.changePct)])
     confidence = 'low'
   }
   return {
@@ -245,6 +288,7 @@ export function gbOutlook(occ: OccDetail, meta: Meta): GbOutlook | null {
     confidence,
     method: r.method,
     group: { code: r.group, title: g.title, changePct: g.changePct, jobs2025: g.jobs2025, jobs2035: g.jobs2035, share: r.share },
+    range,
     alternatives,
     unitGroups: r.unitGroups,
     average: meta.nationalAverages.GB.changePct,

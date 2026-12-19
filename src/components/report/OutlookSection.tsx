@@ -1,7 +1,7 @@
 // Section A: outlook. Employment outlook, employer expectations and AI exposure
 // stay separate; nothing is folded into a score.
 import { fmtInt, lowerFirst, sentenceCase } from '../../engine/format'
-import { GRADIENT_ORDER, type CaOutlook, type GbOutlook, type UsOutlook } from '../../engine/outlook'
+import { COPS_SMALL_GROUP, concordanceScope, GRADIENT_ORDER, type CaOutlook, type GbOutlook, type UsOutlook } from '../../engine/outlook'
 import { wefPdfPage, type Report } from '../../engine/report'
 import type { Flmc, Meta, UsGrowth } from '../../engine/types'
 import { DirectionMark, DotPlot, StepScale, type DotRow } from '../charts/Charts'
@@ -34,13 +34,18 @@ function UsDetail({ n, meta }: { n: UsOutlook; meta: Meta }) {
 
 function CaDetail({ n, meta }: { n: CaOutlook; meta: Meta }) {
   const linked = [...(n.primary ? [n.primary] : []), ...n.linked].filter((c) => c.growthPct != null).slice(0, 4)
-  const rows: DotRow[] = linked.map((c) => ({
-    key: c.noc,
-    label: c.title,
-    sub: `NOC ${c.noc}${c.flmc ? ` · ${sentence(meta.flmcLabels[c.flmc])}` : ''}${c.role === 'concordance' ? ' · linked through the concordance' : ''}`,
-    value: c.growthPct!,
-    emphasis: n.primary ? c.role === 'primary' : true,
-  }))
+  const rows: DotRow[] = linked.map((c) => {
+    // A concordance link says which part of the occupation it covers, so that
+    // "Interior designers" next to project managers reads as intended.
+    const scope = c.role === 'concordance' ? concordanceScope(c.concordanceNotes) : null
+    return {
+      key: c.noc,
+      label: c.title,
+      sub: `NOC ${c.noc}${c.flmc ? ` · ${sentence(meta.flmcLabels[c.flmc])}` : ''}${c.role === 'concordance' ? ` · linked through the concordance${scope ? `, ${scope}` : ''}` : ''}`,
+      value: c.growthPct!,
+      emphasis: n.primary ? c.role === 'primary' : true,
+    }
+  })
   const main = n.primary
   const noFigure = !!main && main.growthPct == null
   if (noFigure) for (const r of rows) r.emphasis = false
@@ -77,6 +82,8 @@ function CaDetail({ n, meta }: { n: CaOutlook; meta: Meta }) {
             `Canadian job titles for NOC ${main?.noc} match this occupation closely, so the projection applies with high confidence.`}
           {n.confidence === 'medium' &&
             `Most matching Canadian job titles fall in NOC ${main?.noc}; others fall in the unit groups also shown. Treat the figure as a close but not exact match.`}
+          {main && main.employment2025 != null && main.employment2025 < COPS_SMALL_GROUP &&
+            ` NOC ${main.noc} is a small unit group, about ${fmtInt(main.employment2025)} workers in 2025, and COPS rounds its figures to the nearest 100 jobs, so treat the percentage as approximate.`}
           {n.confidence === 'low' &&
             (n.method === 'concordance'
               ? 'No Canadian example job title matches this occupation closely, so these are the NOC unit groups linked to it through Statistics Canada’s official concordance. Read them as a range rather than one answer.'

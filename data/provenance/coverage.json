@@ -1,5 +1,5 @@
 {
-  "dataset": "2026.12.1",
+  "dataset": "2026.12.2",
   "occupations": 923,
   "countries": {
     "US": {
@@ -21,8 +21,8 @@
         "decline": 61,
         "flat": 50,
         "growth": 523,
-        "mixed": 115,
-        "modest": 119,
+        "mixed": 81,
+        "modest": 153,
         "unknown": 55
       },
       "basis": {
@@ -43,16 +43,16 @@
         "decline": 272,
         "flat": 40,
         "growth": 437,
-        "mixed": 111,
-        "modest": 63
+        "mixed": 93,
+        "modest": 81
       },
       "basis": {
         "national": 923
       },
       "confidence": {
-        "high": 365,
+        "high": 366,
         "low": 184,
-        "medium": 374
+        "medium": 373
       },
       "skillsMin": 6,
       "skillsMax": 8

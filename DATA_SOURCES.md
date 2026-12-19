@@ -2,7 +2,7 @@
 
 Career2032 uses twelve published sources. Each is listed here with its publisher, publication date, coverage, licence and the use Career2032 makes of it. The machine-readable registry is `data/provenance/sources.json`; `data/provenance/sources.lock.json` records the size and SHA-256 checksum of every file that was downloaded.
 
-Dataset version 2026.12.1. All sources were retrieved on 19 December 2026.
+Dataset version 2026.12.2. All sources were retrieved on 19 December 2026.
 
 Career2032 is an independent project. No publisher listed here has reviewed, approved or endorsed it.
 

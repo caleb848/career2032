@@ -100,6 +100,11 @@ export function resourcesFor(def: SkillDef, country: Country | undefined): Skill
   return out
 }
 
+/** A skill with a scope applies only to occupations whose O*NET-SOC code starts with one of its prefixes. */
+export function inScope(def: SkillDef, code: string): boolean {
+  return !def.scope || def.scope.some((p) => code.startsWith(p))
+}
+
 export function prioritiseSkills(
   occ: OccDetail,
   library: SkillDef[],
@@ -116,6 +121,7 @@ export function prioritiseSkills(
       foundations.push({ def, band: b.band })
       continue
     }
+    if (!inScope(def, occ.code)) continue
     const evidence = elementEvidence(occ, def, meta)
     let relevance = relevanceFrom(evidence)
     let exposureNote: string | null = null

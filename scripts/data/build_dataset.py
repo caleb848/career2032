@@ -392,6 +392,21 @@ def singular_title(title: str) -> str | None:
     return " ".join([*head, one]) if one != last else None
 
 
+# O*NET titles attached to an occupation in an unrelated field (for example
+# 'Full Stack Developer' under Photographic Process Workers). Each listed link
+# is set aside wherever O*NET titles are used: the title matching below and the
+# search index. data/curated/title_exclusions.json gives the reason for each.
+TITLE_EXCLUSIONS = {(x["title"], x["code"]) for x in load_json(CURATED / "title_exclusions.json")["exclusions"]}
+excluded_hits: Counter = Counter()
+
+
+def excluded_title(title: str, code: str) -> bool:
+    if (title, code) in TITLE_EXCLUSIONS:
+        excluded_hits[(title, code)] += 1
+        return True
+    return False
+
+
 # Titles of each O*NET occupation, weighted: own title x3 (plural and
 # singular), reported titles x2, alternate titles x1.
 onet_titles_w: dict[str, Counter] = defaultdict(Counter)
@@ -401,11 +416,17 @@ for c in INCLUDED:
     if one:
         onet_titles_w[c][one] += 3
 for r in onet("sample_of_reported_titles"):
+    if excluded_title(r["Reported Job Title"], r["O*NET-SOC Code"]):
+        continue
     for k in title_keys(r["Reported Job Title"]):
         onet_titles_w[r["O*NET-SOC Code"]][k] += 2
 for r in onet("job_titles"):
+    if excluded_title(r["Job Title"], r["O*NET-SOC Code"]):
+        continue
     for k in title_keys(r["Job Title"]):
         onet_titles_w[r["O*NET-SOC Code"]][k] += 1
+_stale = sorted(t for t in TITLE_EXCLUSIONS if not excluded_hits[t])
+check("Title exclusions match O*NET rows", not _stale, f"{len(TITLE_EXCLUSIONS)} links set aside" + (f"; no longer in O*NET: {_stale}" if _stale else ""))
 
 # A title match sets a link only when the matched titles carry a combined
 # weight of at least 3: the occupation's own title, or two or more of its other
@@ -742,10 +763,17 @@ def add_title(text: str, codes, flag: int) -> None:
     idx = {OCC_INDEX[c] for c in codes if c in OCC_INDEX}
     if not idx:
         return
-    e = entries.setdefault(key, {"display": text, "dpref": DISPLAY_PREF[flag], "occ": {}, "flags": 0})
+    e = entries.setdefault(key, {"display": text, "dpref": DISPLAY_PREF[flag], "occ": {}, "flags": 0, "cpos": {}})
     for i in idx:
         best, n = e["occ"].get(i, (9, 0))
         e["occ"][i] = (min(best, FLAG_RANK[flag]), n + 1)
+    # A curated synonym lists its occupations in editorial order (the most
+    # common meaning of the title first); that order is kept in the picker.
+    if flag == FLAG_CURATED:
+        for pos, c in enumerate(codes):
+            if c in OCC_INDEX:
+                i = OCC_INDEX[c]
+                e["cpos"][i] = min(e["cpos"].get(i, 99), pos)
     e["flags"] |= flag
     if DISPLAY_PREF[flag] < e["dpref"]:
         e["display"], e["dpref"] = text, DISPLAY_PREF[flag]
@@ -754,8 +782,12 @@ def add_title(text: str, codes, flag: int) -> None:
 for c in INCLUDED:
     add_title(OCC_TITLE[c], [c], FLAG_OCC)
 for r in onet("sample_of_reported_titles"):
+    if (r["Reported Job Title"], r["O*NET-SOC Code"]) in TITLE_EXCLUSIONS:
+        continue
     add_title(r["Reported Job Title"], [r["O*NET-SOC Code"]], FLAG_REPORTED)
 for r in onet("job_titles"):
+    if (r["Job Title"], r["O*NET-SOC Code"]) in TITLE_EXCLUSIONS:
+        continue
     add_title(r["Job Title"], [r["O*NET-SOC Code"]], FLAG_ALT)
     if r.get("Short Title"):
         add_title(r["Short Title"], [r["O*NET-SOC Code"]], FLAG_ALT)
@@ -780,9 +812,10 @@ core, full = [], []
 for key in sorted(entries):
     e = entries[key]
     # Occupations ordered by the strongest source linking them to this title,
-    # then by how many sources do, then by US employment (a commonness proxy
-    # used only for ordering), then by code.
-    ordered = sorted(e["occ"], key=lambda i: (e["occ"][i][0], -e["occ"][i][1], -us_employment(i), i))
+    # then by a curated synonym's editorial order, then by how many sources
+    # link them, then by US employment (a commonness proxy used only for
+    # ordering), then by code.
+    ordered = sorted(e["occ"], key=lambda i: (e["occ"][i][0], e["cpos"].get(i, 99), -e["occ"][i][1], -us_employment(i), i))
     # How many leading occupations are linked by an occupation's own title or a
     # curated synonym (the strongest links). The client goes straight to the
     # result when exactly one is, and asks the user to choose when several are.

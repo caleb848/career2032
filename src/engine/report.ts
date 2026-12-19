@@ -89,6 +89,27 @@ function relativeToAverage(national: NationalOutlook): string {
   return ` ${subject}, ${fmtPct(pct)} over ten years, is ${rel} the ${fmtPct(avg)} projected for all occupations.`
 }
 
+/** For a low-confidence link, what the linked groups have in common, with their range. */
+function linkedRange(national: NationalOutlook): string {
+  if (national.country === 'US' || national.confidence !== 'low' || !national.range) return ''
+  const { min, max } = national.range
+  const groups = national.country === 'CA' ? 'unit groups' : 'occupational groups'
+  const span = `between ${fmtPct(min)} and ${fmtPct(max)} over ten years`
+  switch (national.direction) {
+    case 'growth':
+    case 'modest':
+      return ` All the linked ${groups} are projected to grow, by ${span}.`
+    case 'flat':
+      return ` All the linked ${groups} are projected to change little, by ${span}.`
+    case 'decline':
+      return ` All the linked ${groups} are projected to decline, by ${span}.`
+    case 'mixed':
+      return ` The linked ${groups} differ, from ${fmtPct(min)} to ${fmtPct(max)} over ten years.`
+    default:
+      return ''
+  }
+}
+
 /** When the WEF survey names this occupation's own role with the opposite trend, the headline says so. */
 function globalConflict(national: NationalOutlook, global: GlobalOutlook): string {
   const d = national.direction
@@ -146,7 +167,7 @@ function headlineFor(national: NationalOutlook | null, global: GlobalOutlook, co
       direction: national.direction,
       label: (national.country === 'GB' ? GROUP_DIRECTION_LABEL : DIRECTION_LABEL)[national.direction],
       basis: 'national',
-      note: `${basedOn}${relativeToAverage(national)}${confText}${globalConflict(national, global)}`,
+      note: `${basedOn}${relativeToAverage(national)}${confText}${linkedRange(national)}${globalConflict(national, global)}`,
     }
   }
   if (global.direction === 'growth' || global.direction === 'decline' || global.direction === 'mixed') {

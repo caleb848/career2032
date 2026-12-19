@@ -1,0 +1,25 @@
+{
+  "_comment": "O*NET alternate or reported job titles that are attached to an occupation in an unrelated field, most of them from O*NET's job-postings source. Each listed link is set aside wherever Career2032 uses O*NET titles: the job-title search and the title matching that links occupations to Canadian and UK groups. The title must match the O*NET file exactly, and the build checks that every entry still matches a row, so a fixed or renamed title is noticed. O*NET's other links for the same title are kept. Editorial corrections, listed with a reason: see METHODOLOGY.md.",
+  "exclusions": [
+    {
+      "title": "Full Stack Developer",
+      "code": "51-9151.00",
+      "reason": "A software role, not photographic processing. O*NET also links the title to Software Developers and Web Developers, which are kept."
+    },
+    {
+      "title": "Growth Hacker",
+      "code": "45-4011.00",
+      "reason": "A digital marketing role, not forest and conservation work."
+    },
+    {
+      "title": "AI Consultant (Artificial Intelligence Consultant)",
+      "code": "33-3021.06",
+      "reason": "A consultant on artificial intelligence, not an intelligence analyst."
+    },
+    {
+      "title": "Owner",
+      "code": "29-1229.03",
+      "reason": "One survey respondent's title. On its own, 'owner' says nothing about urology."
+    }
+  ]
+}

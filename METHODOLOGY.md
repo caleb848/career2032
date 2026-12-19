@@ -2,7 +2,7 @@
 
 Career2032 describes how an occupation may change between 2027 and 2032, using official occupational data and published research. This page sets out every rule the app uses, so anyone can check a result or reproduce it.
 
-Dataset version 2026.12.1. Sources were retrieved on 19 December 2026. The full list of sources, licences and files is in [DATA_SOURCES.md](DATA_SOURCES.md).
+Dataset version 2026.12.2. Sources were retrieved on 19 December 2026. The full list of sources, licences and files is in [DATA_SOURCES.md](DATA_SOURCES.md).
 
 ## What the app does, and what it does not
 
@@ -28,17 +28,23 @@ Each item in the evidence panel names its source, publication date, forecast per
 
 Career2032 works with the 923 occupations of the O*NET 31.1 database that have task statements. O*NET has 93 more codes that are left out because they have no task statements: residual "All Other" categories and military occupations. They are listed in `data/provenance/build-manifest.json`.
 
-You can search 45,495 job titles:
+You can search 45,524 job titles:
 
 - O*NET occupation titles, the titles workers reported to O*NET, and O*NET's alternate titles (which include many abbreviations);
 - occupation titles from ESCO, the European classification, linked through the official ESCO to O*NET crosswalk;
-- 66 curated synonyms in `data/curated/search_synonyms.json` for common titles the sources spell differently (for example "Nurse" or "Solicitor").
+- 135 curated titles in `data/curated/search_synonyms.json`, for titles the sources spell differently (for example "Nurse" or "Solicitor") and for titles common on professional profiles that the sources link poorly or not at all (for example "Product Manager", "Founder" or "Business Development Manager").
 
-Typed text and titles are normalised the same way: accents removed, lower case, punctuation dropped, British spellings aligned with American ones (35 rules), and plurals folded. The rules are in `data/curated/normalization_rules.json`. The build script and the browser apply the same rules, and a unit test checks that both give identical results for all 45,495 titles.
+Curated titles are editorial judgements, not official classifications. Each one added since December 2026 records its evidence (O*NET, NOC 2021, the ONS SOC 2020 coding index or the ESCO crosswalk). When no classification lists a title, the entry offers two or more occupations to choose from rather than a single answer. A curated title also sets the order of the choices, most common meaning first, but never removes O*NET's own links for the same title.
 
-Seniority words such as "Senior", "Lead" or "Junior" are set aside when they stop a title from matching. Occupational data describes the occupation at every level, so a senior project manager and a project manager see the same occupation, and the page says so.
+A few O*NET job titles are attached to an occupation in an unrelated field, most of them from O*NET's job-postings source: "Full Stack Developer" is listed under photographic process workers, for example, and "Growth Hacker" under forest and conservation workers. These links are set aside in `data/curated/title_exclusions.json`, each with a reason, wherever Career2032 uses O*NET titles: in search and in the title matching for Canada and the United Kingdom. O*NET's other links for the same titles are kept. Four links are set aside, and the build checks that each one still matches an O*NET row.
 
-When a title points to more than one occupation (for example "Teacher" or "Media Buyer"), the app lists the candidates with their descriptions and asks you to choose. When nothing matches every word you typed, for example after a typing error, the app says there is no exact match and offers the occupations whose titles share most of your words; it never picks one for you. Text that shares too few words with any title gets a "no match" message instead. Either way, the app never asks for anything else about you.
+Typed text and titles are normalised the same way: accents removed, lower case, punctuation dropped, British spellings aligned with American ones (35 rules), and plurals folded. The rules are in `data/curated/normalization_rules.json`. The build script and the browser apply the same rules, and a unit test checks that both give identical results for all 45,524 titles.
+
+Seniority words such as "Senior", "Lead" or "Junior" are set aside when they stop a title from matching. Occupational data describes the occupation at every level, so a senior project manager and a project manager see the same occupation, and the page says so. Titles written as "Head of …", "Director of …", "VP of …" or "Manager of …" are also tried in the order the sources use, so "Head of Marketing" finds Marketing Managers and "VP of Sales" finds Sales Managers.
+
+A title made only of a level or a career stage, such as "Manager", "Director", "Consultant", "Intern" or "Freelancer", does not describe an occupation. Rather than guess, the app asks for the field and gives an example, such as "Marketing Manager". Choosing such a title from the suggestion list still works when the sources link it to occupations.
+
+When a title points to more than one occupation (for example "Teacher" or "Media Buyer"), the app lists the candidates with their descriptions and asks you to choose. When nothing matches every word you typed, for example after a typing error, the app says there is no exact match and offers the occupations whose titles share most of your words; it never picks one for you. A near match has to share at least one word that says what the work is, not only words such as "head", "manager" or "senior" that appear in titles across every field. Text that shares too few words with any title gets a "no match" message instead. Either way, the app never asks for anything else about you.
 
 Countries match on their name, common aliases ("UK", "USA") or ISO code, ignoring case and accents.
 
@@ -102,9 +108,13 @@ Confidence follows the title evidence:
 | --- | --- | --- |
 | High | One unit group holds 75% or more of the matched title weight | That unit group's projection sets the outlook. |
 | Medium | One unit group holds 50% to 75% | That unit group's projection sets the outlook; other linked groups are shown. |
-| Low | No unit group holds half, or the link comes only from the concordance | Up to four linked groups are shown as a range. The outlook is a direction only when they all agree; otherwise it reads "Mixed evidence". |
+| Low | No unit group holds half, or the link comes only from the concordance | The outlook rests on every unit group the titles point to (or, for a concordance link, every linked group), and the page states the lowest and highest of their projections. When they all fall in the same band, the outlook is that band. When they all grow, some by 5% or more and some by less, it is modest growth, the reading every one of them supports. Otherwise it reads "Mixed evidence". The chart shows up to four of the groups. |
 
 Linking results for the 923 occupations: 773 by title and 150 by concordance, 66 of them because their title evidence was below the floor. High confidence 397, medium 260, low 266. These figures come from `data/provenance/coverage.json` (`npm run coverage`), which a unit test keeps in step with the data.
+
+Some concordance links cover only part of a unit group, for example "Only project management specialists in interior design". The chart names that restriction beside the group, so a narrow link is not read as the whole occupation.
+
+COPS rounds employment and employment change to the nearest 100 jobs. When the unit group that sets the outlook has fewer than 10,000 workers, that rounding can move its percentage by more than half a point, so the page notes that the figure is approximate.
 
 COPS publishes no employment projection for some unit groups. When an occupation links to one of those, the page says so by name, and the outlook falls back to the global outlook. Other linked groups are shown only as context.
 
@@ -117,7 +127,7 @@ Occupations are linked to SOC 2020 through the ONS coding index:
 1. **Title match.** The occupation's O*NET titles, weighted and split as for Canada, are matched against the coding index's job titles, which ONS has coded to SOC 2020 unit groups. Index entries with and without an industry or qualification qualifier all count: ONS codes a plain "accountant" as a book-keeper but a qualified accountant as an accountancy professional. Two alternatives were tested, plain entries only, and plain entries plus "qualified" ones; both agreed less often with the ISCO route described next.
 2. **ISCO route.** When no title matches, or the matched titles carry a combined weight below 3, the link comes from the occupation's ISCO-08 unit groups instead: every group the ESCO to O*NET crosswalk links it to, weighted by its crosswalk rows, each spread over SOC 2020 unit groups in the proportions ONS codes that ISCO group's index titles.
 
-Matching results: 863 occupations by title and 60 by the ISCO route, 35 of them because their title evidence was below the floor. The sub-major group with the largest share sets the outlook: high confidence at 75% or more (365 occupations), medium at 50% to 75% (374). Below 50% (184), up to two alternative groups are shown and the outlook is a direction only when they agree.
+Matching results: 863 occupations by title and 60 by the ISCO route, 35 of them because their title evidence was below the floor. The sub-major group with the largest share sets the outlook: high confidence at 75% or more (366 occupations), medium at 50% to 75% (373). Below 50% (184), the outlook rests on the main group and up to two alternative groups, read as for Canada: the same band gives that band, all growing gives modest growth, anything else reads "Mixed evidence", and the page states the lowest and highest of their projections.
 
 As a check, the build also runs the ISCO route for every title-linked occupation. For 610 of the 862 with an ISCO link (70.8%), both routes give the same sub-major group. Where they differ, the title route is used, because ONS coded those job titles directly; both results are kept in `data/derived/onet_to_soc2020_group.csv`. Some differences are real limitations: restaurant cooks, for example, match only the title "cook", and ONS codes most of its entries to food manufacturing, so their UK group is process operatives (81) rather than the skilled trades group (54) the ISCO route gives.
 
@@ -210,6 +220,8 @@ Each skill is linked to O*NET skills, knowledge areas or work activities in `dat
 3. For AI literacy, relevance is raised to a floor set by the ILO class: Gradient 4 0.90, Gradient 3 0.85, Gradient 2 0.80, Gradient 1 0.70, minimal exposure 0.55, not exposed 0.40.
 4. Priority = relevance × band weight.
 
+One skill has a scope. O*NET's elements cannot tell energy and utilities management apart from operating and monitoring equipment in general, so on ratings alone it would be suggested to dishwashers and truck drivers. It is considered only for occupations in energy and utilities work: plant and system operators, energy engineers and production managers, power-line and substation workers, meter readers, and solar, wind, nuclear, geothermal, oil and gas occupations. The list is kept by O*NET-SOC code prefix in `data/curated/skills_library.json`.
+
 The six highest priorities are shown, extended to at most eight when the next skills are within 0.03 of the sixth. Three skills with no O*NET counterpart (agility, flexibility and resilience; motivation and self-awareness; attention to detail and dependability) are named as foundations rather than ranked.
 
 **This priority is an experimental heuristic.** It only orders skills. The page shows the ratings behind each pick, not the number.
@@ -271,6 +283,6 @@ python3 -m venv .venv && .venv/bin/pip install -r scripts/data/requirements.txt
 npm run data
 ```
 
-`npm run data` downloads every source listed in `data/provenance/sources.json`, records each file's size and SHA-256 in `data/provenance/sources.lock.json`, rebuilds the country list, and builds `public/data`. It also runs 24 consistency checks and writes their results to `data/provenance/build-manifest.json`. Collecting the BLS figures from O*NET OnLine is a separate, slow step (`npm run data:bls`), because it requests one page per occupation at a polite rate.
+`npm run data` downloads every source listed in `data/provenance/sources.json`, records each file's size and SHA-256 in `data/provenance/sources.lock.json`, rebuilds the country list, and builds `public/data`. It also runs 25 consistency checks and writes their results to `data/provenance/build-manifest.json`. Collecting the BLS figures from O*NET OnLine is a separate, slow step (`npm run data:bls`), because it requests one page per occupation at a polite rate.
 
 Each release has a version number. The version appears in the footer, in the evidence panel and in every data request, so a result can always be traced to the files that produced it.
