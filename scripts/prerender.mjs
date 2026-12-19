@@ -100,7 +100,9 @@ const ROUTES = [
   },
 ]
 for (const r of ROUTES) {
-  const html = setMeta(template, { title: r.title, description: r.description, canonical: `${SITE}/${r.path}` })
+  // Netlify serves a folder's index.html at the address with a trailing slash
+  // (and redirects the bare one there), so canonical links and the sitemap use it.
+  const html = setMeta(template, { title: r.title, description: r.description, canonical: `${SITE}/${r.path}/` })
   write(`${r.path}/index.html`, withBody(html, shell(`<h1 class="text-[2.5rem] leading-[1.05] font-semibold text-ink">${esc(r.h1)}</h1>`)))
 }
 
@@ -120,7 +122,7 @@ const urls = ['', 'compare', 'methodology', 'sources', ...occupations.map((o) =>
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${SITE}/${u}</loc></url>`)
+    .map((u) => `  <url><loc>${SITE}/${u ? `${u}/` : ''}</loc></url>`)
     .join('\n')}\n</urlset>\n`,
 )
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)

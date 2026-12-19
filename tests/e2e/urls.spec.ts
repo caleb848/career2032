@@ -84,3 +84,14 @@ for (const [path, heading] of [
     await expectNoHorizontalOverflow(page)
   })
 }
+
+test('the sitemap lists addresses that are served directly, without a redirect', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'checked once')
+  const xml = await (await page.request.get('/sitemap.xml')).text()
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
+  expect(paths.length).toBeGreaterThan(900)
+  for (const path of [...paths.slice(0, 6), paths[Math.floor(paths.length / 2)], paths[paths.length - 1]]) {
+    const res = await page.request.get(path, { maxRedirects: 0 })
+    expect(res.status(), path).toBe(200)
+  }
+})
