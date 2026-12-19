@@ -1,6 +1,6 @@
 # QA report
 
-Release checked: dataset 2026.12.1, code b334f07, live at [career2032.netlify.app](https://career2032.netlify.app) since 19 December 2026.
+Release checked: dataset 2026.12.2, code d7a12a9, live at [career2032.netlify.app](https://career2032.netlify.app). The first release went live on 19 December 2026; this report covers the validation release of the same day, described under [Validation pass, 19 December 2026](#validation-pass-19-december-2026).
 
 This report records what was checked before release and how to repeat each check. Every number in it comes from a command or script in this repository, or from the committed coverage summary, `data/provenance/coverage.json`.
 
@@ -8,10 +8,10 @@ This report records what was checked before release and how to repeat each check
 
 | Check | How to repeat it | Result |
 | --- | --- | --- |
-| Data pipeline consistency checks | `npm run data:build` | 24 of 24 pass |
+| Data pipeline consistency checks | `npm run data:build` | 25 of 25 pass |
 | Type check | `npx tsc -b` | No errors |
-| Unit tests: engine rules, search, every occupation in five countries | `npm test` | 75 of 75 pass |
-| Browser tests against the production site, desktop (1366×900) and phone (Pixel 7) | `E2E_BASE_URL=https://career2032.netlify.app npm run test:e2e` | 194 pass, 4 skipped |
+| Unit tests: engine rules, search, every occupation in five countries | `npm test` | 149 of 149 pass |
+| Browser tests against the production site, desktop (1366×900) and phone (Pixel 7) | `E2E_BASE_URL=https://career2032.netlify.app npm run test:e2e` | 200 pass, 4 skipped |
 | Links the app shows to outside sources | `npm run check-links` | 84 of 84 answer 200 |
 | No sideways scrolling on a 320px screen, every occupation page | `node scripts/qa/reflow-sweep.mjs` | 923 of 923 fit |
 | Lint | `npm run lint` | No errors; 11 style warnings |
@@ -24,7 +24,7 @@ Browser tests run in Chromium. Firefox and WebKit (Safari's engine) passed a sho
 
 | Typed | Country | Occupation shown | What the outlook says |
 | --- | --- | --- | --- |
-| Senior Project Manager | Canada | The seniority is set aside and the user chooses; Project Management Specialists | **Mixed evidence.** No Canadian job title matched strongly enough, so the link to NOC 2021 runs through Statistics Canada's concordance tables, with low confidence. The four linked unit groups range from +3% to +20.1% (COPS, 2025 base to 2035), and the page says to read them as alternatives. |
+| Senior Project Manager | Canada | The seniority is set aside and the user chooses; Project Management Specialists | **Modest growth projected**, with low confidence. No Canadian job title matched strongly enough, so the link to NOC 2021 runs through Statistics Canada's concordance tables. All four linked unit groups are projected to grow, from +3% to +20.1% (COPS, 2025 base to 2035), so the headline gives the reading all four support and states the range. The chart names the part of each group the concordance covers, for example "for project management specialists in interior design only". |
 | Marketing Manager | Canada | Marketing Managers | **Growth projected.** NOC 10022, +6% over ten years against +8.3% for all occupations; expected labour market conditions "Balance". The link is labelled a close but not exact match. |
 | Software Engineer | United States | Software Developers | **Growth projected.** BLS category "Much faster than average (7% or higher)", 2025–2035. The WEF's "Full stack engineers" overlaps only partly, so it is shown as context and does not set the outlook. |
 | Graphic Designer | United Kingdom | Graphic Designers | **Growth projected for its occupational group.** SOC 2020 sub-major group 21, +11.1% against +4.3% for all occupations (2025–2035). The WEF lists graphic designers among the roles with the largest expected decline; the page shows both and says they point different ways. |
@@ -71,6 +71,9 @@ Browser and unit tests cover:
 - misspellings offering the closest occupations instead of guessing;
 - nonsense getting a clear message instead of a guess;
 - abbreviations and synonyms (RN, Physio, Solicitor);
+- a level on its own ("Manager") asking for the field instead of guessing;
+- titles from professional profiles ("Head of Marketing", "Business Development Manager") reaching the common meaning first;
+- a title O*NET also files under an unrelated field ("Full Stack Developer") not offered there;
 - country aliases (UK);
 - a keyboard-only flow;
 - Escape closing the list without clearing the text;
@@ -113,8 +116,8 @@ The search asks for nothing beyond a job title and a country.
 
 ## Data and citation checks
 
-- The pipeline's 24 checks confirm that each source parsed as expected and covers what it should. The sources are O*NET tasks and work activities, the ESCO crosswalk, the ILO's Annex Table A1 (with its labels re-derived from the paper's rules), BLS categories, COPS totals, Statistics Canada's concordances, the ONS coding index and the UK group projections.
-- The checks also confirm that every WEF role link points at an O*NET 31.1 occupation and a role the report names, that the curated synonyms and slugs are valid, and that known links hold: Elementary School Teachers → ISCO 2341, Telemarketers → ISCO 5244.
+- The pipeline's 25 checks confirm that each source parsed as expected and covers what it should. The sources are O*NET tasks and work activities, the ESCO crosswalk, the ILO's Annex Table A1 (with its labels re-derived from the paper's rules), BLS categories, COPS totals, Statistics Canada's concordances, the ONS coding index and the UK group projections.
+- The checks also confirm that every WEF role link points at an O*NET 31.1 occupation and a role the report names, that the curated synonyms and slugs are valid, that every job-title link set aside as an error still matches an O*NET row, and that known links hold: Elementary School Teachers → ISCO 2341, Telemarketers → ISCO 5244.
 - They also cross-check the two independent ways of linking O*NET occupations to UK groups: title matches agree with the ISCO-08 route for 610 of 862 occupations (70.8%).
 - Separately, `npm run data` records each downloaded file's size and SHA-256 in `data/provenance/sources.lock.json`.
 - Every WEF statement the app shows was checked against the report text and its page number. No figures, tables or survey percentages from the report are reproduced.
@@ -125,21 +128,21 @@ The search asks for nothing beyond a job title and a country.
   - an unused block of headline statistics.
 - `data/provenance/coverage.json` summarises the whole dataset. A unit test fails if it no longer matches the data.
 
-## Coverage summary (dataset 2026.12.1)
+## Coverage summary (dataset 2026.12.2)
 
 923 occupations from O*NET 31.1, with 18,838 task statements.
 
 | Country | Basis of the outlook | Direction shown |
 | --- | --- | --- |
 | United States | BLS national projection for all 923 | Growth 341, modest growth 332, little change 51, decline 199 |
-| Canada | COPS national projection for 867; WEF global survey for 1; no projection for 55 | Growth 523, modest 119, little change 50, decline 61, mixed evidence 115, not established 55 |
-| United Kingdom | Skills Imperative 2035 projection for the occupational group, all 923 | Growth 437, modest 63, little change 40, decline 272, mixed evidence 111 |
+| Canada | COPS national projection for 867; WEF global survey for 1; no projection for 55 | Growth 523, modest 153, little change 50, decline 61, mixed evidence 81, not established 55 |
+| United Kingdom | Skills Imperative 2035 projection for the occupational group, all 923 | Growth 437, modest 81, little change 40, decline 272, mixed evidence 93 |
 | Every other country (for example India, Australia, Germany, Brazil) | WEF global survey for 133; nothing occupation-specific for 790 | Employers expect growth 111, decline 22; not established 790 |
 
 | Classification link | Result |
 | --- | --- |
 | Canada (NOC 2021) | 773 by job-title match, 150 by concordance; confidence high 397, medium 260, low 266 |
-| United Kingdom (SOC 2020 groups) | 863 by job-title match, 60 through ISCO-08; confidence high 365, medium 374, low 184 |
+| United Kingdom (SOC 2020 groups) | 863 by job-title match, 60 through ISCO-08; confidence high 366, medium 373, low 184 |
 | ILO generative-AI exposure (ISCO-08) | 897 through the crosswalk's unit-group row, 23 by most ESCO matches, 3 not linked |
 
 | Measure | Count |
@@ -156,6 +159,60 @@ The search asks for nothing beyond a job title and a country.
 3. **Long file paths widened the method and sources pages on phones.** Inline code now wraps.
 4. **Canonical links and the sitemap named addresses that Netlify redirects.** They now use the trailing-slash addresses that are served directly, and a test reads the sitemap to check.
 5. **WEF survey percentages had crept into the data**, against the project's own rule. One statement the app shows, about programming skills, quoted a survey percentage. So did an unused statement, an editorial note and a block of headline statistics served with the data. All were reworded or removed and checked again against the report text.
+
+## Validation pass, 19 December 2026
+
+A second, independent pass after the first release rechecked the published numbers against their sources, then ran about 400 job titles through the search, most of them titles common on professional profiles.
+
+### Numbers checked against the sources
+
+No errors were found in the figures the app shows:
+
+- all 2,074 occupation–unit group links to Canada's COPS projections, including employment, change and labour market conditions;
+- the 26 UK sub-major groups and the all-occupations figure from Skills Imperative 2035;
+- the BLS growth categories for all 923 occupations;
+- the ILO exposure gradients for the 407 ISCO-08 unit groups the app uses;
+- every WEF page reference, role name and skill name, against the report text.
+
+### Search: what was wrong, and the fix
+
+Some titles led to an occupation in an unrelated field, or put an unlikely occupation first:
+
+| Typed | Before | Now |
+| --- | --- | --- |
+| Business Development Manager | Straight to Wind Energy Development Managers | Choose from Sales Managers, Marketing Managers, then the wind-energy role |
+| Full Stack Developer, Growth Hacker, AI Consultant, Owner | Offered photographic process workers, forest and conservation workers, intelligence analysts and urologists, through O*NET job-posting links | Those four links are set aside, each with a reason, in `data/curated/title_exclusions.json` |
+| Founder, Co-Founder, CMO | Iron founders, co-pilots, mining machine operators | Founder and Co-Founder: Chief Executives or General and Operations Managers. CMO: Marketing Managers first, with O*NET's continuous mining machine operators kept as a later choice |
+| Product Owner, Agile Coach, Prompt Engineer, Virtual Assistant | Urologists, bus drivers, ship engineers, dental assistants | The occupations these roles belong to, to choose from |
+| Head of Marketing, CHRO, SEO Manager | Titles that shared only "head", chrome platers, spa managers | Marketing Managers; Human Resources Managers; Search Marketing Strategists first |
+| Manager, Director, Intern, Assistant | A guess from titles that contain the word | A request for the field, with an example |
+| Mechanic, Physician, Call Centre Agent, Financial Advisor | The most common occupation missing, or listed late | The most common occupation first |
+
+The fixes:
+
+- 62 curated titles were added (73 to 135). Each records its evidence: O*NET, NOC 2021, the ONS coding index or the ESCO crosswalk. Where no classification lists a title, it offers a choice rather than one answer.
+- Four O*NET title links were set aside, in search and in Canadian and UK title matching. As a result, the four occupations' UK title shares changed slightly, and Intelligence Analysts moved from medium to high confidence. None moved to a different group, and their Canadian links did not change.
+- "Head of …", "Director of …" and "VP of …" titles are also tried in the order the sources use.
+- A level or career stage on its own asks for the field.
+- A near match must share a word that says what the work is.
+
+Unit tests cover each case, and browser tests cover a bare level, two profile titles and a set-aside link.
+
+### Outlook and skills: what changed
+
+- **Low-confidence readings.** When every linked group grows, the outlook now reads "Modest growth", the reading all of them support, instead of "Mixed evidence". The page also states the range of the linked groups' projections. Canada's mixed readings fell from 115 to 81 and the UK's from 111 to 93.
+- **Concordance links** name the part of a unit group they cover.
+- **Small COPS unit groups**, under 10,000 workers, carry a note that rounding makes the percentage approximate.
+- **Energy and utilities management** is limited to energy and utility occupations. Before, it was suggested to dishwashers and truck drivers.
+- **Share card and evidence.** For a low-confidence reading, the share card and the evidence panel now give the same groups and range as the headline. Before, the Canadian evidence line cited only the first linked group, and the UK card gave only the main group's figure.
+- **Dataset version.** It moved to 2026.12.2, so browsers do not reuse the earlier search index.
+
+### Judgement calls left in place
+
+- **Chief officers.** CTO, CFO, CIO and COO lead to Chief Executives, because O*NET lists these titles only under that occupation.
+- **O*NET's own links.** "Social Media Manager" leads to Public Relations Managers and "Influencer" to Models; both are O*NET's links.
+- **Media buyers.** "Media Buyer" offers Purchasing Agents first. NOC 2021 lists media buyer under procurement and purchasing agents and officers (12102), and the ONS coding index under buyers and procurement officers (3551).
+- **UK marketing managers.** In the ONS coding index, O*NET's titles for Marketing Managers spread over three sub-major groups: 35, associate professionals (45% of the matched title weight), 24, professionals (26%), and 11, corporate managers and directors (21%). The page reads this as low confidence, shows all three, and states their range, +4.6% to +12.2%. ONS codes the plain title "marketing manager" to group 24, so a UK reader may expect that group first.
 
 ## Other browsers
 
@@ -195,7 +252,7 @@ Known mapping weaknesses:
 
 ```
 npm ci
-npm run data:build          # 24 checks; needs data/raw (npm run data downloads it)
+npm run data:build          # 25 checks; needs data/raw (npm run data downloads it)
 npx tsc -b && npm test
 npm run build
 npm run test:e2e            # local production build
