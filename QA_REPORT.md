@@ -1,6 +1,6 @@
 # QA report
 
-Release checked: dataset 2026.12.2, code d7a12a9, live at [career2032.netlify.app](https://career2032.netlify.app). The first release went live on 19 December 2026; this report covers the validation release of the same day, described under [Validation pass, 19 December 2026](#validation-pass-19-december-2026).
+Release checked: dataset 2026.12.2, code c71db2c, live at [career2032.netlify.app](https://career2032.netlify.app). The first release went live on 19 December 2026. This report covers two later releases of the same day: the validation release, described under [Validation pass, 19 December 2026](#validation-pass-19-december-2026), and the design polish, described under [Design polish, 19 December 2026](#design-polish-19-december-2026).
 
 This report records what was checked before release and how to repeat each check. Every number in it comes from a command or script in this repository, or from the committed coverage summary, `data/provenance/coverage.json`.
 
@@ -10,10 +10,11 @@ This report records what was checked before release and how to repeat each check
 | --- | --- | --- |
 | Data pipeline consistency checks | `npm run data:build` | 25 of 25 pass |
 | Type check | `npx tsc -b` | No errors |
-| Unit tests: engine rules, search, every occupation in five countries | `npm test` | 149 of 149 pass |
+| Unit tests: engine rules, search, chart label placement, every occupation in five countries | `npm test` | 154 of 154 pass |
 | Browser tests against the production site, desktop (1366×900) and phone (Pixel 7) | `E2E_BASE_URL=https://career2032.netlify.app npm run test:e2e` | 200 pass, 4 skipped |
 | Links the app shows to outside sources | `npm run check-links` | 84 of 84 answer 200 |
 | No sideways scrolling on a 320px screen, every occupation page | `node scripts/qa/reflow-sweep.mjs` | 923 of 923 fit |
+| Chart value labels clear of the dashed average line and inside the plot, every chart in Canada, the US and the UK | `node scripts/qa/label-sweep.mjs` at 390px and 1440px | No problems at either width: 1,819 charts and 3,379 labels on 2,769 pages |
 | Lint | `npm run lint` | No errors; 11 style warnings |
 
 The four skipped browser tests are checks that run once, in the desktop project, instead of twice. Against a local build, the security-header test is also skipped, because it needs a deployed site.
@@ -214,6 +215,18 @@ Unit tests cover each case, and browser tests cover a bare level, two profile ti
 - **Media buyers.** "Media Buyer" offers Purchasing Agents first. NOC 2021 lists media buyer under procurement and purchasing agents and officers (12102), and the ONS coding index under buyers and procurement officers (3551).
 - **UK marketing managers.** In the ONS coding index, O*NET's titles for Marketing Managers spread over three sub-major groups: 35, associate professionals (45% of the matched title weight), 24, professionals (26%), and 11, corporate managers and directors (21%). The page reads this as low confidence, shows all three, and states their range, +4.6% to +12.2%. ONS codes the plain title "marketing manager" to group 24, so a UK reader may expect that group first.
 
+## Design polish, 19 December 2026
+
+A last pass over the interface at desktop (1440px) and phone (390px) widths. The look, copy and layout stay the same. These details changed:
+
+- **Coverage marks.** The list "What this outlook rests on" used filled, half-filled and empty circles, which look like the evidence glyphs: a filled dot means measured data and a ring means a published projection. It now uses a small two-step bar. Each line also starts with its status in words ("Available.", "Partly available." or "Not available."). On a phone, the status no longer wraps onto a line of its own.
+- **Chart labels.** On a phone, a value label could sit on the dashed all-occupations line. One example was "+3.1%" on Project Management Specialists in Canada. A label now moves to the other side of its dot when it would cross the line. Where neither side is clear, it stays beside its dot and the line breaks behind it, so no label sits on the line or away from its dot. `scripts/qa/label-sweep.mjs` checks every chart in Canada, the United States and the United Kingdom. At 390px and again at 1440px, it found 1,819 charts with 3,379 value labels on 2,769 pages, and none touch the line or leave the plot. The line breaks behind 2 labels at 390px, both on UK pages; at 1440px, no label needs it.
+- **Compare page.** On a phone, the rows were two narrow columns with no names. They now stack, and each value is captioned with its occupation and country. Screen readers hear the captions at every width. On desktop, the rows now line up with the column headings; they were 4px off.
+- **Task-group headings.** The task count, for example "17 tasks", no longer breaks over two lines on a phone.
+- **Plausible move.** This flag was a teal pill. Teal is kept for links, the main button and focus rings, and the flag is Career2032 analysis. It now uses the analysis diamond in grey. The compare page's tick for a skill on both lists is grey for the same reason.
+- **Search errors.** Screen readers now announce messages such as "“Manager” is used in many different occupations…" when they appear.
+- **Spelling.** The footer now says "organisation", like the rest of the site.
+
 ## Other browsers
 
 The automated suite runs in Chromium, on a desktop window and an emulated Pixel 7. Two other engines were smoke-tested against the production site:
@@ -230,7 +243,7 @@ In both engines:
 
 WebKit also reported no Content-Security-Policy violations. In Firefox, the search flow (type a job title, pick a suggestion, choose a country, submit) reaches the right result.
 
-These are smoke tests, not the full suite. Safari on an iPhone was not tested on a real device.
+These are smoke tests, not the full suite, and they ran on the first release; they were not repeated for the two later releases. Safari on an iPhone was not tested on a real device.
 
 ## Known limitations
 
@@ -259,6 +272,7 @@ npm run test:e2e            # local production build
 E2E_BASE_URL=https://career2032.netlify.app npx playwright test   # deployed site, two workers
 npm run check-links
 node scripts/qa/reflow-sweep.mjs http://127.0.0.1:4174 320       # with npx vite preview --port 4174 running
+node scripts/qa/label-sweep.mjs http://127.0.0.1:4174 390        # also at 1440
 ENGINE=firefox node scripts/qa/smoke.mjs                          # after npx playwright install firefox
 swiftc -O scripts/qa/webkit-check.swift -o /tmp/webkit-check      # macOS; see the file for usage
 ```
