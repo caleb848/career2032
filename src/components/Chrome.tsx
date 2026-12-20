@@ -54,7 +54,7 @@ export function SiteFooter() {
           <p className="measure">
             Career2032 is not affiliated with or endorsed by the World Economic Forum, the International Labour Organization, the
             U.S. Department of Labor, Employment and Social Development Canada, the UK Department for Education or any other
-            government or organization whose published data it uses.
+            government or organisation whose published data it uses.
           </p>
           <p className="measure">
             Results describe occupations, not individuals. They are not predictions about anyone's job, and they are not career,

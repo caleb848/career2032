@@ -1,8 +1,9 @@
 // Custom charts. Each one is a figure whose values are also stated in the
 // surrounding text or in an accessible label, so no value depends on colour or
 // hover alone.
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { TaskGroup } from '../../engine/types'
+import { LABEL_GAP, LINE_BREAK, placeLabel, type LabelPlacement } from './labels'
 
 const fmtSigned = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('en', { maximumFractionDigits: 1 })}%`
 
@@ -35,6 +36,9 @@ const BANDS: { from: number; to: number; tone: string; name: string }[] = [
   { from: 5, to: Infinity, tone: 'oklch(0.94 0.035 160)', name: 'Growth' },
 ]
 
+const labelStyle = (side: LabelPlacement['side'], dotPct: number) =>
+  side === 'left' ? { right: `calc(${100 - dotPct}% + ${LABEL_GAP}px)` } : { left: `calc(${dotPct}% + ${LABEL_GAP}px)` }
+
 export function DotPlot({
   rows,
   reference,
@@ -54,19 +58,54 @@ export function DotPlot({
   }, [])
   const zero = x(0)
 
-  const bandLayer = (
+  // Value labels sit right of their dot, or left of it near the right edge. Once the plot's width is
+  // known, a label that would cross the dashed reference line moves to the other side of its dot; if
+  // neither side is clear, the line breaks behind the label (see placeLabel).
+  const axisRef = useRef<HTMLDivElement>(null)
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const [placed, setPlaced] = useState<LabelPlacement[] | null>(null)
+  const refValue = reference?.value ?? null
+  useLayoutEffect(() => {
+    const axis = axisRef.current
+    if (!axis) return
+    const place = () => {
+      const width = axis.clientWidth
+      if (!width) return
+      const next = rows.map((r, i) =>
+        placeLabel((x(r.value) / 100) * width, labelRefs.current[i]?.offsetWidth ?? 0, refValue == null ? null : (x(refValue) / 100) * width, width),
+      )
+      const same = (a: LabelPlacement, b: LabelPlacement) => a.side === b.side && a.overLine === b.overLine
+      setPlaced((prev) => (prev && prev.length === next.length && prev.every((v, i) => same(v, next[i])) ? prev : next))
+    }
+    place()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(place)
+    observer.observe(axis)
+    return () => observer.disconnect()
+    // x() depends only on min and max
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows, refValue, min, max])
+
+  const lineClass = 'absolute border-l-[1.5px] border-dashed border-ink-2'
+  const lineStyle = reference
+    ? { left: `${x(reference.value)}%`, borderImage: 'repeating-linear-gradient(to bottom, var(--color-ink-2) 0 6px, transparent 6px 10px) 1' }
+    : undefined
+  const bandLayer = (breakLine: boolean) => (
     <div className="absolute inset-0" aria-hidden="true">
       {BANDS.map((b) => {
         const l = x(Math.max(min, b.from))
         const r = x(Math.min(max, b.to))
         return r > l ? <div key={b.name} className="absolute inset-y-0" style={{ left: `${l}%`, width: `${r - l}%`, background: b.tone }} /> : null
       })}
-      {reference && (
-        <div
-          className="absolute inset-y-0 border-l-[1.5px] border-dashed border-ink-2"
-          style={{ left: `${x(reference.value)}%`, borderImage: 'repeating-linear-gradient(to bottom, var(--color-ink-2) 0 6px, transparent 6px 10px) 1' }}
-        />
-      )}
+      {reference &&
+        (breakLine ? (
+          <>
+            <div data-reference-line className={`${lineClass} top-0`} style={{ ...lineStyle, height: `calc(50% - ${LINE_BREAK}px)` }} />
+            <div data-reference-line className={`${lineClass} bottom-0`} style={{ ...lineStyle, height: `calc(50% - ${LINE_BREAK}px)` }} />
+          </>
+        ) : (
+          <div data-reference-line className={`${lineClass} inset-y-0`} style={lineStyle} />
+        ))}
     </div>
   )
 
@@ -87,35 +126,42 @@ export function DotPlot({
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-x-2">
-        {rows.map((r) => (
-          <div key={r.key} className="contents">
-            <div className="pt-2 pr-2 text-[0.9375rem] leading-snug sm:pt-3 sm:pb-3">
-              <span className={r.emphasis ? 'font-semibold text-ink' : 'text-ink-2'}>{r.label}</span>
-              {r.sub && <span className="block text-[0.8125rem] text-ink-3">{r.sub}</span>}
-            </div>
-            <div className="relative h-12 sm:h-auto sm:min-h-14">
-              {bandLayer}
-              <div className="absolute inset-x-0 top-1/2 h-px bg-rule" aria-hidden="true" />
-              <div
-                className="marker-settle absolute top-1/2"
-                style={{ left: `${settled ? x(r.value) : zero}%`, transitionProperty: 'left' }}
-                aria-hidden="true"
-              >
-                <span
-                  className={`block -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper ${r.emphasis ? 'h-4 w-4 bg-ink' : 'h-3 w-3 bg-ink-3'}`}
-                />
+        {rows.map((r, i) => {
+          const at: LabelPlacement = placed?.[i] ?? { side: x(r.value) > 78 ? 'left' : 'right', overLine: false }
+          return (
+            <div key={r.key} className="contents">
+              <div className="pt-2 pr-2 text-[0.9375rem] leading-snug sm:pt-3 sm:pb-3">
+                <span className={r.emphasis ? 'font-semibold text-ink' : 'text-ink-2'}>{r.label}</span>
+                {r.sub && <span className="block text-[0.8125rem] text-ink-3">{r.sub}</span>}
               </div>
-              <span
-                className={`absolute top-1/2 -translate-y-1/2 text-[0.9375rem] whitespace-nowrap ${r.emphasis ? 'font-semibold text-ink' : 'text-ink-2'}`}
-                style={x(r.value) > 78 ? { right: `${100 - x(r.value) + 3}%` } : { left: `calc(${x(r.value)}% + 14px)` }}
-              >
-                {fmtSigned(r.value)}
-              </span>
+              <div data-plot-row className="relative h-12 sm:h-auto sm:min-h-14">
+                {bandLayer(at.overLine)}
+                <div className="absolute inset-x-0 top-1/2 h-px bg-rule" aria-hidden="true" />
+                <div
+                  className="marker-settle absolute top-1/2"
+                  style={{ left: `${settled ? x(r.value) : zero}%`, transitionProperty: 'left' }}
+                  aria-hidden="true"
+                >
+                  <span
+                    className={`block -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper ${r.emphasis ? 'h-4 w-4 bg-ink' : 'h-3 w-3 bg-ink-3'}`}
+                  />
+                </div>
+                <span
+                  data-value-label
+                  ref={(el) => {
+                    labelRefs.current[i] = el
+                  }}
+                  className={`absolute top-1/2 -translate-y-1/2 text-[0.9375rem] whitespace-nowrap ${r.emphasis ? 'font-semibold text-ink' : 'text-ink-2'}`}
+                  style={labelStyle(at.side, x(r.value))}
+                >
+                  {fmtSigned(r.value)}
+                </span>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
-      <div className="relative mt-1 h-5 sm:ml-[15.5rem]" aria-hidden="true">
+      <div ref={axisRef} className="relative mt-1 h-5 sm:ml-[15.5rem]" aria-hidden="true">
         {ticks.map((t, i) => (
           <span
             key={t}

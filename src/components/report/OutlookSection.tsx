@@ -280,16 +280,13 @@ export function OutlookSection({ r, meta }: { r: Report; meta: Meta }) {
       <SubHeading>What this outlook rests on</SubHeading>
       <ul className="measure divide-y divide-rule border-y border-rule">
         {r.coverage.map((c) => (
-          <li key={c.dimension} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-2 py-3">
+          <li key={c.dimension} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-2 py-3">
             <CoverageMark status={c.status} />
             <div>
-              <p className="font-semibold text-ink">
-                {c.dimension}{' '}
-                <span className="font-normal text-ink-3">
-                  · {c.status === 'available' ? 'available' : c.status === 'partial' ? 'partly available' : 'not available'}
-                </span>
+              <p className="font-semibold text-ink">{c.dimension}</p>
+              <p className="text-[0.9375rem] text-ink-2">
+                <span className="font-semibold text-ink">{COVERAGE_STATUS[c.status]}</span> {c.detail}
               </p>
-              <p className="text-[0.9375rem] text-ink-2">{c.detail}</p>
             </div>
           </li>
         ))}
@@ -298,11 +295,20 @@ export function OutlookSection({ r, meta }: { r: Report; meta: Meta }) {
   )
 }
 
+const COVERAGE_STATUS = { available: 'Available.', partial: 'Partly available.', unavailable: 'Not available.' } as const
+
+// A two-step bar in the ordinal-scale style: both steps filled = available, one = partly, none = not
+// available. Not a circle, so it cannot be read as an evidence glyph (dot = measured, ring = projection).
 function CoverageMark({ status }: { status: 'available' | 'partial' | 'unavailable' }) {
+  const filled = status === 'available' ? 2 : status === 'partial' ? 1 : 0
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="mt-1.5">
-      <circle cx="7" cy="7" r="5.5" fill={status === 'available' ? 'var(--color-ink)' : 'none'} stroke="var(--color-ink)" strokeWidth="1.5" />
-      {status === 'partial' && <path d="M7 1.5a5.5 5.5 0 0 1 0 11Z" fill="var(--color-ink)" />}
-    </svg>
+    <span className="mt-2 flex h-[7px] w-[22px] gap-[2px]" aria-hidden="true">
+      {[0, 1].map((i) => (
+        <span
+          key={i}
+          className={`flex-1 ${i === 0 ? 'rounded-l-full' : 'rounded-r-full'} ${i < filled ? 'bg-ink-2' : 'bg-rule'}`}
+        />
+      ))}
+    </span>
   )
 }

@@ -162,7 +162,7 @@ function TitleCombobox({
         {show ? `${items.length} matching job title${items.length === 1 ? '' : 's'}. Use the arrow keys to choose.` : ''}
       </span>
       {error ? (
-        <p id={`${id}-err`} className="field-error">
+        <p id={`${id}-err`} className="field-error" role="alert">
           {error}
         </p>
       ) : (
@@ -306,7 +306,7 @@ export function CountryCombobox({
         ))}
       </ul>
       {error && (
-        <p id={`${id}-err`} className="field-error">
+        <p id={`${id}-err`} className="field-error" role="alert">
           {error}
         </p>
       )}

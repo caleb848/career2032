@@ -8,6 +8,7 @@ import { Link } from '../../lib/router'
 import { resultPath } from '../../lib/urls'
 import { GroupKey, TaskUnits } from '../charts/Charts'
 import { Disclosure } from '../Disclosure'
+import { EvidenceGlyph } from '../EvidenceGlyph'
 import { Icon } from '../Icon'
 import { Section, SubHeading } from './SectionShell'
 
@@ -35,11 +36,15 @@ function TaskGroupBlock({ group, tasks, rules }: { group: TaskGroup; tasks: Clas
   const rest = tasks.slice(4)
   return (
     <div className="border-t border-rule pt-5">
-      <h3 className="flex items-center gap-2.5 text-[1.1875rem] leading-snug font-semibold text-ink">
-        <GroupKey group={group} size={12} />
-        {g.label}
-        <span className="font-sans text-[0.9375rem] font-normal text-ink-3 tabular-nums">
-          {tasks.length} task{tasks.length === 1 ? '' : 's'}
+      <h3 className="flex items-baseline gap-2.5 text-[1.1875rem] leading-snug font-semibold text-ink">
+        <span>
+          <GroupKey group={group} size={12} />
+        </span>
+        <span>
+          {g.label}{' '}
+          <span className="ml-1 font-sans text-[0.9375rem] font-normal whitespace-nowrap text-ink-3 tabular-nums">
+            {tasks.length} task{tasks.length === 1 ? '' : 's'}
+          </span>
         </span>
       </h3>
       <p className="measure mt-1 text-[0.9375rem] text-ink-2">{g.description}</p>
@@ -271,8 +276,8 @@ export function CareerSection({ r, meta }: { r: Report; meta: Meta }) {
                 </span>
               </div>
               {rel.plausible && (
-                <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-wash px-2.5 py-0.5 text-[0.8125rem] font-semibold text-accent-strong">
-                  <Icon name="check" size={14} /> Plausible move
+                <p className="mt-1.5 flex items-center gap-1.5 text-[0.875rem] font-semibold text-ink-2">
+                  <EvidenceGlyph kind="analysis" /> Plausible move
                 </p>
               )}
               {rel.outlook && (

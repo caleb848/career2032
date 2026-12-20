@@ -359,7 +359,7 @@ Corners are small and consistent: 2px for task squares and focus outlines; 4px f
 ### Inputs / Fields
 - **Style:** Field White fill, 1px #b9b3a8 border, 8px corners, 48px minimum height, 1.0625rem text.
 - **Focus:** border turns teal and a 3px teal ring at 22% strength appears.
-- **Error:** border #a4441f, message in Error Rust below the field, `aria-invalid` and `aria-describedby` set.
+- **Error:** border #a4441f, message in Error Rust below the field and announced as an alert, `aria-invalid` and `aria-describedby` set. Focus stays where it was, so the suggestion list does not open over the message.
 - **Suggestions:** a popover list below the field (Field White, 10px corners, popover shadow, max 22rem tall). Each option shows the title and, in Ink 3, which occupation it leads to; the active option has the Teal Wash fill. Arrow keys move, Enter chooses, Escape closes.
 
 ### Navigation
@@ -371,14 +371,19 @@ Corners are small and consistent: 2px for task squares and focus outlines; 4px f
 ### Evidence glyphs (signature)
 Three 11px marks in Ink 2 that label every claim by kind: filled dot (measured data), ring (published projection), diamond (Career2032 analysis). They are explained on the home page and keyed again in the Evidence section. They never take a data colour.
 
+Other status marks avoid the glyph shapes, so the glyphs keep their meaning. The list "What this outlook rests on" marks each source with a two-step bar instead (22 × 7px, 2px gap, round outer ends): both steps Ink 2 for available, the first only for partly available, both Rule for not available, with the status also written at the start of the line. A plausible career move is flagged with the diamond and "Plausible move" in Ink 2 at 600 weight, because the flag is Career2032 analysis; it is not a coloured pill.
+
 ### Outlook scale (signature)
-A horizontal dot plot of projected ten-year employment change with shaded bands (decline, little change, modest growth, growth), the all-occupations average as a dashed line, and end ticks anchored inside the plot. The marker settles from zero to its value over 1100ms; a sentence beside it states the same numbers.
+A horizontal dot plot of projected ten-year employment change with shaded bands (decline, little change, modest growth, growth), the all-occupations average as a dashed line, and end ticks anchored inside the plot. The marker settles from zero to its value over 1100ms; a sentence beside it states the same numbers. Each value label sits beside its own dot: right of it, or left of it near the right edge or where the right side would cross the dashed line. When neither side is clear, the label keeps its place and the dashed line breaks for 28px behind it, so no label is drawn over the line or away from its dot.
 
 ### Task units (signature)
 One small square per O*NET task statement, grouped routine / AI-assisted / human-led in the validated trio, with a count and label for each group. It shows qualitative groups, not shares of time, and the text says so.
 
 ### Disclosures
 A link-like button with a chevron that rotates 180° over 200ms, controlling a region that is hidden on screen but always printed.
+
+### Comparison
+Two columns from 768px, each opening with a 2px ink rule, and the rows below share the same 32px gutter so values sit under their heading. On narrower screens the rows stack and each value is captioned with its side's occupation and country in Ink 3 (0.8125rem); the captions stay for screen readers in the two-column layout. An Ink 2 tick marks a skill on both lists.
 
 ## Do's and Don'ts
 

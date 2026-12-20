@@ -145,13 +145,19 @@ function SideSlot({ index, side, other, onSet }: { index: 0 | 1; side: Side; oth
   )
 }
 
-function Row({ label, a, b, note }: { label: string; a: ReactNode; b: ReactNode; note?: string }) {
+// Below md the two sides stack, so each one is named; the names stay available to screen readers
+// in the two-column layout, where the column heads above do the same job by sight.
+function Row({ label, sides, a, b, note }: { label: string; sides: [string, string]; a: ReactNode; b: ReactNode; note?: string }) {
   return (
     <div className="border-t border-rule py-5">
       <h3 className="font-sans text-[0.9375rem] font-semibold text-ink-2">{label}</h3>
-      <div className="mt-2 grid grid-cols-2 gap-6 text-ink">
-        <div className="min-w-0">{a}</div>
-        <div className="min-w-0">{b}</div>
+      <div className="mt-2 grid gap-4 text-ink md:grid-cols-2 md:gap-8">
+        {[a, b].map((value, i) => (
+          <div key={i} className="min-w-0">
+            <p className="mb-0.5 text-[0.8125rem] text-ink-3 md:sr-only">{sides[i]}</p>
+            {value}
+          </div>
+        ))}
       </div>
       {note && <p className="mt-2 text-[0.8125rem] text-ink-3">{note}</p>}
     </div>
@@ -161,6 +167,7 @@ function Row({ label, a, b, note }: { label: string; a: ReactNode; b: ReactNode;
 function Comparison({ a, b, meta }: { a: Report; b: Report; meta: Meta }) {
   const sameOcc = a.occ.code === b.occ.code
   const sameCountry = a.country.code === b.country.code
+  const sides: [string, string] = [`${a.occ.title}, ${a.country.name}`, `${b.occ.title}, ${b.country.name}`]
   const skillsA = a.skills.picks.map((p) => p.def.name)
   const skillsB = b.skills.picks.map((p) => p.def.name)
   const shared = new Set(skillsA.filter((s) => skillsB.includes(s)))
@@ -169,7 +176,7 @@ function Comparison({ a, b, meta }: { a: Report; b: Report; meta: Meta }) {
       {list.map((s) => (
         <li key={s} className="flex items-baseline gap-2">
           {shared.has(s) ? (
-            <Icon name="check" size={15} className="flex-none text-accent" />
+            <Icon name="check" size={15} className="flex-none text-ink-2" />
           ) : (
             <span className="inline-block w-[15px] flex-none" aria-hidden="true" />
           )}
@@ -205,18 +212,19 @@ function Comparison({ a, b, meta }: { a: Report; b: Report; meta: Meta }) {
               ? 'Both sides show the same occupation and country.'
               : 'Different occupations in different countries.'}
       </p>
-      <Row label="Outlook" a={<strong className="font-semibold">{a.headline.label}</strong>} b={<strong className="font-semibold">{b.headline.label}</strong>} note={note} />
-      <Row label="National projection" a={<span className="text-ink-2">{nationalLine(a, meta)}</span>} b={<span className="text-ink-2">{nationalLine(b, meta)}</span>} />
-      <Row label="Employer expectations worldwide (WEF)" a={<span className="text-ink-2">{wef(a)}</span>} b={<span className="text-ink-2">{wef(b)}</span>} />
+      <Row sides={sides} label="Outlook" a={<strong className="font-semibold">{a.headline.label}</strong>} b={<strong className="font-semibold">{b.headline.label}</strong>} note={note} />
+      <Row sides={sides} label="National projection" a={<span className="text-ink-2">{nationalLine(a, meta)}</span>} b={<span className="text-ink-2">{nationalLine(b, meta)}</span>} />
+      <Row sides={sides} label="Employer expectations worldwide (WEF)" a={<span className="text-ink-2">{wef(a)}</span>} b={<span className="text-ink-2">{wef(b)}</span>} />
       <Row
+        sides={sides}
         label="Exposure to generative AI (ILO)"
         a={a.exposure ? a.exposure.iloLabel : 'Not classified'}
         b={b.exposure ? b.exposure.iloLabel : 'Not classified'}
       />
-      <Row label="How the work may change" a={a.transformation.label} b={b.transformation.label} />
-      <Row label="O*NET task statements" a={<span className="tabular-nums">{tasks(a)}</span>} b={<span className="tabular-nums">{tasks(b)}</span>} note="Counts of task statements, not shares of working time." />
-      <Row label="Skills to build" a={skillList(skillsA)} b={skillList(skillsB)} note={shared.size ? 'A tick marks a skill on both lists.' : undefined} />
-      <Row label="90-day plan family" a={a.plan.family.label} b={b.plan.family.label} />
+      <Row sides={sides} label="How the work may change" a={a.transformation.label} b={b.transformation.label} />
+      <Row sides={sides} label="O*NET task statements" a={<span className="tabular-nums">{tasks(a)}</span>} b={<span className="tabular-nums">{tasks(b)}</span>} note="Counts of task statements, not shares of working time." />
+      <Row sides={sides} label="Skills to build" a={skillList(skillsA)} b={skillList(skillsB)} note={shared.size ? 'A tick marks a skill on both lists.' : undefined} />
+      <Row sides={sides} label="90-day plan family" a={a.plan.family.label} b={b.plan.family.label} />
     </section>
   )
 }
